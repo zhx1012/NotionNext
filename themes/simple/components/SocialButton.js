@@ -122,9 +122,12 @@ const SocialButton = () => {
             target='_blank'
             rel='noreferrer'
             title={'RSS'}
+            aria-label='订阅 RSS'
+            className='simple-rss-link'
             href={'/rss/feed.xml'}
           >
             <i className='fas fa-rss transform hover:scale-125 duration-150' />
+            <span className='simple-action-label'>订阅 RSS</span>
           </a>
         )}
         {siteConfig('CONTACT_BILIBILI') && (

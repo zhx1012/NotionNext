@@ -26,6 +26,7 @@ const CONFIG = {
   SIMPLE_COLOR_BORDER: '#e4e7ec',
   SIMPLE_COLOR_BORDER_DARK: '#343942',
   SIMPLE_LIVE2D_ENABLE: false, // 阅读布局默认关闭装饰动画，可按需恢复
+  SIMPLE_POST_TITLE_ICON: false, // 列表隐藏文章图标，文章详情仍使用全局配置
 
   SIMPLE_POST_COVER_ENABLE:
     process.env.NEXT_PUBLIC_SIMPLE_POST_COVER_ENABLE || false, // 是否展示博客封面

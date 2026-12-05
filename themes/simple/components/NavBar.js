@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useSimpleGlobal } from '..'
 import { MenuList } from './MenuList'
 
-export default function NavBar(props) {
+export default function NavBar({ children, ...props }) {
   const [showSearchInput, changeShowSearchInput] = useState(false)
   const router = useRouter()
   const { searchModal } = useSimpleGlobal()
@@ -35,8 +35,33 @@ export default function NavBar(props) {
   }
   return (
     <nav className='simple-nav' aria-label='主导航'>
-      <div id='nav-bar-inner' className='simple-shell simple-nav-inner'>
-        {showSearchInput ? (
+      <div id='nav-bar-inner' className='simple-nav-inner'>
+        <MenuList
+          {...props}
+          searchOpen={showSearchInput}
+          onOpen={() => changeShowSearchInput(false)}
+        >
+          {children}
+        </MenuList>
+        <button
+          ref={searchButton}
+          type='button'
+          className='simple-nav-search simple-icon-button'
+          aria-label={
+            showSearchInput ? '关闭搜索' : locale?.NAV?.SEARCH || '搜索'
+          }
+          aria-expanded={showSearchInput}
+          aria-controls={showSearchInput ? 'simple-search-panel' : undefined}
+          onClick={toggleShowSearchInput}
+        >
+          <i
+            aria-hidden='true'
+            className={showSearchInput ? 'fas fa-times' : 'fas fa-search'}
+          />
+        </button>
+      </div>
+      {showSearchInput && (
+        <div id='simple-search-panel' className='simple-search-panel'>
           <input
             autoFocus
             id='simple-search'
@@ -53,26 +78,8 @@ export default function NavBar(props) {
             autoComplete='off'
             placeholder='输入关键词，按回车搜索'
           />
-        ) : (
-          <MenuList {...props} />
-        )}
-        <button
-          ref={searchButton}
-          type='button'
-          className='simple-nav-search simple-icon-button'
-          aria-label={
-            showSearchInput ? '关闭搜索' : locale?.NAV?.SEARCH || '搜索'
-          }
-          aria-expanded={showSearchInput}
-          aria-controls={showSearchInput ? 'simple-search' : undefined}
-          onClick={toggleShowSearchInput}
-        >
-          <i
-            aria-hidden='true'
-            className={showSearchInput ? 'fas fa-times' : 'fas fa-search'}
-          />
-        </button>
-      </div>
+        </div>
+      )}
     </nav>
   )
 }

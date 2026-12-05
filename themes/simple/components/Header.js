@@ -4,8 +4,9 @@ import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { Moon, Sun } from '@/components/HeroIcons'
 import SocialButton from './SocialButton'
+import NavBar from './NavBar'
 
-export default function Header({ siteInfo }) {
+export default function Header({ siteInfo, ...props }) {
   const { isDarkMode, toggleDarkMode } = useGlobal()
   return (
     <header className='simple-header'>
@@ -24,18 +25,21 @@ export default function Header({ siteInfo }) {
           />
           <span>{siteConfig('TITLE') || siteConfig('AUTHOR')}</span>
         </SmartLink>
-        <div className='simple-header-actions'>
+        <NavBar {...props}>
           <SocialButton />
           <button
             type='button'
-            className='simple-icon-button'
+            className='simple-icon-button simple-appearance-button'
             onClick={toggleDarkMode}
             aria-label={isDarkMode ? '切换到浅色模式' : '切换到深色模式'}
             title={isDarkMode ? '切换到浅色模式' : '切换到深色模式'}
           >
             {isDarkMode ? <Sun /> : <Moon />}
+            <span className='simple-action-label'>
+              {isDarkMode ? '浅色模式' : '深色模式'}
+            </span>
           </button>
-        </div>
+        </NavBar>
       </div>
     </header>
   )

@@ -71,3 +71,22 @@ it('keeps the remaining adjacent article reachable at either end of the list', (
   rerender(<ArticleAround prev={next} />)
   expect(screen.getByRole('link')).toHaveAttribute('href', next.href)
 })
+
+it('keeps utility actions reachable without custom links and closes on focus exit', () => {
+  render(
+    <>
+      <MenuList customMenu={[]}>
+        <button type='button'>切换外观</button>
+      </MenuList>
+      <button type='button'>正文操作</button>
+    </>
+  )
+  const toggle = screen.getByRole('button', { name: '菜单' })
+  fireEvent.click(toggle)
+  expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  const utility = screen.getByRole('button', { name: '切换外观' })
+  act(() => utility.focus())
+  expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  act(() => screen.getByRole('button', { name: '正文操作' }).focus())
+  expect(toggle).toHaveAttribute('aria-expanded', 'false')
+})

@@ -15,7 +15,6 @@ import BlogArchiveItem from './components/BlogArchiveItem'
 import ArticleLock from './components/ArticleLock'
 import ArticleInfo from './components/ArticleInfo'
 import Header from './components/Header'
-import NavBar from './components/NavBar'
 import Footer from './components/Footer'
 import SearchInput from './components/SearchInput'
 import BlogListPage from './components/BlogListPage'
@@ -69,11 +68,8 @@ const LayoutBase = props => {
 
         {siteConfig('SIMPLE_TOP_BAR', null, CONFIG) && <TopBar {...props} />}
 
-        {/* 顶部LOGO */}
+        {/* 品牌与主导航 */}
         <Header {...props} />
-
-        {/* 导航栏 */}
-        <NavBar {...props} />
 
         {/* 主体 */}
         <div

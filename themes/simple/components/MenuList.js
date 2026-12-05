@@ -5,11 +5,20 @@ import { useEffect, useRef, useState } from 'react'
 import CONFIG from '../config'
 import { MenuItemDrop } from './MenuItemDrop'
 
-export const MenuList = ({ customNav, customMenu }) => {
+export const MenuList = ({
+  customNav,
+  customMenu,
+  children,
+  searchOpen,
+  onOpen
+}) => {
   const { locale } = useGlobal()
   const [isOpen, setOpen] = useState(false)
   const toggleRef = useRef(null)
   const router = useRouter()
+  useEffect(() => {
+    if (searchOpen) setOpen(false)
+  }, [searchOpen])
   useEffect(() => {
     const close = () => setOpen(false)
     router.events?.on('routeChangeStart', close)
@@ -40,12 +49,14 @@ export const MenuList = ({ customNav, customMenu }) => {
   ]
   if (customNav) links = links.concat(customNav)
   if (siteConfig('CUSTOM_MENU')) links = customMenu
-  if (!links?.length) return null
   return (
     <div
       className='simple-menu'
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
       onKeyDown={event => {
-        if (event.key === 'Escape' && !event.defaultPrevented) {
+        if (event.key === 'Escape' && isOpen && !event.defaultPrevented) {
           setOpen(false)
           toggleRef.current?.focus()
         }
@@ -55,28 +66,34 @@ export const MenuList = ({ customNav, customMenu }) => {
         ref={toggleRef}
         type='button'
         className='simple-menu-toggle'
+        aria-label={isOpen ? '收起菜单' : '菜单'}
         aria-expanded={isOpen}
-        aria-controls='simple-menu-links'
-        onClick={() => setOpen(!isOpen)}
+        aria-controls='simple-menu-panel'
+        onClick={() => {
+          if (!isOpen) onOpen?.()
+          setOpen(!isOpen)
+        }}
       >
         <i
           aria-hidden='true'
           className={`fas ${isOpen ? 'fa-times' : 'fa-bars'}`}
         />
-        {isOpen ? '收起菜单' : '菜单'}
       </button>
-      <ul
-        id='simple-menu-links'
-        className={`simple-menu-links ${isOpen ? 'is-open' : ''}`}
+      <div
+        id='simple-menu-panel'
+        className={`simple-menu-panel ${isOpen ? 'is-open' : ''}`}
       >
-        {links.map((link, index) => (
-          <MenuItemDrop key={index} link={link} />
-        ))}
-      </ul>
+        <ul className='simple-menu-links'>
+          {links?.map((link, index) => (
+            <MenuItemDrop key={index} link={link} />
+          ))}
+        </ul>
+        {children && <div className='simple-header-actions'>{children}</div>}
+      </div>
       <noscript>
         <style>
           {
-            '.simple-menu-links{display:flex!important;position:static!important;flex-wrap:wrap}.simple-menu-toggle{display:none!important}'
+            '.simple-header-inner{flex-wrap:wrap}.simple-nav{flex-basis:100%!important}.simple-menu-panel{display:flex!important;position:static!important;flex-wrap:wrap;max-height:none!important;border:0!important;box-shadow:none!important}.simple-menu{flex:1!important}.simple-menu-toggle,.simple-nav-search,.simple-appearance-button{display:none!important}'
           }
         </style>
       </noscript>

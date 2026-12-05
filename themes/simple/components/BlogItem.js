@@ -38,11 +38,12 @@ export const BlogItem = ({ post }) => {
       </div>
       <h2>
         <SmartLink href={post.href} className='blog-item-title'>
-          {siteConfig('POST_TITLE_ICON') && (
-            <span className='simple-post-icon'>
-              <NotionIcon icon={post.pageIcon} />
-            </span>
-          )}
+          {siteConfig('SIMPLE_POST_TITLE_ICON', false, CONFIG) &&
+            siteConfig('POST_TITLE_ICON') && (
+              <span className='simple-post-icon'>
+                <NotionIcon icon={post.pageIcon} />
+              </span>
+            )}
           {post.title}
         </SmartLink>
       </h2>

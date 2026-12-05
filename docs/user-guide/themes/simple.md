@@ -9,6 +9,10 @@
 
 本站在 Simple 上维护一套统一阅读布局：顶部保留站名与头像，首页展示简短介绍，正文使用系统字体和有上限的阅读宽度。桌面文章目录位于侧栏，窄屏可展开「本文目录」；导航、搜索、外观切换和返回顶部均可用键盘操作，菜单支持 Escape 收起。
 
+品牌与导航合并为一行；1024px 以下使用紧凑菜单，订阅、外观和已配置的联系入口放入展开面板。搜索框在页头下方展开，菜单和搜索不会同时打开。无脚本时直接展示导航链接。手机列表摘要最多显示三行，完整摘要仍在页面 HTML 中，标题和文章正文不截断。
+
+`SIMPLE_POST_TITLE_ICON` 默认 `false`，仅控制列表的文章图标。设为 `true` 且全局 `POST_TITLE_ICON` 启用时恢复列表图标；文章详情仍遵循全局图标配置，不修改 Notion 内容。
+
 首页标题使用 `SIMPLE_HOME_TITLE`，介绍仍使用 `SIMPLE_LOGO_DESCRIPTION`。默认文案为「技术实践与学习笔记」和「记录代码、工具与学习中的发现。」；Notion Config 的同名启用项优先于本地值。作者姓名仍来自 `AUTHOR`。未设置有效 `SIMPLE_AUTHOR_LINK` 时显示姓名文本，避免跳到无意义的 `#`。
 
 `SIMPLE_LIVE2D_ENABLE` 默认 `false`。需要恢复侧栏宠物时在 Notion Config 启用此项并设为 `true`，同时保留全局 Live2D 配置。访问量仍由页脚承接，不再占用品牌栏。
@@ -69,6 +73,7 @@ const CONFIG = {
   SIMPLE_COLOR_PRIMARY_DARK: '#91b8ff',
   SIMPLE_COLOR_TITLE_DARK: '#f3f4f6',
   SIMPLE_LIVE2D_ENABLE: false,
+  SIMPLE_POST_TITLE_ICON: false,
 
   SIMPLE_POST_COVER_ENABLE: process.env.NEXT_PUBLIC_SIMPLE_POST_COVER_ENABLE || false, // 是否展示博客封面
 
