@@ -10,6 +10,15 @@ import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
 import { createContext, useContext, useEffect, useRef } from 'react'
 import BlogPostBar from './components/BlogPostBar'
+import BlogListScroll from './components/BlogListScroll'
+import BlogArchiveItem from './components/BlogArchiveItem'
+import ArticleLock from './components/ArticleLock'
+import ArticleInfo from './components/ArticleInfo'
+import Header from './components/Header'
+import NavBar from './components/NavBar'
+import Footer from './components/Footer'
+import SearchInput from './components/SearchInput'
+import BlogListPage from './components/BlogListPage'
 import CONFIG from './config'
 import { Style } from './style'
 
@@ -18,39 +27,18 @@ const AlgoliaSearchModal = dynamic(
   { ssr: false }
 )
 
-// 主题组件
-const BlogListScroll = dynamic(() => import('./components/BlogListScroll'), {
-  ssr: false
-})
-const BlogArchiveItem = dynamic(() => import('./components/BlogArchiveItem'), {
-  ssr: false
-})
-const ArticleLock = dynamic(() => import('./components/ArticleLock'), {
-  ssr: false
-})
-const ArticleInfo = dynamic(() => import('./components/ArticleInfo'), {
-  ssr: false
-})
+// Interactive extras remain client-only; core reading content renders on the server.
 const Comment = dynamic(() => import('@/components/Comment'), { ssr: false })
 const ArticleAround = dynamic(() => import('./components/ArticleAround'), {
   ssr: false
 })
 const ShareBar = dynamic(() => import('@/components/ShareBar'), { ssr: false })
 const TopBar = dynamic(() => import('./components/TopBar'), { ssr: false })
-const Header = dynamic(() => import('./components/Header'), { ssr: false })
-const NavBar = dynamic(() => import('./components/NavBar'), { ssr: false })
 const SideBar = dynamic(() => import('./components/SideBar'), { ssr: false })
 const JumpToTopButton = dynamic(() => import('./components/JumpToTopButton'), {
   ssr: false
 })
-const Footer = dynamic(() => import('./components/Footer'), { ssr: false })
-const SearchInput = dynamic(() => import('./components/SearchInput'), {
-  ssr: false
-})
 const WWAds = dynamic(() => import('@/components/WWAds'), { ssr: false })
-const BlogListPage = dynamic(() => import('./components/BlogListPage'), {
-  ssr: false
-})
 const RecommendPosts = dynamic(() => import('./components/RecommendPosts'), {
   ssr: false
 })
@@ -96,7 +84,7 @@ const LayoutBase = props => {
           <div id='container-inner ' className='w-full min-w-0 flex-grow min-h-fit'>
             <Transition
               show={!onLoading}
-              appear={true}
+              appear={false}
               enter='transition ease-in-out duration-700 transform order-first'
               enterFrom='opacity-0 translate-y-16'
               enterTo='opacity-100'
