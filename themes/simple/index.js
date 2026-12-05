@@ -19,6 +19,7 @@ import NavBar from './components/NavBar'
 import Footer from './components/Footer'
 import SearchInput from './components/SearchInput'
 import BlogListPage from './components/BlogListPage'
+import Catalog from './components/Catalog'
 import CONFIG from './config'
 import { Style } from './style'
 
@@ -60,10 +61,11 @@ const LayoutBase = props => {
 
   return (
     <ThemeGlobalSimple.Provider value={{ searchModal }}>
-      <div
-        id='theme-simple'
-        className={`${siteConfig('FONT_STYLE')} min-h-screen flex flex-col dark:text-gray-300  bg-white dark:bg-black scroll-smooth`}>
+      <div id='theme-simple' className='min-h-screen flex flex-col'>
         <Style />
+        <a className='simple-skip-link' href='#container-inner'>
+          跳到正文
+        </a>
 
         {siteConfig('SIMPLE_TOP_BAR', null, CONFIG) && <TopBar {...props} />}
 
@@ -79,19 +81,25 @@ const LayoutBase = props => {
           className={
             (JSON.parse(siteConfig('LAYOUT_SIDEBAR_REVERSE'))
               ? 'flex-row-reverse'
-              : '') + ' w-full flex-1 flex items-start max-w-9/10 mx-auto pt-12'
-          }>
-          <div id='container-inner ' className='w-full min-w-0 flex-grow min-h-fit'>
+              : '') + ' simple-shell simple-layout'
+          }
+        >
+          <div
+            id='container-inner'
+            tabIndex={-1}
+            className='w-full min-w-0 flex-grow'
+          >
             <Transition
               show={!onLoading}
               appear={false}
-              enter='transition ease-in-out duration-700 transform order-first'
-              enterFrom='opacity-0 translate-y-16'
+              enter='transition-opacity duration-150'
+              enterFrom='opacity-0'
               enterTo='opacity-100'
-              leave='transition ease-in-out duration-300 transform'
-              leaveFrom='opacity-100 translate-y-0'
-              leaveTo='opacity-0 -translate-y-16'
-              unmount={false}>
+              leave='transition-opacity duration-150'
+              leaveFrom='opacity-100'
+              leaveTo='opacity-0'
+              unmount={false}
+            >
               {slotTop}
 
               {children}
@@ -100,11 +108,13 @@ const LayoutBase = props => {
           </div>
 
           {fullWidth ? null : (
-            <div
+            <aside
               id='right-sidebar'
-              className='hidden xl:block flex-none sticky top-8 w-96 border-l dark:border-gray-800 pl-12 border-gray-100'>
+              aria-label='内容导航'
+              className='simple-sidebar'
+            >
               <SideBar {...props} />
-            </div>
+            </aside>
           )}
         </div>
 
@@ -128,7 +138,19 @@ const LayoutBase = props => {
  * @returns
  */
 const LayoutIndex = props => {
-  return <LayoutPostList {...props} />
+  return (
+    <>
+      <section className='simple-intro'>
+        <h1>{siteConfig('SIMPLE_HOME_TITLE', null, CONFIG)}</h1>
+        <div
+          dangerouslySetInnerHTML={{
+            __html: siteConfig('SIMPLE_LOGO_DESCRIPTION', null, CONFIG)
+          }}
+        />
+      </section>
+      <LayoutPostList {...props} />
+    </>
+  )
 }
 /**
  * 博客列表
@@ -155,7 +177,7 @@ const LayoutPostList = props => {
  * @returns
  */
 const LayoutSearch = props => {
-  const { keyword } = props
+  const { keyword, posts } = props
 
   useEffect(() => {
     if (isBrowser) {
@@ -164,7 +186,7 @@ const LayoutSearch = props => {
         search: keyword,
         target: {
           element: 'span',
-          className: 'text-red-500 border-b border-dashed'
+          className: 'simple-search-match'
         }
       })
     }
@@ -172,10 +194,19 @@ const LayoutSearch = props => {
 
   return (
     <>
+      <div className='simple-page-heading'>
+        <h1>搜索文章</h1>
+        <p>用关键词寻找一篇笔记或一个解决办法。</p>
+      </div>
       {!siteConfig('ALGOLIA_APP_ID') && (
         <SearchInput {...props} className='mb-6' />
       )}
       <LayoutPostList {...props} />
+      {keyword && posts?.length === 0 && (
+        <p className='simple-empty-state'>
+          没有找到相关文章。试试更短的关键词，或从分类与标签继续浏览。
+        </p>
+      )}
     </>
   )
 }
@@ -189,7 +220,11 @@ const LayoutArchive = props => {
   const { archivePosts } = props
   return (
     <>
-      <div className='mb-10 pb-20 md:py-12 p-3  min-h-screen w-full'>
+      <div className='simple-archive'>
+        <div className='simple-page-heading'>
+          <h1>历史归档</h1>
+          <p>沿着时间，回看记录过的实践与思考。</p>
+        </div>
         {Object.keys(archivePosts).map(archiveTitle => (
           <BlogArchiveItem
             key={archiveTitle}
@@ -216,9 +251,15 @@ const LayoutSlug = props => {
       {lock && <ArticleLock validPassword={validPassword} />}
 
       {!lock && post && (
-        <div className={`px-2  ${fullWidth ? '' : 'xl:max-w-4xl 2xl:max-w-6xl'}`}>
+        <div className={`simple-article ${fullWidth ? 'is-wide' : ''}`}>
           {/* 文章信息 */}
           <ArticleInfo post={post} />
+          {post.toc?.length > 0 && (
+            <details className='simple-mobile-toc'>
+              <summary>本文目录</summary>
+              <Catalog post={post} />
+            </details>
+          )}
 
           {/* 广告嵌入 */}
           {/* <AdSlot type={'in-article'} /> */}
@@ -262,19 +303,18 @@ const Layout404 = props => {
   useEffect(() => {
     // 404
     if (!post) {
-      setTimeout(
-        () => {
-          if (isBrowser) {
-            const article = document.querySelector('#article-wrapper #notion-article')
-            if (!article) {
-              router.push('/404').then(() => {
-                console.warn('找不到页面', router.asPath)
-              })
-            }
+      setTimeout(() => {
+        if (isBrowser) {
+          const article = document.querySelector(
+            '#article-wrapper #notion-article'
+          )
+          if (!article) {
+            router.push('/404').then(() => {
+              console.warn('找不到页面', router.asPath)
+            })
           }
-        },
-        waiting404
-      )
+        }
+      }, waiting404)
     }
   }, [post])
   return <>404 Not found.</>
@@ -289,21 +329,20 @@ const LayoutCategoryIndex = props => {
   const { categoryOptions } = props
   return (
     <>
+      <div className='simple-page-heading'>
+        <h1>文章分类</h1>
+        <p>按主题浏览，找到感兴趣的内容。</p>
+      </div>
       <div id='category-list' className='duration-200 flex flex-wrap'>
         {categoryOptions?.map(category => {
           return (
             <SmartLink
               key={category.name}
-              href={`/category/${category.name}`}
-              passHref
-              legacyBehavior>
-              <div
-                className={
-                  'hover:text-black dark:hover:text-white dark:text-gray-300 dark:hover:bg-gray-600 px-5 cursor-pointer py-2 hover:bg-gray-100'
-                }>
-                <i className='mr-4 fas fa-folder' />
-                {category.name}({category.count})
-              </div>
+              href={`/category/${encodeURIComponent(category.name)}`}
+              className='simple-taxonomy-link'
+            >
+              <span>{category.name}</span>
+              <span>{category.count} 篇</span>
             </SmartLink>
           )
         })}
@@ -321,19 +360,22 @@ const LayoutTagIndex = props => {
   const { tagOptions } = props
   return (
     <>
+      <div className='simple-page-heading'>
+        <h1>文章标签</h1>
+        <p>从一个关键词，发现更多相关笔记。</p>
+      </div>
       <div id='tags-list' className='duration-200 flex flex-wrap'>
         {tagOptions.map(tag => {
           return (
-            <div key={tag.name} className='p-2'>
+            <div key={tag.name}>
               <SmartLink
                 key={tag}
                 href={`/tag/${encodeURIComponent(tag.name)}`}
                 passHref
-                className={`cursor-pointer inline-block rounded hover:bg-gray-500 hover:text-white duration-200  mr-2 py-1 px-2 text-xs whitespace-nowrap dark:hover:text-white text-gray-600 hover:shadow-xl dark:border-gray-400 notion-${tag.color}_background dark:bg-gray-800`}>
-                <div className='font-light dark:text-gray-400'>
-                  <i className='mr-1 fas fa-tag' />{' '}
-                  {tag.name + (tag.count ? `(${tag.count})` : '')}{' '}
-                </div>
+                className='simple-tag-link'
+              >
+                #{tag.name}
+                <span>{tag.count || 0}</span>
               </SmartLink>
             </div>
           )

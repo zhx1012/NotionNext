@@ -35,7 +35,7 @@ export default function BlogListPage(props) {
     .replace('.html', '')
 
   return (
-    <div className='w-full md:pr-8 mb-12'>
+    <div className='w-full mb-12'>
       <div id='posts-wrapper'>
         {posts?.map((p, index) => (
           <div key={p.id}>
@@ -48,7 +48,7 @@ export default function BlogListPage(props) {
         ))}
       </div>
 
-      <div className='flex justify-between text-xs mt-1'>
+      <nav className='simple-pagination' aria-label='文章分页'>
         {showPrev ? (
           <SmartLink
             href={{
@@ -60,7 +60,7 @@ export default function BlogListPage(props) {
             }}
             className='text-blue-600 border-b border-blue-400 no-underline pb-1 px-3'
           >
-            NEWER POSTS <i className='fa-solid fa-arrow-left'></i>
+            <i className='fa-solid fa-arrow-left' aria-hidden='true' /> 上一页
           </SmartLink>
         ) : (
           <span />
@@ -73,10 +73,10 @@ export default function BlogListPage(props) {
             }}
             className='text-blue-600 border-b border-blue-400 no-underline pb-1 px-3'
           >
-            OLDER POSTS <i className='fa-solid fa-arrow-right'></i>
+            下一页 <i className='fa-solid fa-arrow-right' aria-hidden='true' />
           </SmartLink>
         )}
-      </div>
+      </nav>
     </div>
   )
 }

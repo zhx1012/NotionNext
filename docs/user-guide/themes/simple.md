@@ -5,7 +5,19 @@
 > 原栏目：⭐ 主题参数
 
 
-## 主题预览
+## 本站阅读布局（2026-12-05）
+
+本站在 Simple 上维护一套统一阅读布局：顶部保留站名与头像，首页展示简短介绍，正文使用系统字体和有上限的阅读宽度。桌面文章目录位于侧栏，窄屏可展开「本文目录」；导航、搜索、外观切换和返回顶部均可用键盘操作，菜单支持 Escape 收起。
+
+首页标题使用 `SIMPLE_HOME_TITLE`，介绍仍使用 `SIMPLE_LOGO_DESCRIPTION`。默认文案为「技术实践与学习笔记」和「记录代码、工具与学习中的发现。」；Notion Config 的同名启用项优先于本地值。作者姓名仍来自 `AUTHOR`。未设置有效 `SIMPLE_AUTHOR_LINK` 时显示姓名文本，避免跳到无意义的 `#`。
+
+`SIMPLE_LIVE2D_ENABLE` 默认 `false`。需要恢复侧栏宠物时在 Notion Config 启用此项并设为 `true`，同时保留全局 Live2D 配置。访问量仍由页脚承接，不再占用品牌栏。
+
+浅/深色均有独立语义色：`SIMPLE_COLOR_PRIMARY` / `_DARK`（链接）、`SIMPLE_COLOR_TITLE` / `_DARK`（标题）、`SIMPLE_COLOR_BG`、`CARD`、`TEXT`、`TEXT_SECONDARY`、`BORDER` 及对应 `_DARK` 项。换色后应同时检查两种外观的正文、链接、焦点与代码注释对比度。样式集中在 `themes/simple/style.js`，都限定于 `#theme-simple`。
+
+正文内容、旧文章 URL、RSS、Notion 字段与密码验证流程保持原有来源。装饰性位移已移除，支持减少动态效果、增强对比度和文字放大。此页下方历史预览图对应上游旧版外观。
+
+## 上游历史主题预览
 
 ![Simple 主题预览](/images/themes-preview/simple.webp)
 
@@ -31,8 +43,10 @@ NotionNext 4.0 系列，用户首次安装的默认主题是Simple。这也是�
 Simple 支持通过语义色变量调整主色和标题色：
 
 ```js
-SIMPLE_COLOR_PRIMARY: '#dd3333',
-SIMPLE_COLOR_TITLE: '#276077'
+SIMPLE_COLOR_PRIMARY: '#245dc1',
+SIMPLE_COLOR_TITLE: '#20232a',
+SIMPLE_COLOR_PRIMARY_DARK: '#91b8ff',
+SIMPLE_COLOR_TITLE_DARK: '#f3f4f6'
 ```
 
 主题工具中的调色板会展示当前值，并可直接复制配置项到 Notion Config。
@@ -43,14 +57,18 @@ const CONFIG = {
   SIMPLE_LOGO_IMG: '/Logo.webp',
   SIMPLE_TOP_BAR: true, // 显示顶栏
   SIMPLE_TOP_BAR_CONTENT: process.env.NEXT_PUBLIC_THEME_SIMPLE_TOP_TIPS || '',
-  SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '&lt;div&gt;编程爱好者&lt;br/&gt;/互联网从业者&lt;br/&gt;/知识分享博主&lt;/div&gt;',
+  SIMPLE_HOME_TITLE: '技术实践与学习笔记',
+  SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '记录代码、工具与学习中的发现。',
 
   SIMPLE_AUTHOR_LINK: process.env.NEXT_PUBLIC_AUTHOR_LINK || '#',
 
   SIMPLE_POST_AD_ENABLE: process.env.NEXT_PUBLIC_SIMPLE_POST_AD_ENABLE || false, // 文章列表是否插入广告
 
-  SIMPLE_COLOR_PRIMARY: '#dd3333',
-  SIMPLE_COLOR_TITLE: '#276077',
+  SIMPLE_COLOR_PRIMARY: '#245dc1',
+  SIMPLE_COLOR_TITLE: '#20232a',
+  SIMPLE_COLOR_PRIMARY_DARK: '#91b8ff',
+  SIMPLE_COLOR_TITLE_DARK: '#f3f4f6',
+  SIMPLE_LIVE2D_ENABLE: false,
 
   SIMPLE_POST_COVER_ENABLE: process.env.NEXT_PUBLIC_SIMPLE_POST_COVER_ENABLE || false, // 是否展示博客封面
 
@@ -72,11 +90,10 @@ Simple 主题支持复用全局 `ANALYTICS_BUSUANZI_ENABLE` 配置展示不蒜�
 
 开启后：
 
-- Header 显示站点访问量和访客数：`访问量 xxx · 访客数 xxx`
 - Footer 显示图标形式的站点访问量和访客数
-- Header 和 Footer 均使用站点级的 `site_pv` 和 `site_uv` 数据
+- Footer 使用站点级的 `site_pv` 和 `site_uv` 数据
 
-关闭 `ANALYTICS_BUSUANZI_ENABLE` 后，Header 和 Footer 均不展示上述统计信息。
+关闭 `ANALYTICS_BUSUANZI_ENABLE` 后，Footer 不展示上述统计信息。
 
 更多统计配置见 [站点统计相关](../analytics/overview.md)。
 
@@ -96,10 +113,10 @@ Simple 主题支持复用全局 `ANALYTICS_BUSUANZI_ENABLE` 配置展示不蒜�
 可以修改  themes/simple/config.js 的 SIMPLE_LOGO_DESCRIPTION 参数：
 
 ```JavaScript
-SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '&lt;div&gt;编程爱好者&lt;br/&gt;/互联网从业者&lt;br/&gt;/知识分享博主&lt;/div&gt;',
+SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '记录代码、工具与学习中的发现。',
 ```
 
-目前默认是`'&lt;div&gt;编程爱好者&lt;br/&gt;/互联网从业者&lt;br/&gt;/知识分享博主&lt;/div&gt;'`
+本站默认是「记录代码、工具与学习中的发现。」；下例为旧版 HTML 多行介绍的可选写法。
 
 其中 `&lt;br/&gt;` 是html标记语言，表示换行，例如我可以修改成
 

@@ -6,24 +6,35 @@ import { useGlobal } from '@/lib/global'
  * @returns
  */
 export default function BlogPostBar(props) {
-  const { tag, category } = props
+  const { tag, category, keyword, postCount, posts } = props
   const { locale } = useGlobal()
 
   if (tag) {
     return (
-      <div className='flex items-center text-xl py-2'>
-        <i className='mr-2 fas fa-tag' />
-        {locale.COMMON.TAGS}: {tag}
+      <div className='simple-page-heading'>
+        <h1>
+          {locale.COMMON.TAGS}：{tag}
+        </h1>
+        <p>与「{tag}」相关的文章。</p>
       </div>
     )
   } else if (category) {
     return (
-      <div className='flex items-center text-xl py-2'>
-        <i className='mr-2 fas fa-th' />
-        {locale.COMMON.CATEGORY}: {category}
+      <div className='simple-page-heading'>
+        <h1>
+          {locale.COMMON.CATEGORY}：{category}
+        </h1>
+        <p>按主题整理的实践与记录。</p>
       </div>
     )
   } else {
-    return <></>
+    return (
+      <div className='simple-section-heading'>
+        <h2>{keyword ? `「${keyword}」的搜索结果` : '文章列表'}</h2>
+        {typeof (postCount ?? posts?.length) === 'number' && (
+          <span>{postCount ?? posts.length} 篇文章</span>
+        )}
+      </div>
+    )
   }
 }

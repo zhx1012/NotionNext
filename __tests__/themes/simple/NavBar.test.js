@@ -28,3 +28,11 @@ it('opens search from the keyboard-accessible button and encodes the query', () 
   fireEvent.keyDown(input, { key: 'Enter' })
   expect(push).toHaveBeenCalledWith('/search/a%2Fb%3F')
 })
+
+it('closes inline search on Escape and returns focus to its trigger', () => {
+  render(<NavBar />)
+  fireEvent.click(screen.getByRole('button', { name: '搜索' }))
+  fireEvent.keyDown(screen.getByRole('searchbox'), { key: 'Escape' })
+  expect(screen.queryByRole('searchbox')).not.toBeInTheDocument()
+  expect(screen.getByRole('button', { name: '搜索' })).toHaveFocus()
+})

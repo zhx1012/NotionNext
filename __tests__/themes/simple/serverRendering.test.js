@@ -5,6 +5,7 @@ import Loadable from 'next/dist/shared/lib/loadable.shared-runtime'
 import { DynamicLayout, getBaseLayoutByTheme } from '@/themes/theme'
 
 jest.unmock('next/dynamic')
+jest.mock('notion-utils', () => ({ uuidToId: id => id.replaceAll('-', '') }))
 jest.mock('next/config', () => () => ({
   publicRuntimeConfig: { THEMES: ['simple', 'example'] }
 }))
@@ -35,6 +36,7 @@ const post = {
   slug: 'article/public-post',
   title: 'Public article title',
   summary: 'Public article summary',
+  toc: [{ id: 'private-heading', text: 'Protected outline', indentLevel: 0 }],
   testBody: 'Public article body',
   type: 'Post',
   publishDate: '2026-12-05',
@@ -69,6 +71,7 @@ it('includes a public article title and body before browser scripts run', () => 
   const html = renderPage('LayoutSlug', { post, lock: false })
   expect(html).toContain('Public article title')
   expect(html).toContain('Public article body')
+  expect(html).toMatch(/<h1>.*Public article title.*<\/h1>/)
 })
 
 it('renders the lock without revealing protected content', () => {
@@ -76,4 +79,6 @@ it('renders the lock without revealing protected content', () => {
   expect(html).toContain('Locked article')
   expect(html).not.toContain('Public article body')
   expect(html).not.toContain('Public article title')
+  expect(html).not.toContain('本文目录')
+  expect(html).not.toContain('Protected outline')
 })

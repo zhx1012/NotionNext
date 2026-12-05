@@ -54,17 +54,22 @@ export default function BlogListScroll(props) {
   })
 
   return (
-    <div id='posts-wrapper' className='w-full md:pr-8 mb-12' ref={targetRef}>
+    <div id='posts-wrapper' className='w-full mb-12' ref={targetRef}>
       {postsToShow.map(p => (
         <BlogItem key={p.id} post={p} />
       ))}
 
-      <div
-        onClick={handleGetMore}
-        className='w-full my-4 py-4 text-center cursor-pointer '>
-        {' '}
-        {hasMore ? locale.COMMON.MORE : `${locale.COMMON.NO_MORE} 😰`}{' '}
-      </div>
+      {hasMore ? (
+        <button
+          type='button'
+          onClick={handleGetMore}
+          className='simple-load-more'
+        >
+          {locale.COMMON.MORE}
+        </button>
+      ) : (
+        <p className='simple-list-end'>{locale.COMMON.NO_MORE}</p>
+      )}
     </div>
   )
 }

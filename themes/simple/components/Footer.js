@@ -1,6 +1,5 @@
 import AnalyticsBusuanzi from '@/components/AnalyticsBusuanzi'
 import { BeiAnGongAn } from '@/components/BeiAnGongAn'
-import DarkModeButton from '@/components/DarkModeButton'
 import { siteConfig } from '@/lib/config'
 
 /**
@@ -17,13 +16,10 @@ export default function Footer(props) {
     parseInt(since) < currentYear ? since + '-' + currentYear : currentYear
 
   return (
-    <footer className='relative w-full bg-black px-6 border-t'>
-      <DarkModeButton className='text-center pt-4' />
-
-      <div className='text-yellow-300 container mx-auto max-w-4xl py-6 md:flex flex-wrap md:flex-no-wrap md:justify-between items-center text-sm'>
+    <footer className='simple-footer'>
+      <div className='simple-shell simple-footer-inner'>
         <div className='text-center'>
-          &copy;{`${copyrightDate}`} {siteConfig('AUTHOR')}. All rights
-          reserved.
+          &copy; {`${copyrightDate}`} {siteConfig('AUTHOR')}
         </div>
         <div className='md:p-0 text-center md:text-right text-xs'>
           {/* 右侧链接 */}
@@ -31,7 +27,8 @@ export default function Footer(props) {
           {siteConfig('BEI_AN') && (
             <a
               href={siteConfig('BEI_AN_LINK')}
-              className='no-underline hover:underline ml-4'>
+              className='no-underline hover:underline ml-4'
+            >
               {siteConfig('BEI_AN')}
             </a>
           )}
@@ -42,12 +39,14 @@ export default function Footer(props) {
             </div>
           )}
           <span className='no-underline ml-4'>
-            Powered by
+            由{' '}
             <a
               href='https://github.com/notionnext-org/NotionNext'
-              className=' hover:underline'>
-              NotionNext {siteConfig('VERSION')}
-            </a>
+              className=' hover:underline'
+            >
+              NotionNext
+            </a>{' '}
+            驱动
           </span>
         </div>
       </div>
