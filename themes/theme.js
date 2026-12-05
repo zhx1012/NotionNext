@@ -4,6 +4,25 @@ import dynamic from 'next/dynamic'
 import { useRouter } from 'next/router'
 import { getQueryParam, getQueryVariable, isBrowser } from '../lib/utils'
 
+// Register Simple at module scope so Next can preload it before server rendering.
+// Keep a separate chunk, including when visitors select another theme.
+const SimpleThemeLayout = dynamic(() =>
+  import('./simple').then(themeModule => function SimpleThemeLayout({
+    layoutName,
+    ...props
+  }) {
+    const Layout = themeModule[layoutName] || themeModule.LayoutSlug
+    return <Layout {...props} />
+  })
+)
+const simpleLayouts = Object.fromEntries(
+  ['LayoutBase', 'LayoutIndex', 'LayoutPostList', 'LayoutSearch', 'LayoutArchive',
+    'LayoutSlug', 'Layout404', 'LayoutCategoryIndex', 'LayoutTagIndex']
+    .map(layoutName => [layoutName, function SimpleLayout(props) {
+      return <SimpleThemeLayout {...props} layoutName={layoutName} />
+    }])
+)
+
 // 在next.config.js中扫描所有主题
 export const { THEMES = [] } = getConfig()?.publicRuntimeConfig || {}
 const baseLayoutCache = new Map()
@@ -191,6 +210,9 @@ const getCurrentTheme = (router, fallbackTheme) => {
  */
 export const getBaseLayoutByTheme = theme => {
   const normalizedTheme = normalizeThemeName(theme)
+  // The site's default theme must be available during the first server render.
+  // A dynamic component created here misses Next's earlier preload pass.
+  if (normalizedTheme === 'simple') return simpleLayouts.LayoutBase
   if (baseLayoutCache.has(normalizedTheme)) {
     return baseLayoutCache.get(normalizedTheme)
   }
@@ -222,6 +244,10 @@ export const DynamicLayout = props => {
 export const useLayoutByTheme = ({ layoutName, theme }) => {
   const router = useRouter()
   const themeQuery = getCurrentTheme(router, theme)
+  if (themeQuery === 'simple') {
+    scheduleFixThemeDOM(themeQuery === BLOG.THEME ? 80 : 240)
+    return getThemeExport(simpleLayouts, layoutName) || simpleLayouts.LayoutSlug
+  }
   const cacheKey = `${themeQuery}:${layoutName}`
 
   if (layoutByThemeCache.has(cacheKey)) {

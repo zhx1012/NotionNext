@@ -1,0 +1,79 @@
+/** @jest-environment node */
+import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import Loadable from 'next/dist/shared/lib/loadable.shared-runtime'
+import { DynamicLayout, getBaseLayoutByTheme } from '@/themes/theme'
+
+jest.unmock('next/dynamic')
+jest.mock('next/config', () => () => ({
+  publicRuntimeConfig: { THEMES: ['simple', 'example'] }
+}))
+jest.mock('@/components/NotionPage', () => ({ post }) => (
+  <div>{post?.testBody}</div>
+))
+jest.mock('@/components/GoogleAdsense', () => ({ AdSlot: () => null }))
+jest.mock('@/lib/global', () => ({
+  getGlobalSnapshot: () => ({ NOTION_CONFIG: { AUTHOR: 'Max' } }),
+  useGlobal: () => ({
+    onLoading: false,
+    fullWidth: false,
+    NOTION_CONFIG: {},
+    locale: {
+      ...require('@/lib/lang/en-US').default,
+      COMMON: {
+        ...require('@/lib/lang/en-US').default.COMMON,
+        ARTICLE_LOCK_TIPS: 'Locked article',
+        SUBMIT: 'Submit'
+      }
+    }
+  })
+}))
+
+const post = {
+  id: 'public-post',
+  href: '/article/public-post',
+  slug: 'article/public-post',
+  title: 'Public article title',
+  summary: 'Public article summary',
+  testBody: 'Public article body',
+  type: 'Post',
+  publishDate: '2026-12-05',
+  publishDay: '2026-12-05',
+  lastEditedDay: '2026-12-05'
+}
+
+beforeAll(async () => {
+  // Match Next's server preload before the first page render. Calling preload
+  // after rendering would hide a layout created too late inside a component.
+  await Loadable.preloadAll()
+})
+
+function renderPage(layoutName, props) {
+  const Base = getBaseLayoutByTheme('simple')
+  return renderToStaticMarkup(
+    <Base {...props}>
+      <DynamicLayout theme='simple' layoutName={layoutName} {...props} />
+    </Base>
+  )
+}
+
+it('includes the article link and summary in the first server response', () => {
+  const html = renderPage('LayoutIndex', { posts: [post], postCount: 1 })
+  expect(html).toContain('href="/article/public-post"')
+  expect(html).toContain('Public article title')
+  expect(html).toContain('Public article summary')
+  expect(html).not.toContain('opacity-0 translate-y-16')
+})
+
+it('includes a public article title and body before browser scripts run', () => {
+  const html = renderPage('LayoutSlug', { post, lock: false })
+  expect(html).toContain('Public article title')
+  expect(html).toContain('Public article body')
+})
+
+it('renders the lock without revealing protected content', () => {
+  const html = renderPage('LayoutSlug', { post, lock: true })
+  expect(html).toContain('Locked article')
+  expect(html).not.toContain('Public article body')
+  expect(html).not.toContain('Public article title')
+})
