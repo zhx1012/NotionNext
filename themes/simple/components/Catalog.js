@@ -43,13 +43,21 @@ const Catalog = ({ post }) => {
       const index = post?.toc?.findIndex(
         obj => uuidToId(obj.id) === currentSectionId
       )
-      tRef?.current?.scrollTo({ top: 28 * index, behavior: 'smooth' })
+      const current = tRef.current?.querySelector('[aria-current="location"]')
+      if (index >= 0 && current && tRef.current) {
+        const parent = tRef.current.getBoundingClientRect()
+        const item = current.getBoundingClientRect()
+        if (item.top < parent.top || item.bottom > parent.bottom) {
+          tRef.current.scrollTop += item.top - parent.top
+        }
+      }
     }, throttleMs)
 
     window.addEventListener('scroll', actionSectionScrollSpy, { passive: true })
     actionSectionScrollSpy()
     return () => {
       window.removeEventListener('scroll', actionSectionScrollSpy)
+      actionSectionScrollSpy.cancel()
     }
   }, [post])
 
@@ -59,38 +67,32 @@ const Catalog = ({ post }) => {
   }
 
   return (
-    <div className='px-3 '>
-      <div className='dark:text-white mb-2'>
-        <i className='mr-1 fas fa-stream' />
-        {locale.COMMON.TABLE_OF_CONTENTS}
-      </div>
+    <section className='simple-catalog'>
+      <h2>{locale.COMMON.TABLE_OF_CONTENTS}</h2>
 
-      <div
-        className='overflow-y-auto overscroll-none max-h-36 lg:max-h-96 scroll-hidden'
-        ref={tRef}>
-        <nav className='h-full  text-black'>
-          {post?.toc?.map(tocItem => {
-            const id = uuidToId(tocItem.id)
-            return (
-              <a
-                key={id}
-                href={`#${id}`}
-                className={`${activeSection === id && 'dark:border-white border-red-700 text-red-700 font-bold'} hover:font-semibold border-l pl-4 block hover:text-red-600 border-lduration-300 transform dark:text-red-400 dark:border-red-400
-                notion-table-of-contents-item-indent-level-${tocItem.indentLevel} catalog-item `}>
-                <span
-                  style={{
-                    display: 'inline-block',
-                    marginLeft: tocItem.indentLevel * 16
-                  }}
-                  className={`truncate ${activeSection === id ? ' font-bold text-red-600 dark:text-white underline' : ''}`}>
-                  {tocItem.text}
-                </span>
-              </a>
-            )
-          })}
-        </nav>
-      </div>
-    </div>
+      <nav ref={tRef} aria-label={locale.COMMON.TABLE_OF_CONTENTS}>
+        {post?.toc?.map(tocItem => {
+          const id = uuidToId(tocItem.id)
+          return (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={activeSection === id ? 'location' : undefined}
+              className='catalog-item'
+            >
+              <span
+                style={{
+                  display: 'inline-block',
+                  marginLeft: tocItem.indentLevel * 16
+                }}
+              >
+                {tocItem.text}
+              </span>
+            </a>
+          )
+        })}
+      </nav>
+    </section>
   )
 }
 

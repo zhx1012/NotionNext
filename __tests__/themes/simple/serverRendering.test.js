@@ -5,6 +5,7 @@ import Loadable from 'next/dist/shared/lib/loadable.shared-runtime'
 import { DynamicLayout, getBaseLayoutByTheme } from '@/themes/theme'
 
 jest.unmock('next/dynamic')
+jest.mock('notion-utils', () => ({ uuidToId: id => id.replaceAll('-', '') }))
 jest.mock('next/config', () => () => ({
   publicRuntimeConfig: { THEMES: ['simple', 'example'] }
 }))
@@ -35,6 +36,7 @@ const post = {
   slug: 'article/public-post',
   title: 'Public article title',
   summary: 'Public article summary',
+  toc: [{ id: 'private-heading', text: 'Protected outline', indentLevel: 0 }],
   testBody: 'Public article body',
   type: 'Post',
   publishDate: '2026-12-05',
@@ -69,11 +71,35 @@ it('includes a public article title and body before browser scripts run', () => 
   const html = renderPage('LayoutSlug', { post, lock: false })
   expect(html).toContain('Public article title')
   expect(html).toContain('Public article body')
+  expect(html).toMatch(/<h1>.*Public article title.*<\/h1>/)
 })
 
 it('renders the lock without revealing protected content', () => {
-  const html = renderPage('LayoutSlug', { post, lock: true })
+  const html = renderPage('LayoutSlug', {
+    post,
+    lock: true,
+    next: { title: 'Hidden continuation', href: '/next' }
+  })
   expect(html).toContain('Locked article')
   expect(html).not.toContain('Public article body')
   expect(html).not.toContain('Public article title')
+  expect(html).not.toContain('本文目录')
+  expect(html).not.toContain('Protected outline')
+  expect(html).not.toContain('Hidden continuation')
+})
+
+it('includes continuation links in the initial article HTML without duplicate destinations', () => {
+  const next = {
+    id: 'next',
+    title: 'Next public article',
+    href: '/article/Existing_Case'
+  }
+  const html = renderPage('LayoutSlug', {
+    post,
+    lock: false,
+    next,
+    recommendPosts: [next]
+  })
+  expect(html).toContain('接着读一篇')
+  expect(html.match(/href="\/article\/Existing_Case"/g)).toHaveLength(1)
 })

@@ -43,7 +43,7 @@ it.each([0, 1, 2])(
 it('only links to the next page from the first page', () => {
   render(<BlogListPage posts={[]} postCount={5} />)
   expect(screen.getAllByRole('link')).toHaveLength(1)
-  expect(screen.getByRole('link', { name: /OLDER POSTS/ })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: /下一页/ })).toHaveAttribute(
     'href',
     '/search/Python/page/2'
   )
@@ -54,7 +54,7 @@ it('only links to the previous page at the end and preserves a search query', ()
   query = { s: 'C++' }
   render(<BlogListPage page={2} posts={[]} postCount={4} />)
   expect(screen.getAllByRole('link')).toHaveLength(1)
-  expect(screen.getByRole('link', { name: /NEWER POSTS/ })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: /上一页/ })).toHaveAttribute(
     'href',
     '/search/?s=C%2B%2B'
   )

@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { LayoutSearch } from '@/themes/simple'
 
 jest.mock('next/dynamic', () => loader => require('react').lazy(loader))
+jest.mock('notion-utils', () => ({ uuidToId: id => id.replaceAll('-', '') }))
 jest.mock('@/components/GoogleAdsense', () => ({ AdSlot: () => null }))
 jest.mock('@/components/NotionPage', () => () => null)
 jest.mock('@/components/Mark', () => () => {})

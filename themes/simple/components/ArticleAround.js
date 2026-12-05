@@ -6,27 +6,23 @@ import SmartLink from '@/components/SmartLink'
  * @returns
  */
 export default function ArticleAround({ prev, next }) {
-  if (!prev || !next) {
+  if (!prev && !next) {
     return <></>
   }
   return (
-        <section className='text-gray-800 dark:text-gray-400 h-12 flex items-center justify-between space-x-5 my-4'>
-            {prev && <SmartLink
-                href={`/${prev.slug}`}
-                passHref
-                className='text-sm cursor-pointer justify-start items-center flex hover:underline duration-300'>
-
-                <i className='mr-1 fas fa-angle-double-left' />{prev.title}
-
-            </SmartLink>}
-            {next && <SmartLink
-                href={`/${next.slug}`}
-                passHref
-                className='text-sm cursor-pointer justify-end items-center flex hover:underline duration-300'>
-                {next.title}
-                <i className='ml-1 my-1 fas fa-angle-double-right' />
-
-            </SmartLink>}
-        </section>
+    <nav className='simple-article-around' aria-label='相邻文章'>
+      {prev && (
+        <SmartLink href={prev.href || `/${prev.slug}`} passHref>
+          <span>← 上一篇</span>
+          <strong>{prev.title}</strong>
+        </SmartLink>
+      )}
+      {next && (
+        <SmartLink href={next.href || `/${next.slug}`} passHref>
+          <span>下一篇 →</span>
+          <strong>{next.title}</strong>
+        </SmartLink>
+      )}
+    </nav>
   )
 }

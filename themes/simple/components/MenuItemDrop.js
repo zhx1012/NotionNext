@@ -1,67 +1,81 @@
 import SmartLink from '@/components/SmartLink'
-import { useState } from 'react'
+import { useRouter } from 'next/router'
+import { useEffect, useId, useRef, useState } from 'react'
 
 export const MenuItemDrop = ({ link }) => {
-  const [show, changeShow] = useState(false)
-  const hasSubMenu = link?.subMenus?.length > 0
-
-  if (!link || !link.show) {
-    return null
-  }
-
+  const [show, setShow] = useState(false)
+  const toggleRef = useRef(null)
+  const id = useId()
+  const { asPath = '/' } = useRouter()
+  const path = asPath.split(/[?#]/)[0]
+  const isActive = href =>
+    href === '/'
+      ? path === '/'
+      : href && (path === href || path.startsWith(`${href}/`))
+  useEffect(() => setShow(false), [asPath])
+  if (!link?.show) return null
+  const hasSubMenu = link.subMenus?.length > 0
+  const active = hasSubMenu
+    ? link.subMenus.some(item => isActive(item.href))
+    : isActive(link.href)
   return (
-    <div
-      onMouseOver={() => changeShow(true)}
-      onMouseOut={() => changeShow(false)}>
-      {!hasSubMenu && (
-        <SmartLink
-          href={link?.href}
-          target={link?.target}
-          className=' menu-link pl-2 pr-4 text-gray-700 dark:text-gray-200 no-underline tracking-widest pb-1'>
-          {link?.icon && (
-            <span className='mr-2'>
-              <i className={link.icon} />
-            </span>
-          )}
-          {link?.name}
-        </SmartLink>
-      )}
-
-      {hasSubMenu && (
+    <li
+      className={`simple-menu-item ${!hasSubMenu && link.href === '/search' ? 'simple-search-page-link' : ''}`}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setShow(false)
+      }}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && show) {
+          event.preventDefault()
+          setShow(false)
+          toggleRef.current?.focus()
+        }
+      }}
+    >
+      {hasSubMenu ? (
         <>
-          <div className='cursor-pointer  menu-link pl-2 pr-4 text-gray-700 dark:text-gray-200 no-underline tracking-widest pb-1'>
-            {link?.icon && (
-              <span className='mr-2'>
-                <i className={link.icon} />
-              </span>
-            )}{' '}
-            {link?.name}
-            <i
-              className={`ml-2 fas fa-chevron-down duration-500 transition-all ${show ? ' rotate-180' : ''}`}></i>
-          </div>
-        </>
-      )}
-
-      {/* 子菜单 */}
-      {hasSubMenu && (
-        <ul
-          className={`${show ? 'visible opacity-100 top-12' : 'invisible opacity-0 top-10'} border-gray-100  bg-white  dark:bg-black dark:border-gray-800 transition-all duration-300 z-20 absolute block drop-shadow-lg `}>
-          {link.subMenus.map((sLink, index) => {
-            return (
-              <li
-                key={index}
-                className='not:last-child:border-b-0 border-b text-blue-600 dark:text-blue-300 hover:bg-gray-50 dark:hover:bg-gray-900 tracking-widest transition-all duration-200 dark:border-gray-800  py-3 pr-6 pl-2'>
-                <SmartLink href={sLink.href} target={link?.target}>
-                  <span className='text-sm text-nowrap'>
-                    {sLink?.icon && <i className={sLink?.icon}> &nbsp; </i>}
-                    {sLink.title}
-                  </span>
+          <button
+            ref={toggleRef}
+            type='button'
+            className={`simple-menu-link ${active ? 'is-active' : ''}`}
+            aria-expanded={show}
+            aria-controls={id}
+            onClick={() => setShow(!show)}
+          >
+            {link.name}
+            <i className='fas fa-chevron-down' aria-hidden='true' />
+          </button>
+          <ul id={id} className='simple-submenu' hidden={!show}>
+            {link.subMenus.map((item, index) => (
+              <li key={index}>
+                <SmartLink
+                  href={item.href}
+                  target={item.target || link.target}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {item.title || item.name}
                 </SmartLink>
               </li>
-            )
-          })}
-        </ul>
+            ))}
+          </ul>
+          <noscript>
+            <style>
+              {
+                '.simple-submenu[hidden]{display:block!important;position:static!important}'
+              }
+            </style>
+          </noscript>
+        </>
+      ) : (
+        <SmartLink
+          href={link.href}
+          target={link.target}
+          className='simple-menu-link'
+          aria-current={active ? 'page' : undefined}
+        >
+          {link.name}
+        </SmartLink>
       )}
-    </div>
+    </li>
   )
 }

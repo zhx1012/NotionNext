@@ -44,7 +44,7 @@ it('supports clearing, empty search, and keyword changes after navigation', asyn
   expect(input).toHaveValue('Python')
   rerender(<SearchInput keyword='Notion' />)
   expect(input).toHaveValue('Notion')
-  fireEvent.click(screen.getByRole('button', { name: 'Clear' }))
+  fireEvent.click(screen.getByRole('button', { name: '清空搜索' }))
   expect(input).toHaveValue('')
   expect(input).toHaveFocus()
   fireEvent.click(screen.getByRole('button', { name: '搜索' }))

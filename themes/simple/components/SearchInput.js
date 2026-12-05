@@ -49,15 +49,13 @@ const SearchInput = ({ keyword = '', cRef, className = '' }) => {
   }
 
   return (
-    <div
-      className={`flex w-full items-center bg-gray-100 dark:bg-gray-900 ${className}`}
-    >
+    <div className={`simple-search-field ${className}`}>
       <input
         ref={searchInputRef}
         type='search'
         aria-label={searchLabel}
         placeholder={searchLabel}
-        className='outline-none w-full min-w-0 text-sm px-2 transition focus:shadow-lg font-light leading-10 text-black bg-gray-100 dark:bg-gray-900 dark:text-white'
+        className='w-full min-w-0'
         value={searchValue}
         onChange={event => setSearchValue(event.target.value)}
         onKeyDown={handleKeyDown}
@@ -71,7 +69,8 @@ const SearchInput = ({ keyword = '', cRef, className = '' }) => {
       {searchValue && (
         <button
           type='button'
-          aria-label='Clear'
+          aria-label='清空搜索'
+          title='清空搜索'
           className='px-3 py-2 text-gray-500 dark:text-gray-300'
           onClick={cleanSearch}
         >

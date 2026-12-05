@@ -1,20 +1,45 @@
 const CONFIG = {
-
   SIMPLE_LOGO_IMG: '/Logo.webp',
   SIMPLE_TOP_BAR: true, // 显示顶栏
   SIMPLE_TOP_BAR_CONTENT: process.env.NEXT_PUBLIC_THEME_SIMPLE_TOP_TIPS || '',
-  SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '<div>编程爱好者<br/>/互联网从业者<br/>/知识分享博主</div>',
+  SIMPLE_HOME_TITLE: '技术实践与学习笔记',
+  SIMPLE_ABOUT_DESCRIPTION:
+    '这里整理代码实践、工具使用与学习笔记，让解决过的问题成为可以回看的记录。',
+  SIMPLE_CATEGORY_DESCRIPTIONS: {
+    技术分享: '代码、工具与解决问题的过程。',
+    学习笔记: '把学习中的理解与尝试整理成文。'
+  },
+  SIMPLE_ANNOUNCEMENT_ENABLE: false, // 需要展示 Notion 公告时开启
+  SIMPLE_LOGO_DESCRIPTION:
+    process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION ||
+    '记录代码、工具与学习中的发现。',
 
   SIMPLE_AUTHOR_LINK: process.env.NEXT_PUBLIC_AUTHOR_LINK || '#',
 
   SIMPLE_POST_AD_ENABLE: process.env.NEXT_PUBLIC_SIMPLE_POST_AD_ENABLE || false, // 文章列表是否插入广告
 
-  SIMPLE_COLOR_PRIMARY: '#dd3333',
-  SIMPLE_COLOR_TITLE: '#276077',
+  SIMPLE_COLOR_PRIMARY: '#245dc1',
+  SIMPLE_COLOR_TITLE: '#20232a',
+  SIMPLE_COLOR_PRIMARY_DARK: '#91b8ff',
+  SIMPLE_COLOR_TITLE_DARK: '#f3f4f6',
+  SIMPLE_COLOR_BG: '#ffffff',
+  SIMPLE_COLOR_BG_DARK: '#15171b',
+  SIMPLE_COLOR_CARD: '#f5f6f8',
+  SIMPLE_COLOR_CARD_DARK: '#202329',
+  SIMPLE_COLOR_TEXT: '#20232a',
+  SIMPLE_COLOR_TEXT_DARK: '#f3f4f6',
+  SIMPLE_COLOR_TEXT_SECONDARY: '#606875',
+  SIMPLE_COLOR_TEXT_SECONDARY_DARK: '#a8afba',
+  SIMPLE_COLOR_BORDER: '#e4e7ec',
+  SIMPLE_COLOR_BORDER_DARK: '#343942',
+  SIMPLE_LIVE2D_ENABLE: false, // 阅读布局默认关闭装饰动画，可按需恢复
+  SIMPLE_POST_TITLE_ICON: false, // 列表隐藏文章图标，文章详情仍使用全局配置
 
-  SIMPLE_POST_COVER_ENABLE: process.env.NEXT_PUBLIC_SIMPLE_POST_COVER_ENABLE || false, // 是否展示博客封面
+  SIMPLE_POST_COVER_ENABLE:
+    process.env.NEXT_PUBLIC_SIMPLE_POST_COVER_ENABLE || false, // 是否展示博客封面
 
-  SIMPLE_ARTICLE_RECOMMEND_POSTS: process.env.NEXT_PUBLIC_SIMPLE_ARTICLE_RECOMMEND_POSTS || true, // 文章详情底部显示推荐
+  SIMPLE_ARTICLE_RECOMMEND_POSTS:
+    process.env.NEXT_PUBLIC_SIMPLE_ARTICLE_RECOMMEND_POSTS || true, // 文章详情底部显示推荐
 
   // 菜单配置
   SIMPLE_MENU_CATEGORY: true, // 显示分类
