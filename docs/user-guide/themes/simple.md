@@ -15,6 +15,12 @@
 
 首页标题使用 `SIMPLE_HOME_TITLE`，介绍仍使用 `SIMPLE_LOGO_DESCRIPTION`。默认文案为「技术实践与学习笔记」和「记录代码、工具与学习中的发现。」；Notion Config 的同名启用项优先于本地值。作者姓名仍来自 `AUTHOR`。未设置有效 `SIMPLE_AUTHOR_LINK` 时显示姓名文本，避免跳到无意义的 `#`。
 
+首页文章列表前展示已有分类及篇数，侧栏「关于这里」使用 `SIMPLE_ABOUT_DESCRIPTION`，只说明本站内容。`SIMPLE_CATEGORY_DESCRIPTIONS` 在主题配置中以分类名称为键、说明为值，供分类页展示；没有说明的分类仍可正常浏览。修改文案前先检查启用的 Notion 同名配置是否覆盖本地默认值。
+
+`SIMPLE_ANNOUNCEMENT_ENABLE` 默认 `false`，侧栏不显示原 Notion 公告；需要恢复时将此项设为 `true`。这不会删除或改写 Notion 公告正文。
+
+文章顶部合并返回与分类入口，标签移到文末。「接着读一篇」保留相邻文章，并对相关推荐去重、排除当前文章和受保护或非公开记录；相关推荐最多三篇，继续使用原文章地址。分享按钮收进「分享这篇文章」，展开后选择平台；浏览器脚本不可用时提示复制页面地址。页脚提供已有 RSS 订阅及分类、标签、归档和搜索入口。
+
 `SIMPLE_LIVE2D_ENABLE` 默认 `false`。需要恢复侧栏宠物时在 Notion Config 启用此项并设为 `true`，同时保留全局 Live2D 配置。访问量仍由页脚承接，不再占用品牌栏。
 
 浅/深色均有独立语义色：`SIMPLE_COLOR_PRIMARY` / `_DARK`（链接）、`SIMPLE_COLOR_TITLE` / `_DARK`（标题）、`SIMPLE_COLOR_BG`、`CARD`、`TEXT`、`TEXT_SECONDARY`、`BORDER` 及对应 `_DARK` 项。换色后应同时检查两种外观的正文、链接、焦点与代码注释对比度。样式集中在 `themes/simple/style.js`，都限定于 `#theme-simple`。
@@ -62,6 +68,12 @@ const CONFIG = {
   SIMPLE_TOP_BAR: true, // 显示顶栏
   SIMPLE_TOP_BAR_CONTENT: process.env.NEXT_PUBLIC_THEME_SIMPLE_TOP_TIPS || '',
   SIMPLE_HOME_TITLE: '技术实践与学习笔记',
+  SIMPLE_ABOUT_DESCRIPTION: '这里整理代码实践、工具使用与学习笔记，让解决过的问题成为可以回看的记录。',
+  SIMPLE_CATEGORY_DESCRIPTIONS: {
+    技术分享: '代码、工具与解决问题的过程。',
+    学习笔记: '把学习中的理解与尝试整理成文。'
+  },
+  SIMPLE_ANNOUNCEMENT_ENABLE: false,
   SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '记录代码、工具与学习中的发现。',
 
   SIMPLE_AUTHOR_LINK: process.env.NEXT_PUBLIC_AUTHOR_LINK || '#',
