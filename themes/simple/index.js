@@ -4,7 +4,6 @@ import NotionPage from '@/components/NotionPage'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { isBrowser } from '@/lib/utils'
-import { Transition } from '@headlessui/react'
 import dynamic from 'next/dynamic'
 import SmartLink from '@/components/SmartLink'
 import { createContext, useContext, useEffect, useRef } from 'react'
@@ -80,21 +79,12 @@ const LayoutBase = props => {
             tabIndex={-1}
             className='w-full min-w-0 flex-grow'
           >
-            <Transition
-              show={!onLoading}
-              appear={false}
-              enter='transition-opacity duration-150'
-              enterFrom='opacity-0'
-              enterTo='opacity-100'
-              leave='transition-opacity duration-150'
-              leaveFrom='opacity-100'
-              leaveTo='opacity-0'
-              unmount={false}
-            >
+            {/* Keep reading content visible while the next route is loading. */}
+            <div aria-busy={onLoading}>
               {slotTop}
 
               {children}
-            </Transition>
+            </div>
             <AdSlot type='native' />
           </div>
 
