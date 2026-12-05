@@ -1,6 +1,7 @@
 import { siteConfig } from '@/lib/config'
+import { useGlobal } from '@/lib/global'
 import { useRouter } from 'next/router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useSimpleGlobal } from '..'
 import { MenuList } from './MenuList'
 
@@ -13,21 +14,25 @@ export default function NavBar(props) {
   const [showSearchInput, changeShowSearchInput] = useState(false)
   const router = useRouter()
   const { searchModal } = useSimpleGlobal()
+  const { locale } = useGlobal()
+  const composing = useRef(false)
 
   // 展示搜索框
   const toggleShowSearchInput = () => {
     if (siteConfig('ALGOLIA_APP_ID')) {
-      searchModal.current.openSearch()
+      searchModal.current?.openSearch()
     } else {
       changeShowSearchInput(!showSearchInput)
     }
   }
 
-  const onKeyUp = e => {
-    if (e.keyCode === 13) {
-      const search = document.getElementById('simple-search').value
+  const onKeyDown = e => {
+    if (composing.current || e.nativeEvent.isComposing || e.keyCode === 229)
+      return
+    if (e.key === 'Enter') {
+      const search = e.currentTarget.value.trim()
       if (search) {
-        router.push({ pathname: '/search/' + search })
+        router.push(`/search/${encodeURIComponent(search)}`)
       }
     }
   }
@@ -36,20 +41,27 @@ export default function NavBar(props) {
     <nav className='w-full bg-white md:pt-0  relative z-20 shadow border-t border-gray-100 dark:border-hexo-black-gray dark:bg-black'>
       <div
         id='nav-bar-inner'
-        className='h-12 mx-auto max-w-9/10 justify-between items-center text-sm md:text-md md:justify-start'>
+        className='h-12 mx-auto max-w-9/10 justify-between items-center text-sm md:text-md md:justify-start'
+      >
         {/* 左侧菜单 */}
         <div className='h-full w-full float-left text-center md:text-left flex flex-wrap items-stretch md:justify-start md:items-start space-x-4'>
           {showSearchInput && (
             <input
               autoFocus
               id='simple-search'
-              onKeyUp={onKeyUp}
+              onKeyDown={onKeyDown}
+              onCompositionStart={() => {
+                composing.current = true
+              }}
+              onCompositionEnd={() => {
+                composing.current = false
+              }}
               className='float-left w-full outline-none h-full px-4'
-              aria-label='Submit search'
+              aria-label={locale?.SEARCH?.ARTICLES || 'Search articles'}
               type='search'
               name='s'
               autoComplete='off'
-              placeholder='Type then hit enter to search...'
+              placeholder={locale?.SEARCH?.ARTICLES || 'Search articles'}
             />
           )}
           {!showSearchInput && <MenuList {...props} />}
@@ -57,13 +69,19 @@ export default function NavBar(props) {
 
         <div className='absolute right-12 h-full text-center px-2 flex items-center text-blue-400  cursor-pointer'>
           {/* <!-- extra links --> */}
-          <i
+          <button
+            type='button'
+            aria-label={
+              showSearchInput ? 'Close search' : locale?.NAV?.SEARCH || 'Search'
+            }
+            aria-expanded={showSearchInput}
             className={
               showSearchInput
                 ? 'fa-regular fa-circle-xmark'
                 : 'fa-solid fa-magnifying-glass' + ' align-middle'
             }
-            onClick={toggleShowSearchInput}></i>
+            onClick={toggleShowSearchInput}
+          ></button>
         </div>
       </div>
     </nav>
