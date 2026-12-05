@@ -1,86 +1,99 @@
+import { useGlobal } from '@/lib/global'
 import { useRouter } from 'next/router'
-import { useImperativeHandle, useRef, useState } from 'react'
-let lock = false
+import { useEffect, useImperativeHandle, useRef, useState } from 'react'
 
-const SearchInput = ({ keyword, cRef, className }) => {
-  const [onLoading, setLoadingState] = useState(false)
+const SearchInput = ({ keyword = '', cRef, className = '' }) => {
   const router = useRouter()
-  const searchInputRef = useRef()
-  useImperativeHandle(cRef, () => {
-    return {
-      focus: () => {
-        searchInputRef?.current?.focus()
-      }
-    }
-  })
+  const { locale } = useGlobal()
+  const searchInputRef = useRef(null)
+  const composing = useRef(false)
+  const [searchValue, setSearchValue] = useState(keyword)
+  const [onLoading, setLoadingState] = useState(false)
+  const searchLabel = locale?.SEARCH?.ARTICLES || 'Search articles'
 
-  const handleSearch = () => {
-    const key = searchInputRef.current.value
+  useEffect(() => {
+    setSearchValue(keyword)
+  }, [keyword])
 
-    if (key && key !== '') {
-      setLoadingState(true)
-      location.href = '/search/' + key
-    } else {
-      router.push({ pathname: '/' }).then(r => {
-      })
+  useImperativeHandle(cRef, () => ({
+    focus: () => searchInputRef.current?.focus()
+  }))
+
+  const handleSearch = async () => {
+    if (composing.current || onLoading) return
+    const key = searchValue.trim()
+    setLoadingState(true)
+    try {
+      await router.push(key ? `/search/${encodeURIComponent(key)}` : '/search')
+    } catch (error) {
+      if (!error?.cancelled) console.error('Search navigation failed:', error)
+    } finally {
+      setLoadingState(false)
     }
   }
-  const handleKeyUp = (e) => {
-    if (e.keyCode === 13) { // 回车
-      handleSearch(searchInputRef.current.value)
-    } else if (e.keyCode === 27) { // ESC
-      cleanSearch()
-    }
-  }
+
   const cleanSearch = () => {
-    searchInputRef.current.value = ''
+    setSearchValue('')
+    searchInputRef.current?.focus()
   }
 
-  const [showClean, setShowClean] = useState(false)
-  const updateSearchKey = (val) => {
-    if (lock) {
+  const handleKeyDown = event => {
+    if (
+      composing.current ||
+      event.nativeEvent.isComposing ||
+      event.keyCode === 229
+    )
       return
-    }
-    searchInputRef.current.value = val
-
-    if (val) {
-      setShowClean(true)
-    } else {
-      setShowClean(false)
-    }
-  }
-  function lockSearchInput() {
-    lock = true
+    if (event.key === 'Enter') handleSearch()
+    if (event.key === 'Escape') cleanSearch()
   }
 
-  function unLockSearchInput() {
-    lock = false
-  }
-
-  return <div className={'flex w-full bg-gray-100 ' + className}>
-        <input
-            ref={searchInputRef}
-            type='text'
-            className={'outline-none w-full text-sm pl-2 transition focus:shadow-lg font-light leading-10 text-black bg-gray-100 dark:bg-gray-900 dark:text-white'}
-            onKeyUp={handleKeyUp}
-            onCompositionStart={lockSearchInput}
-            onCompositionUpdate={lockSearchInput}
-            onCompositionEnd={unLockSearchInput}
-            onChange={e => updateSearchKey(e.target.value)}
-            defaultValue={keyword}
+  return (
+    <div
+      className={`flex w-full items-center bg-gray-100 dark:bg-gray-900 ${className}`}
+    >
+      <input
+        ref={searchInputRef}
+        type='search'
+        aria-label={searchLabel}
+        placeholder={searchLabel}
+        className='outline-none w-full min-w-0 text-sm px-2 transition focus:shadow-lg font-light leading-10 text-black bg-gray-100 dark:bg-gray-900 dark:text-white'
+        value={searchValue}
+        onChange={event => setSearchValue(event.target.value)}
+        onKeyDown={handleKeyDown}
+        onCompositionStart={() => {
+          composing.current = true
+        }}
+        onCompositionEnd={() => {
+          composing.current = false
+        }}
+      />
+      {searchValue && (
+        <button
+          type='button'
+          aria-label='Clear'
+          className='px-3 py-2 text-gray-500 dark:text-gray-300'
+          onClick={cleanSearch}
+        >
+          <i className='fas fa-times' aria-hidden='true' />
+        </button>
+      )}
+      <button
+        type='button'
+        aria-label={locale?.NAV?.SEARCH || 'Search'}
+        disabled={onLoading}
+        className='px-3 py-2 text-gray-500 hover:text-black dark:text-gray-300 dark:hover:text-white'
+        onClick={() => {
+          void handleSearch()
+        }}
+      >
+        <i
+          className={`fas ${onLoading ? 'fa-spinner animate-spin' : 'fa-search'}`}
+          aria-hidden='true'
         />
-
-        <div className='-ml-8 cursor-pointer float-right items-center justify-center py-2'
-            onClick={handleSearch}>
-            <i className={`hover:text-black transform duration-200 text-gray-500  dark:hover:text-gray-300 cursor-pointer fas ${onLoading ? 'fa-spinner animate-spin' : 'fa-search'} `} />
-        </div>
-
-        {(showClean &&
-            <div className='-ml-12 cursor-pointer float-right items-center justify-center py-2'>
-                <i className='fas fa-times hover:text-black transform duration-200 text-gray-400 cursor-pointer   dark:hover:text-gray-300' onClick={cleanSearch} />
-            </div>
-        )}
+      </button>
     </div>
+  )
 }
 
 export default SearchInput
