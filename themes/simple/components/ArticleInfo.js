@@ -9,17 +9,22 @@ export default function ArticleInfo({ post }) {
   const authorLink = siteConfig('SIMPLE_AUTHOR_LINK', null, CONFIG)
   return (
     <header className='simple-article-header'>
-      <SmartLink href='/' className='simple-back-link'>
-        ← 返回文章列表
-      </SmartLink>
-      {post.category && (
-        <SmartLink
-          className='simple-article-category'
-          href={`/category/${encodeURIComponent(post.category)}`}
-        >
-          {post.category}
+      <nav className='simple-article-location' aria-label='文章位置'>
+        <SmartLink href='/' className='simple-back-link'>
+          <span aria-hidden='true'>←</span> 返回文章列表
         </SmartLink>
-      )}
+        {post.category && (
+          <>
+            <span aria-hidden='true'>/</span>
+            <SmartLink
+              className='simple-article-category'
+              href={`/category/${encodeURIComponent(post.category)}`}
+            >
+              {post.category}
+            </SmartLink>
+          </>
+        )}
+      </nav>
       <h1>
         {siteConfig('POST_TITLE_ICON') && (
           <span className='simple-post-icon'>
@@ -52,15 +57,6 @@ export default function ArticleInfo({ post }) {
               阅读 <span className='busuanzi_value_page_pv' />
             </span>
           </div>
-          {post.tags?.length > 0 && (
-            <div className='simple-post-tags'>
-              {post.tags.map(tag => (
-                <SmartLink href={`/tag/${encodeURIComponent(tag)}`} key={tag}>
-                  #{tag}
-                </SmartLink>
-              ))}
-            </div>
-          )}
         </>
       )}
     </header>

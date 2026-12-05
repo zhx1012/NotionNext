@@ -13,7 +13,7 @@ import CONFIG from '../config'
  * @returns
  */
 export default function SideBar(props) {
-  const { notice, post, lock, categoryOptions, tagOptions } = props
+  const { notice, post, lock, tagOptions } = props
   return (
     <>
       {!lock && (
@@ -24,29 +24,23 @@ export default function SideBar(props) {
 
       {!post && (
         <section className='simple-discover'>
-          <h2>探索文章</h2>
-          <p>从一个主题开始阅读。</p>
-          <div className='simple-category-links'>
-            {categoryOptions?.map(category => (
-              <SmartLink
-                key={category.name}
-                href={`/category/${encodeURIComponent(category.name)}`}
-              >
-                <span>{category.name}</span>
-                <span>{category.count}</span>
-              </SmartLink>
-            ))}
-          </div>
+          <h2>关于这里</h2>
+          <p className='simple-about-copy'>
+            {siteConfig('SIMPLE_ABOUT_DESCRIPTION', null, CONFIG)}
+          </p>
           {tagOptions?.length > 0 && (
-            <div className='simple-sidebar-tags'>
-              {tagOptions.map(tag => (
-                <SmartLink
-                  key={tag.name}
-                  href={`/tag/${encodeURIComponent(tag.name)}`}
-                >
-                  #{tag.name}
-                </SmartLink>
-              ))}
+            <div className='simple-sidebar-topics'>
+              <h3>从关键词开始</h3>
+              <div className='simple-sidebar-tags'>
+                {tagOptions.map(tag => (
+                  <SmartLink
+                    key={tag.name}
+                    href={`/tag/${encodeURIComponent(tag.name)}`}
+                  >
+                    #{tag.name}
+                  </SmartLink>
+                ))}
+              </div>
             </div>
           )}
           <SmartLink href='/archive' className='simple-read-link'>
@@ -56,7 +50,9 @@ export default function SideBar(props) {
       )}
       {siteConfig('SIMPLE_LIVE2D_ENABLE', false, CONFIG) && <Live2D />}
 
-      <Announcement post={notice} />
+      {siteConfig('SIMPLE_ANNOUNCEMENT_ENABLE', false, CONFIG) && (
+        <Announcement post={notice} />
+      )}
 
       <AdSlot />
       <WWAds orientation='vertical' className='w-full' />

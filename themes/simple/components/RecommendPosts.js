@@ -18,15 +18,16 @@ const RecommendPosts = ({ recommendPosts }) => {
 
   return (
     <section className='simple-related-posts'>
-      <h2>{locale.COMMON.RELATE_POSTS}</h2>
+      <h3>{locale.COMMON.RELATE_POSTS}</h3>
       <ul>
         {recommendPosts.map(post => (
-          <li className='py-1' key={post.id}>
+          <li key={post.id || post.href || post.slug}>
             <SmartLink
               href={post.href || `/${post.slug}`}
-              className='cursor-pointer hover:underline'
+              className='simple-related-link'
             >
-              {post.title}
+              <span>{post.title}</span>
+              <span aria-hidden='true'>↗</span>
             </SmartLink>
           </li>
         ))}

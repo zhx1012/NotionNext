@@ -93,7 +93,7 @@ export const MenuList = ({
       <noscript>
         <style>
           {
-            '.simple-header-inner{flex-wrap:wrap}.simple-nav{flex-basis:100%!important}.simple-menu-panel{display:flex!important;position:static!important;flex-wrap:wrap;max-height:none!important;border:0!important;box-shadow:none!important}.simple-menu{flex:1!important}.simple-menu-toggle,.simple-nav-search,.simple-appearance-button{display:none!important}'
+            '.simple-header-inner{flex-wrap:wrap}.simple-nav{flex-basis:100%!important}.simple-menu-panel{display:flex!important;position:static!important;flex-wrap:wrap;max-height:none!important;border:0!important;box-shadow:none!important}.simple-menu{flex:1!important}.simple-menu-toggle,.simple-nav-search,.simple-appearance-button{display:none!important}.simple-search-page-link{display:block!important}'
           }
         </style>
       </noscript>

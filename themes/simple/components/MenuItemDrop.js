@@ -20,7 +20,7 @@ export const MenuItemDrop = ({ link }) => {
     : isActive(link.href)
   return (
     <li
-      className='simple-menu-item'
+      className={`simple-menu-item ${!hasSubMenu && link.href === '/search' ? 'simple-search-page-link' : ''}`}
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setShow(false)
       }}

@@ -7,7 +7,6 @@ import { isBrowser } from '@/lib/utils'
 import { Transition } from '@headlessui/react'
 import dynamic from 'next/dynamic'
 import SmartLink from '@/components/SmartLink'
-import { useRouter } from 'next/router'
 import { createContext, useContext, useEffect, useRef } from 'react'
 import BlogPostBar from './components/BlogPostBar'
 import BlogListScroll from './components/BlogListScroll'
@@ -19,6 +18,8 @@ import Footer from './components/Footer'
 import SearchInput from './components/SearchInput'
 import BlogListPage from './components/BlogListPage'
 import Catalog from './components/Catalog'
+import ReadingNext from './components/ReadingNext'
+import EmptyState from './components/EmptyState'
 import CONFIG from './config'
 import { Style } from './style'
 
@@ -29,9 +30,6 @@ const AlgoliaSearchModal = dynamic(
 
 // Interactive extras remain client-only; core reading content renders on the server.
 const Comment = dynamic(() => import('@/components/Comment'), { ssr: false })
-const ArticleAround = dynamic(() => import('./components/ArticleAround'), {
-  ssr: false
-})
 const ShareBar = dynamic(() => import('@/components/ShareBar'), { ssr: false })
 const TopBar = dynamic(() => import('./components/TopBar'), { ssr: false })
 const SideBar = dynamic(() => import('./components/SideBar'), { ssr: false })
@@ -39,9 +37,6 @@ const JumpToTopButton = dynamic(() => import('./components/JumpToTopButton'), {
   ssr: false
 })
 const WWAds = dynamic(() => import('@/components/WWAds'), { ssr: false })
-const RecommendPosts = dynamic(() => import('./components/RecommendPosts'), {
-  ssr: false
-})
 
 // 主题全局状态
 const ThemeGlobalSimple = createContext()
@@ -137,6 +132,7 @@ const LayoutIndex = props => {
   return (
     <>
       <section className='simple-intro'>
+        <p className='simple-intro-byline'>{siteConfig('AUTHOR')} · 个人博客</p>
         <h1>{siteConfig('SIMPLE_HOME_TITLE', null, CONFIG)}</h1>
         <div
           dangerouslySetInnerHTML={{
@@ -144,7 +140,25 @@ const LayoutIndex = props => {
           }}
         />
       </section>
-      <LayoutPostList {...props} />
+      {props.categoryOptions?.length > 0 && (
+        <nav className='simple-topic-nav' aria-label='按主题浏览'>
+          <a href='#posts-wrapper' aria-current='page'>
+            全部文章 {props.postCount}
+          </a>
+          {props.categoryOptions.map(category => (
+            <SmartLink
+              key={category.name}
+              href={`/category/${encodeURIComponent(category.name)}`}
+            >
+              {category.name} <span>{category.count}</span>
+            </SmartLink>
+          ))}
+        </nav>
+      )}
+      <LayoutPostList
+        {...props}
+        hideListHeading={props.categoryOptions?.length > 0}
+      />
     </>
   )
 }
@@ -156,7 +170,7 @@ const LayoutIndex = props => {
 const LayoutPostList = props => {
   return (
     <>
-      <BlogPostBar {...props} />
+      {!props.hideListHeading && <BlogPostBar {...props} />}
       {siteConfig('POST_LIST_STYLE') === 'page' ? (
         <BlogListPage {...props} />
       ) : (
@@ -173,7 +187,7 @@ const LayoutPostList = props => {
  * @returns
  */
 const LayoutSearch = props => {
-  const { keyword, posts } = props
+  const { keyword, posts, tagOptions } = props
 
   useEffect(() => {
     if (isBrowser) {
@@ -197,11 +211,28 @@ const LayoutSearch = props => {
       {!siteConfig('ALGOLIA_APP_ID') && (
         <SearchInput {...props} className='mb-6' />
       )}
-      <LayoutPostList {...props} />
+      {!keyword && tagOptions?.length > 0 && (
+        <nav className='simple-search-suggestions' aria-label='搜索关键词'>
+          <span>可以从这些关键词开始</span>
+          {tagOptions.map(tag => (
+            <SmartLink
+              key={tag.name}
+              href={`/search/${encodeURIComponent(tag.name)}`}
+            >
+              {tag.name}
+            </SmartLink>
+          ))}
+        </nav>
+      )}
+      {keyword && posts?.length === 0 ? (
+        <BlogPostBar {...props} />
+      ) : (
+        <LayoutPostList {...props} />
+      )}
       {keyword && posts?.length === 0 && (
-        <p className='simple-empty-state'>
-          没有找到相关文章。试试更短的关键词，或从分类与标签继续浏览。
-        </p>
+        <EmptyState title='没有找到相关文章'>
+          试试更短的关键词，或从文章分类继续浏览。
+        </EmptyState>
       )}
     </>
   )
@@ -241,6 +272,7 @@ const LayoutArchive = props => {
 const LayoutSlug = props => {
   const { post, lock, validPassword, prev, next, recommendPosts } = props
   const { fullWidth } = useGlobal()
+  const shareEnabled = siteConfig('POST_SHARE_BAR_ENABLE')
 
   return (
     <>
@@ -267,15 +299,28 @@ const LayoutSlug = props => {
           </div>
 
           {/* 分享 */}
-          <ShareBar post={post} />
+          {post.type === 'Post' &&
+            (shareEnabled === true || shareEnabled === 'true') && (
+              <details className='simple-share-options'>
+                <summary>分享这篇文章</summary>
+                <noscript>
+                  <p>复制当前页面地址即可分享。</p>
+                </noscript>
+                <ShareBar post={post} />
+              </details>
+            )}
 
           {/* 广告嵌入 */}
           <AdSlot type={'in-article'} />
 
           {post?.type === 'Post' && (
             <>
-              <ArticleAround prev={prev} next={next} />
-              <RecommendPosts recommendPosts={recommendPosts} />
+              <ReadingNext
+                post={post}
+                prev={prev}
+                next={next}
+                recommendPosts={recommendPosts}
+              />
             </>
           )}
 
@@ -292,28 +337,22 @@ const LayoutSlug = props => {
  * @param {*} props
  * @returns
  */
-const Layout404 = props => {
-  const { post } = props
-  const router = useRouter()
-  const waiting404 = siteConfig('POST_WAITING_TIME_FOR_404') * 1000
-  useEffect(() => {
-    // 404
-    if (!post) {
-      setTimeout(() => {
-        if (isBrowser) {
-          const article = document.querySelector(
-            '#article-wrapper #notion-article'
-          )
-          if (!article) {
-            router.push('/404').then(() => {
-              console.warn('找不到页面', router.asPath)
-            })
-          }
-        }
-      }, waiting404)
-    }
-  }, [post])
-  return <>404 Not found.</>
+const Layout404 = () => {
+  return (
+    <section className='simple-not-found'>
+      <p className='simple-status-code'>404</p>
+      <h1>这页暂时找不到了</h1>
+      <p>链接可能已经变更。回到首页，或搜索你想看的内容。</p>
+      <div className='simple-empty-actions'>
+        <SmartLink href='/' className='simple-primary-link'>
+          返回首页
+        </SmartLink>
+        <SmartLink href='/search' className='simple-read-link'>
+          搜索文章 <span aria-hidden='true'>→</span>
+        </SmartLink>
+      </div>
+    </section>
+  )
 }
 
 /**
@@ -323,6 +362,7 @@ const Layout404 = props => {
  */
 const LayoutCategoryIndex = props => {
   const { categoryOptions } = props
+  const descriptions = siteConfig('SIMPLE_CATEGORY_DESCRIPTIONS', null, CONFIG)
   return (
     <>
       <div className='simple-page-heading'>
@@ -337,12 +377,24 @@ const LayoutCategoryIndex = props => {
               href={`/category/${encodeURIComponent(category.name)}`}
               className='simple-taxonomy-link'
             >
-              <span>{category.name}</span>
-              <span>{category.count} 篇</span>
+              <span className='simple-category-copy'>
+                <strong>{category.name}</strong>
+                {typeof descriptions?.[category.name] === 'string' && (
+                  <span>{descriptions[category.name]}</span>
+                )}
+              </span>
+              <span className='simple-category-count'>
+                {category.count} 篇 <span aria-hidden='true'>→</span>
+              </span>
             </SmartLink>
           )
         })}
       </div>
+      {!categoryOptions?.length && (
+        <EmptyState title='分类还在整理中'>
+          先从首页浏览已发布的文章。
+        </EmptyState>
+      )}
     </>
   )
 }
@@ -361,7 +413,7 @@ const LayoutTagIndex = props => {
         <p>从一个关键词，发现更多相关笔记。</p>
       </div>
       <div id='tags-list' className='duration-200 flex flex-wrap'>
-        {tagOptions.map(tag => {
+        {tagOptions?.map(tag => {
           return (
             <div key={tag.name}>
               <SmartLink
@@ -377,6 +429,11 @@ const LayoutTagIndex = props => {
           )
         })}
       </div>
+      {!tagOptions?.length && (
+        <EmptyState title='标签还在整理中'>
+          先从首页浏览已发布的文章。
+        </EmptyState>
+      )}
     </>
   )
 }

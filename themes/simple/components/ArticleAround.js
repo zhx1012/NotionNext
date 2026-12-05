@@ -14,13 +14,13 @@ export default function ArticleAround({ prev, next }) {
       {prev && (
         <SmartLink href={prev.href || `/${prev.slug}`} passHref>
           <span>← 上一篇</span>
-          {prev.title}
+          <strong>{prev.title}</strong>
         </SmartLink>
       )}
       {next && (
         <SmartLink href={next.href || `/${next.slug}`} passHref>
           <span>下一篇 →</span>
-          {next.title}
+          <strong>{next.title}</strong>
         </SmartLink>
       )}
     </nav>

@@ -3,6 +3,13 @@ const CONFIG = {
   SIMPLE_TOP_BAR: true, // 显示顶栏
   SIMPLE_TOP_BAR_CONTENT: process.env.NEXT_PUBLIC_THEME_SIMPLE_TOP_TIPS || '',
   SIMPLE_HOME_TITLE: '技术实践与学习笔记',
+  SIMPLE_ABOUT_DESCRIPTION:
+    '这里整理代码实践、工具使用与学习笔记，让解决过的问题成为可以回看的记录。',
+  SIMPLE_CATEGORY_DESCRIPTIONS: {
+    技术分享: '代码、工具与解决问题的过程。',
+    学习笔记: '把学习中的理解与尝试整理成文。'
+  },
+  SIMPLE_ANNOUNCEMENT_ENABLE: false, // 需要展示 Notion 公告时开启
   SIMPLE_LOGO_DESCRIPTION:
     process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION ||
     '记录代码、工具与学习中的发现。',

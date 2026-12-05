@@ -75,10 +75,31 @@ it('includes a public article title and body before browser scripts run', () => 
 })
 
 it('renders the lock without revealing protected content', () => {
-  const html = renderPage('LayoutSlug', { post, lock: true })
+  const html = renderPage('LayoutSlug', {
+    post,
+    lock: true,
+    next: { title: 'Hidden continuation', href: '/next' }
+  })
   expect(html).toContain('Locked article')
   expect(html).not.toContain('Public article body')
   expect(html).not.toContain('Public article title')
   expect(html).not.toContain('本文目录')
   expect(html).not.toContain('Protected outline')
+  expect(html).not.toContain('Hidden continuation')
+})
+
+it('includes continuation links in the initial article HTML without duplicate destinations', () => {
+  const next = {
+    id: 'next',
+    title: 'Next public article',
+    href: '/article/Existing_Case'
+  }
+  const html = renderPage('LayoutSlug', {
+    post,
+    lock: false,
+    next,
+    recommendPosts: [next]
+  })
+  expect(html).toContain('接着读一篇')
+  expect(html.match(/href="\/article\/Existing_Case"/g)).toHaveLength(1)
 })

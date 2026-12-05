@@ -1,4 +1,6 @@
 import { useGlobal } from '@/lib/global'
+import { siteConfig } from '@/lib/config'
+import CONFIG from '../config'
 
 /**
  * 文章列表上方嵌入
@@ -8,6 +10,7 @@ import { useGlobal } from '@/lib/global'
 export default function BlogPostBar(props) {
   const { tag, category, keyword, postCount, posts } = props
   const { locale } = useGlobal()
+  const descriptions = siteConfig('SIMPLE_CATEGORY_DESCRIPTIONS', null, CONFIG)
 
   if (tag) {
     return (
@@ -24,7 +27,11 @@ export default function BlogPostBar(props) {
         <h1>
           {locale.COMMON.CATEGORY}：{category}
         </h1>
-        <p>按主题整理的实践与记录。</p>
+        <p>
+          {typeof descriptions?.[category] === 'string'
+            ? descriptions[category]
+            : '按主题整理的实践与记录。'}
+        </p>
       </div>
     )
   } else {
