@@ -2,10 +2,6 @@
 import BLOG from '@/blog.config'
 import Document, { Head, Html, Main, NextScript } from 'next/document'
 
-const isLocalFontAwesome = BLOG.FONT_AWESOME?.startsWith(
-  '/vendor/fontawesome/'
-)
-
 // 预先设置深色模式的脚本内容
 const darkModeScript = `
 (function() {
@@ -50,21 +46,11 @@ class MyDocument extends Document {
           <link rel='preconnect' href='https://images.unsplash.com' />
           <link rel='dns-prefetch' href='//images.unsplash.com' />
 
-          {/* 预加载字体 */}
+          {/* 图标样式与无脚本回退 */}
           {BLOG.FONT_AWESOME && (
             <>
-              {isLocalFontAwesome && (
-                <>
-                  <link
-                    rel='preload'
-                    href='/vendor/fontawesome/webfonts/fa-solid-900.woff2'
-                    as='font'
-                    type='font/woff2'
-                    crossOrigin='anonymous'
-                  />
-                  {/* Regular and brand glyphs load through CSS only when used. */}
-                </>
-              )}
+              {/* Load icon fonts on demand through CSS so they do not compete
+                  with the reading styles and equation fonts during navigation. */}
               <style
                 dangerouslySetInnerHTML={{
                   __html:
