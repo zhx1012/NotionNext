@@ -76,6 +76,7 @@ const LayoutBase = props => {
         >
           <div
             id='container-inner'
+            role={props.post ? undefined : 'main'}
             tabIndex={-1}
             className='w-full min-w-0 flex-grow'
           >

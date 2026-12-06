@@ -15,6 +15,7 @@ const customJestConfig = {
   
   // Module name mapping for path aliases
   moduleNameMapper: {
+    '\\.woff2$': '<rootDir>/__mocks__/fontAsset.js',
     // 与 next.config.js 的 webpack alias 保持一致：主题组件里 import 的
     // lodash.throttle 实际是仓库内置的轻量节流实现
     '^lodash.throttle$': '<rootDir>/lib/utils/throttle.js',

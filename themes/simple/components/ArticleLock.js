@@ -31,6 +31,7 @@ export default function ArticleLock(props) {
   return (
     <div
       id='container'
+      role='main'
       className='simple-locked-article w-full flex justify-center items-center min-h-96'
     >
       <div className='text-center space-y-3'>
