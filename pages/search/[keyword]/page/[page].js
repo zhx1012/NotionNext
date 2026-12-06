@@ -55,7 +55,8 @@ export async function getStaticProps({ params: { keyword, page }, locale }) {
 export function getStaticPaths() {
   return {
     paths: [{ params: { keyword: 'NotionNext', page: '1' } }],
-    fallback: true
+    // Keep a cold paginated search from rendering an empty fallback shell.
+    fallback: process.env.EXPORT ? false : 'blocking'
   }
 }
 

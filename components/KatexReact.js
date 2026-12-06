@@ -1,5 +1,5 @@
 import KaTeX from 'katex'
-import { memo, useEffect, useState } from 'react'
+import { memo, useMemo } from 'react'
 
 /**
  * 数学公式
@@ -18,33 +18,27 @@ const TeX = ({
 }) => {
   const Component = asComponent || (block ? 'div' : 'span')
   const content = (children ?? math)
-  const [state, setState] = useState({ innerHtml: '' })
-
-  useEffect(() => {
+  const state = useMemo(() => {
     try {
       const innerHtml = KaTeX.renderToString(content, {
-        displayMode: true,
+        displayMode: Boolean(block),
         errorColor,
         throwOnError: !!renderError,
         ...settings
       })
 
-      setState({ innerHtml })
+      return { innerHtml }
     } catch (error) {
       if (error instanceof KaTeX.ParseError || error instanceof TypeError) {
-        if (renderError) {
-          setState({ errorElement: renderError(error) })
-        } else {
-          setState({ innerHtml: error.message })
-        }
+        return { error }
       } else {
         throw error
       }
     }
   }, [block, content, errorColor, renderError, settings])
 
-  if ('errorElement' in state) {
-    return state.errorElement
+  if (state.error) {
+    return renderError ? renderError(state.error) : <Component {...props}>{state.error.message}</Component>
   }
 
   return (

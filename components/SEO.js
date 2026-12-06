@@ -23,6 +23,9 @@ const SEO = props => {
   let image
   const router = useRouter()
   const meta = getSEOMeta(props, router, useGlobal()?.locale)
+  const isErrorPage = ['/404', '/500', '/_error'].includes(router.route)
+  const noIndex = isErrorPage || router.route?.startsWith('/search') ||
+    Boolean(post?.password) || Boolean(post?.status && post.status !== 'Published')
   const webFontUrl = siteConfig('FONT_URL')
   const hasWebFontUrl = Array.isArray(webFontUrl)
     ? webFontUrl.filter(Boolean).length > 0
@@ -143,7 +146,7 @@ const SEO = props => {
         name='viewport'
         content='width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0'
       />
-      <meta name='robots' content='follow, index, max-snippet:-1, max-image-preview:large, max-video-preview:-1' />
+      <meta name='robots' content={noIndex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
       <meta charSet='UTF-8' />
       <meta name='format-detection' content='telephone=no' />
       <meta name='mobile-web-app-capable' content='yes' />
@@ -173,7 +176,7 @@ const SEO = props => {
       )}
 
       {/* 基础SEO元数据 */}
-      <link rel='canonical' href={url} />
+      {!isErrorPage && <link rel='canonical' href={url} />}
       {/* RSS 自动发现：浏览器地址栏与阅读器依赖此声明 */}
       {ENABLE_RSS && rssUrl && (
         <link
@@ -196,7 +199,7 @@ const SEO = props => {
       <meta property='og:locale' content={lang} />
       <meta property='og:title' content={title} />
       <meta property='og:description' content={description} />
-      <meta property='og:url' content={url} />
+      {!isErrorPage && <meta property='og:url' content={url} />}
       <meta property='og:image' content={image} />
       <meta property='og:image:width' content='1200' />
       <meta property='og:image:height' content='630' />
@@ -258,14 +261,14 @@ const SEO = props => {
       )}
 
       {/* 结构化数据 */}
-      <script
+      {!noIndex && <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
             generateStructuredData(meta, siteInfo, url, image, AUTHOR, LINK)
-          )
+          ).replace(/</g, '\\u003c')
         }}
-      />
+      />}
 
       {/* DNS预取和预连接 */}
       {hasGoogleFontsUrl && (
@@ -398,7 +401,10 @@ const getIsoTime = value => {
  */
 const getSEOMeta = (props, router, locale) => {
   const { post, siteInfo, tag, category, page } = props
-  const keyword = router?.query?.s
+  const keyword = props.keyword || router?.query?.keyword || router?.query?.s || ''
+  const pageNumber = page || router?.query?.page
+  const pageSuffix = pageNumber && Number(pageNumber) > 1 ? '/page/' + pageNumber : ''
+  const pathSegment = value => encodeURIComponent(String(value || ''))
 
   const TITLE = siteConfig('TITLE')
   switch (router.route) {
@@ -420,35 +426,35 @@ const getSEOMeta = (props, router, locale) => {
       }
     case '/page/[page]':
       return {
-        title: `${page} | Page | ${siteInfo?.title}`,
+        title: `${pageNumber} | Page | ${siteInfo?.title}`,
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
-        slug: 'page/' + page,
+        slug: 'page/' + pageNumber,
         type: 'website'
       }
     case '/category/[category]':
       return {
         title: `${category} | ${locale.COMMON.CATEGORY} | ${siteInfo?.title}`,
         description: `${siteInfo?.description}`,
-        slug: 'category/' + category,
+        slug: 'category/' + pathSegment(category),
         image: `${siteInfo?.pageCover}`,
         type: 'website'
       }
     case '/category/[category]/page/[page]':
       return {
-        title: `${category} | ${locale.COMMON.CATEGORY} | ${siteInfo?.title}`,
+        title: `${category} | ${locale.COMMON.CATEGORY} | 第 ${pageNumber} 页 | ${siteInfo?.title}`,
         description: `${siteInfo?.description}`,
-        slug: 'category/' + category,
+        slug: 'category/' + pathSegment(category) + pageSuffix,
         image: `${siteInfo?.pageCover}`,
         type: 'website'
       }
     case '/tag/[tag]':
     case '/tag/[tag]/page/[page]':
       return {
-        title: `${tag} | ${locale.COMMON.TAGS} | ${siteInfo?.title}`,
+        title: `${tag} | ${locale.COMMON.TAGS}${pageSuffix ? ` | 第 ${pageNumber} 页` : ''} | ${siteInfo?.title}`,
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
-        slug: 'tag/' + tag,
+        slug: 'tag/' + pathSegment(tag) + pageSuffix,
         type: 'website'
       }
     case '/search':
@@ -462,13 +468,15 @@ const getSEOMeta = (props, router, locale) => {
     case '/search/[keyword]':
     case '/search/[keyword]/page/[page]':
       return {
-        title: `${keyword || ''}${keyword ? ' | ' : ''}${locale.NAV.SEARCH} | ${siteInfo?.title}`,
+        title: `${keyword || ''}${keyword ? ' | ' : ''}${locale.NAV.SEARCH}${pageSuffix ? ` | 第 ${pageNumber} 页` : ''} | ${siteInfo?.title}`,
         description: TITLE,
         image: `${siteInfo?.pageCover}`,
-        slug: 'search/' + (keyword || ''),
+        slug: 'search/' + pathSegment(keyword) + pageSuffix,
         type: 'website'
       }
     case '/404':
+    case '/500':
+    case '/_error':
       return {
         title: `${siteInfo?.title} | ${locale.NAV.PAGE_NOT_FOUND}`,
         image: `${siteInfo?.pageCover}`

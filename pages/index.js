@@ -114,8 +114,9 @@ export async function getStaticProps(req) {
     if (shouldGenerateRssForLocale({ locale })) {
       await generateRss(props)
     }
-    // 生成
-    generateSitemapXml(props)
+    // Live deployments use the dynamic route so content changes reach the sitemap.
+    // A public/sitemap.xml file would shadow that route.
+    if (process.env.EXPORT === 'true') generateSitemapXml(props)
     // 检查数据是否需要从algolia删除
     await checkDataFromAlgolia(props)
     if (siteConfig('UUID_REDIRECT', false, props?.NOTION_CONFIG)) {

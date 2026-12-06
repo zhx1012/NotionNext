@@ -404,6 +404,13 @@ const nextConfig = {
       ]
     },
   webpack: (config, { dev, isServer }) => {
+    // Equation preloads use the same content-hashed assets as KaTeX CSS.
+    config.module.rules.push({
+      test: /KaTeX_(Main-Regular|Math-Italic)\.woff2$/,
+      issuer: /[\\/]components[\\/]Equation\.js$/,
+      type: 'asset/resource',
+      generator: { filename: 'static/media/[name].[contenthash:8][ext]' }
+    })
     config.ignoreWarnings = [
       ...(config.ignoreWarnings || []),
       {

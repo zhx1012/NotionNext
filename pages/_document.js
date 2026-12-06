@@ -62,20 +62,7 @@ class MyDocument extends Document {
                     type='font/woff2'
                     crossOrigin='anonymous'
                   />
-                  <link
-                    rel='preload'
-                    href='/vendor/fontawesome/webfonts/fa-regular-400.woff2'
-                    as='font'
-                    type='font/woff2'
-                    crossOrigin='anonymous'
-                  />
-                  <link
-                    rel='preload'
-                    href='/vendor/fontawesome/webfonts/fa-brands-400.woff2'
-                    as='font'
-                    type='font/woff2'
-                    crossOrigin='anonymous'
-                  />
+                  {/* Regular and brand glyphs load through CSS only when used. */}
                 </>
               )}
               <style
