@@ -108,7 +108,7 @@
     "@types/react": "18.3.10",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
-    "@waline/client": "^3.16.1",
+    "@waline/client": "^3.16.3",
     "ai": "^7.0.19",
     "autoprefixer": "^10.6.1",
     "cross-env": "^7.0.3",
@@ -153,7 +153,11 @@
     "nanoid": "^3.3.18",
     "source-map-js": "^1.2.2",
     "sharp": "^0.35.5",
-    "webpack-bundle-analyzer/ws": "^7.5.11"
+    "**/@waline/client/vue": "3.5.44",
+    "**/webpack-bundle-analyzer/ws": "^7.5.14",
+    "**/lighthouse/ws": "^7.5.14",
+    "**/jsdom/ws": "^8.23.1",
+    "**/puppeteer-core/ws": "^8.23.1"
   },
   "bugs": {
     "url": "https://github.com/notionnext-org/NotionNext/issues",
