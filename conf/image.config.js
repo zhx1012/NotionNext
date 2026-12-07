@@ -15,6 +15,9 @@ module.exports = {
     'images.unsplash.com', // 触发替换图片的 url 关键字(多个支持用英文逗号分开)，只有图片地址中包含此关键字才会替换为上方随机图片url
 
   // 网站图片
+  // Max_Blog 分享卡片：由本站托管，避免分享服务抓取 Notion 图片代理时遇到 403。
+  // 留空时沿用文章/站点封面；仅影响 OG、Twitter 与结构化数据，不改变正文配图。
+  SEO_IMAGE: process.env.NEXT_PUBLIC_SEO_IMAGE ?? '/images/blog-social-card.png',
   IMG_LAZY_LOAD_PLACEHOLDER:
     process.env.NEXT_PUBLIC_IMG_LAZY_LOAD_PLACEHOLDER ||
     'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==', // 懒加载占位图片地址，支持base64或url

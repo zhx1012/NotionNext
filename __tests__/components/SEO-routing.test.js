@@ -24,6 +24,22 @@ beforeEach(() => {
 })
 
 describe('route indexing and canonical URLs', () => {
+  it('uses a configured public share image consistently without changing the article URL', () => {
+    const config = { TITLE: 'Blog', LINK: 'https://example.com', AUTHOR: 'Max', LANG: 'zh-CN', FONT_URL: '', SEO_IMAGE: '/images/social.png' }
+    siteConfig.mockImplementation((key, fallback) => config[key] ?? fallback)
+    const page = renderRoute('/article/[slug]', { post: { type: 'Post', status: 'Published', title: 'Article', slug: 'article/test', pageCoverThumbnail: 'https://www.notion.so/image/old-cover' } })
+    const image = 'https://example.com/images/social.png'
+    expect(page.querySelector('meta[property="og:image"]').content).toBe(image)
+    expect(page.querySelector('meta[name="twitter:image"]').content).toBe(image)
+    expect(JSON.parse(page.querySelector('script[type="application/ld+json"]').textContent).image).toBe(image)
+    expect(page.querySelector('link[rel="canonical"]').href).toBe('https://example.com/article/test')
+  })
+
+  it('keeps the existing cover behavior when no share image is configured', () => {
+    const page = renderRoute('/')
+    expect(page.querySelector('meta[property="og:image"]').content).toBe('https://example.com/cover.png')
+  })
+
   it('uses the server-provided search keyword before router hydration', () => {
     const page = renderRoute('/search/[keyword]', { keyword: 'Python' })
     expect(page.querySelector('title').textContent).toBe('Python | 搜索 | Blog')

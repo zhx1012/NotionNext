@@ -65,7 +65,8 @@ const SEO = props => {
   }
   if (meta) {
     url = createSiteUrl(url, meta.slug) || url
-    image = getAbsoluteImageUrl(meta.image || '/bg_image.jpg', LINK)
+    const socialImage = String(siteConfig('SEO_IMAGE', '', NOTION_CONFIG) || '').trim()
+    image = getAbsoluteImageUrl(socialImage || meta.image || '/bg_image.jpg', LINK)
   }
   const TITLE = siteConfig('TITLE')
   const title = meta?.title || TITLE

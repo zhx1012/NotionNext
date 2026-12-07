@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f8fa"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#ffffff" stroke="#e2e5eb"/>
+  <g transform="translate(128 136)" fill="none" stroke="#eba738" stroke-width="4" stroke-linecap="round">
+    <circle r="19" fill="#fff3d6"/>
+    <path d="M0-38v10M0 28v10M-38 0h10M28 0h10M-27-27l7 7M20 20l7 7M27-27l-7 7M-20 20l-7 7"/>
+  </g>
+  <text x="188" y="150" fill="#252931" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="700">Max_Blog</text>
+  <text x="104" y="302" fill="#252931" font-family="Microsoft YaHei,Arial,sans-serif" font-size="62" font-weight="700">技术实践与学习笔记</text>
+  <text x="108" y="370" fill="#657083" font-family="Microsoft YaHei,Arial,sans-serif" font-size="29">记录代码、工具与学习中的发现。</text>
+  <path d="M108 437H1092" stroke="#e2e5eb" stroke-width="2"/>
+  <text x="108" y="504" fill="#2363b6" font-family="Segoe UI,Arial,sans-serif" font-size="27">www.zhx1012.top</text>
+  <text x="1092" y="504" text-anchor="end" fill="#657083" font-family="Microsoft YaHei,Arial,sans-serif" font-size="23">Max · 个人博客</text>
+</svg>
