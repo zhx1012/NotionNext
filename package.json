@@ -74,7 +74,7 @@
     "@supabase/supabase-js": "^2.118.0",
     "@tabler/icons-react": "^3.49.0",
     "@vercel/analytics": "^1.6.1",
-    "@vercel/functions": "^3.10.1",
+    "@vercel/functions": "^3.12.1",
     "algoliasearch": "^4.25.2",
     "axios": "^1.20.0",
     "critters": "^0.0.23",
@@ -157,7 +157,8 @@
     "**/webpack-bundle-analyzer/ws": "^7.5.14",
     "**/lighthouse/ws": "^7.5.14",
     "**/jsdom/ws": "^8.23.1",
-    "**/puppeteer-core/ws": "^8.23.1"
+    "**/puppeteer-core/ws": "^8.23.1",
+    "**/@ai-sdk/provider-utils/undici": "^7.30.5"
   },
   "bugs": {
     "url": "https://github.com/notionnext-org/NotionNext/issues",
