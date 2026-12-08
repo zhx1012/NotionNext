@@ -23,8 +23,10 @@ const loadMiddleware = enabled => {
   else delete process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
   return require('../middleware').default
 }
-const authFor = userId => Object.assign(jest.fn().mockResolvedValue({ userId }), {
-  protect: jest.fn().mockResolvedValue(undefined)
+const authFor = (userId, role = null) => Object.assign(jest.fn().mockResolvedValue({ userId }), {
+  protect: jest.fn(async options => {
+    if (options?.role && options.role !== role) throw new Error('Forbidden')
+  })
 })
 
 afterEach(() => {
@@ -64,14 +66,14 @@ describe('Clerk middleware migration', () => {
     expect(auth.protect).toHaveBeenCalledTimes(1)
   })
 
-  it('preserves the existing permitted admin permissions', async () => {
+  it('allows only the active organization admin through management routes', async () => {
     const middleware = loadMiddleware(true)
-    const auth = authFor('user-test')
+    const auth = authFor('user-test', 'org:admin')
     await middleware(auth, request('/admin/acme/domain'))
-    const predicate = auth.protect.mock.calls[0][0]
-    expect(predicate(({ permission }) => permission === 'org:sys_memberships:manage')).toBe(true)
-    expect(predicate(({ permission }) => permission === 'org:sys_domains_manage')).toBe(true)
-    expect(predicate(() => false)).toBe(false)
+    expect(auth.protect).toHaveBeenCalledWith({ role: 'org:admin' })
+    for (const role of ['org:member', 'org:custom', null]) {
+      await expect(middleware(authFor('user-test', role), request('/admin/acme/domain'))).rejects.toThrow('Forbidden')
+    }
   })
 
   it('keeps public article requests outside the admin permission gate', async () => {

@@ -1,5 +1,4 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
-import type { ClerkMiddlewareSessionAuthObject } from '@clerk/nextjs/server'
 import { NextRequest, NextResponse } from 'next/server'
 import { checkStrIsNotionId, getLastPartOfUrl } from '@/lib/utils'
 import { idToUuid } from 'notion-utils'
@@ -79,12 +78,8 @@ const authMiddleware = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
 
       // 处理管理员相关权限保护
       if (isTenantAdminRoute(req)) {
-        await auth.protect((has: ClerkMiddlewareSessionAuthObject['has']) => {
-          return (
-            has({ permission: 'org:sys_memberships:manage' }) ||
-            has({ permission: 'org:sys_domains_manage' })
-          )
-        })
+        // 系统权限不包含在服务端会话中；管理入口要求当前组织的管理员角色。
+        await auth.protect({ role: 'org:admin' })
       }
 
       // 默认继续处理请求
