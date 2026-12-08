@@ -5,7 +5,7 @@ import SmartLink from '@/components/SmartLink'
 import DashboardButton from '@/components/ui/dashboard/DashboardButton'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
-import { SignInButton, SignedIn, SignedOut, UserButton } from '@clerk/nextjs'
+import { Show, SignInButton, UserButton } from '@clerk/nextjs'
 import { useRouter } from 'next/router'
 import { useEffect, useRef, useState } from 'react'
 import { edConfig } from '../lib/configHelper'
@@ -197,7 +197,7 @@ export default function Header(props) {
 
               {enableClerk && (
                 <div className='hidden items-center gap-2 sm:flex'>
-                  <SignedOut>
+                  <Show when='signed-out'>
                     <SignInButton mode='modal'>
                       <button
                         type='button'
@@ -205,11 +205,11 @@ export default function Header(props) {
                         {locale.COMMON.SIGN_IN}
                       </button>
                     </SignInButton>
-                  </SignedOut>
-                  <SignedIn>
+                  </Show>
+                  <Show when='signed-in'>
                     <UserButton />
                     <DashboardButton />
-                  </SignedIn>
+                  </Show>
                 </div>
               )}
 
