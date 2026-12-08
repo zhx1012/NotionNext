@@ -2,7 +2,7 @@ import Collapse from '@/components/Collapse'
 import DarkModeButton from '@/components/DarkModeButton'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
-import { SignInButton, SignedOut, UserButton } from '@clerk/nextjs'
+import { Show, SignInButton, UserButton } from '@clerk/nextjs'
 import { useRef, useState } from 'react'
 import CONFIG from '../config'
 import LogoBar from './LogoBar'
@@ -85,13 +85,13 @@ export default function Header(props) {
             {/* 登录相关 */}
             {enableClerk && (
               <>
-                <SignedOut>
+                <Show when='signed-out'>
                   <SignInButton mode='modal'>
                     <button className='bg-green-500 hover:bg-green-600 text-white rounded-lg px-3 py-2'>
                       {locale.COMMON.SIGN_IN}
                     </button>
                   </SignInButton>
-                </SignedOut>
+                </Show>
                 <UserButton />
               </>
             )}

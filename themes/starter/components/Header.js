@@ -2,7 +2,7 @@
 import DashboardButton from '@/components/ui/dashboard/DashboardButton'
 import { starterConfig } from '../config'
 import { useGlobal } from '@/lib/global'
-import { SignedIn, SignedOut, UserButton } from '@clerk/nextjs'
+import { Show, UserButton } from '@clerk/nextjs'
 import throttle from 'lodash.throttle'
 import SmartLink from '@/components/SmartLink'
 import { useRouter } from 'next/router'
@@ -72,7 +72,7 @@ export const Header = props => {
                 {/* 注册登录功能 */}
                 {enableClerk && (
                   <>
-                    <SignedOut>
+                    <Show when='signed-out'>
                       <div className='hidden sm:flex items-center gap-3'>
                         <SmartLink
                           href={starterConfig('STARTER_NAV_BUTTON_1_URL', '')}
@@ -85,11 +85,11 @@ export const Header = props => {
                           {starterConfig('STARTER_NAV_BUTTON_2_TEXT')}
                         </SmartLink>
                       </div>
-                    </SignedOut>
-                    <SignedIn>
+                    </Show>
+                    <Show when='signed-in'>
                       <UserButton />
                       <DashboardButton className={'hidden md:block'} />
-                    </SignedIn>
+                    </Show>
                   </>
                 )}
                 {!enableClerk && (

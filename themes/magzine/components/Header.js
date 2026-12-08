@@ -3,7 +3,7 @@ import DarkModeButton from '@/components/DarkModeButton'
 import DashboardButton from '@/components/ui/dashboard/DashboardButton'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
-import { SignInButton, SignedIn, SignedOut, UserButton } from '@clerk/nextjs'
+import { Show, SignInButton, UserButton } from '@clerk/nextjs'
 import { useRouter } from 'next/router'
 import { useEffect, useRef, useState } from 'react'
 import { useMagzineGlobal } from '..'
@@ -169,17 +169,17 @@ export default function Header(props) {
           {/* 登录相关 */}
           {enableClerk && (
             <>
-              <SignedOut>
+              <Show when='signed-out'>
                 <SignInButton mode='modal'>
                   <button className='bg-gray-800 hover:bg-gray-900 text-white rounded-lg px-3 py-2'>
                     {locale.COMMON.SIGN_IN}
                   </button>
                 </SignInButton>
-              </SignedOut>
-              <SignedIn>
+              </Show>
+              <Show when='signed-in'>
                 <UserButton />
                 <DashboardButton />
-              </SignedIn>
+              </Show>
             </>
           )}
         </div>
