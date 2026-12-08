@@ -2187,8 +2187,16 @@ code.language-mermaid {
   @apply text-center font-bold dark:bg-gray-800 !important;
 } */
 
-.notion-simple-table td {
-  border: 1px solid var(#eee) !important;
+.notion-simple-table th {
+  border: 1px solid var(--fg-color-5);
+  padding: 8px;
+  white-space: pre-wrap;
+  font-weight: inherit;
+  text-align: inherit;
+}
+
+.notion-simple-table-header-row th {
+  background: var(--bg-color-0);
 }
 
 /* 视频尺寸bug */

@@ -195,6 +195,8 @@ function getOutput() {
 }
 
 const nextConfig = {
+  // The table header patch must also run in the server renderer, not just the client.
+  transpilePackages: ['react-notion-x'],
   eslint: {
     ignoreDuringBuilds: true
   },
@@ -404,6 +406,12 @@ const nextConfig = {
       ]
     },
   webpack: (config, { dev, isServer }) => {
+    // Keep Notion's header settings semantic in initial HTML and hydration.
+    config.module.rules.push({
+      test: /[\\/]react-notion-x[\\/]build[\\/]src-[^\\/]+\.js$/,
+      enforce: 'pre',
+      use: path.resolve(__dirname, 'lib/build/notionTableHeadersLoader.js')
+    })
     // Equation preloads use the same content-hashed assets as KaTeX CSS.
     config.module.rules.push({
       test: /KaTeX_(Main-Regular|Math-Italic)\.woff2$/,
