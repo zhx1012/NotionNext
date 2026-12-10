@@ -677,6 +677,14 @@ const Style = () => (
     #theme-simple #article-wrapper .notion-table {
       font-size: 0.9375rem;
     }
+    #theme-simple #article-wrapper .notion-simple-table {
+      font-size: 0.875rem;
+    }
+    #theme-simple #article-wrapper .notion-simple-table th,
+    #theme-simple #article-wrapper .notion-simple-table td {
+      font-size: inherit;
+      padding: 0.571em;
+    }
     #theme-simple .simple-catalog {
       margin-bottom: 28px;
     }
