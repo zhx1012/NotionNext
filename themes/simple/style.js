@@ -554,10 +554,46 @@ const Style = () => (
       font-size: 0.8125rem;
       font-variant-numeric: tabular-nums;
     }
+    #theme-simple .simple-home-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 286px;
+      align-items: start;
+      gap: 48px;
+      padding-top: 48px;
+    }
+    #theme-simple .simple-home-feed {
+      min-width: 0;
+    }
+    #theme-simple .simple-home-sidebar {
+      min-width: 0;
+      padding-top: 8px;
+      color: var(--simple-muted);
+      font-size: 0.9375rem;
+    }
+    #theme-simple .simple-home-sidebar.is-sticky {
+      position: sticky;
+      top: 32px;
+    }
+    #theme-simple .simple-home-sidebar .simple-discover {
+      border-radius: 18px;
+    }
+    #theme-simple .simple-home-sidebar .simple-sidebar-topics {
+      border-radius: 18px;
+    }
+    #theme-simple .simple-home-sidebar .simple-discover h2::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: var(--simple-orange);
+      vertical-align: 1px;
+    }
     #theme-simple .simple-home-feed {
       position: relative;
       isolation: isolate;
-      padding-top: 48px;
+      padding-top: 0;
     }
     #theme-simple .simple-home-feed::before {
       content: '';
@@ -888,6 +924,22 @@ const Style = () => (
       padding-bottom: 24px;
       margin-bottom: 28px;
     }
+    #theme-simple .simple-article-cover {
+      width: 100%;
+      max-height: 190px;
+      aspect-ratio: 16 / 5;
+      margin: -2px 0 30px;
+      overflow: hidden;
+      border: 1px solid var(--simple-line);
+      border-radius: 18px;
+      background: var(--simple-surface);
+    }
+    #theme-simple .simple-article-cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     #theme-simple .simple-article-location {
       display: flex;
       align-items: center;
@@ -915,8 +967,8 @@ const Style = () => (
       min-height: 44px;
     }
     #theme-simple .simple-article h1 {
-      font-size: clamp(1.875rem, 2.8vw, 2.5rem);
-      line-height: 1.4;
+      font-size: clamp(1.875rem, 3vw, 2.75rem);
+      line-height: 1.3;
       font-weight: 700;
       letter-spacing: -0.03em;
       margin-bottom: 20px;
@@ -924,7 +976,7 @@ const Style = () => (
     }
     #theme-simple .simple-article-meta {
       color: var(--simple-muted);
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       display: flex;
       flex-wrap: wrap;
       gap: 8px 20px;
@@ -1356,6 +1408,16 @@ const Style = () => (
         min-height: 44px;
       }
     }
+    @media (max-width: 1023px) {
+      #theme-simple .simple-home-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-top: 32px;
+      }
+      #theme-simple .simple-home-sidebar {
+        padding-top: 0;
+      }
+    }
     @media (max-width: 767px) {
       #theme-simple .simple-shell {
         width: calc(100% - 40px);
@@ -1421,7 +1483,12 @@ const Style = () => (
         margin-bottom: 8px;
       }
       #theme-simple .simple-article h1 {
-        font-size: 1.875rem;
+        font-size: clamp(1.875rem, 7vw, 2.375rem);
+      }
+      #theme-simple .simple-article-cover {
+        aspect-ratio: 16 / 7;
+        max-height: 170px;
+        margin-bottom: 24px;
       }
       #theme-simple .simple-article-meta {
         gap: 8px 16px;
@@ -1695,6 +1762,7 @@ const Style = () => (
         --simple-home-wash: none;
         --simple-content-wash: none;
         --simple-featured-stripe: transparent;
+        --simple-featured-halo: transparent;
       }
       .dark #theme-simple {
         --simple-muted: #e1e4ea;

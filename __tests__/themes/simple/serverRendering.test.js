@@ -59,6 +59,18 @@ function renderPage(layoutName, props) {
   )
 }
 
+it('places the home sidebar beside the article feed', () => {
+  const html = renderPage('LayoutIndex', {
+    from: 'index',
+    posts: [post],
+    postCount: 1
+  })
+
+  expect(html).toContain('class="simple-home-content"')
+  expect(html).toContain('class="simple-home-sidebar"')
+  expect(html).not.toContain('id="right-sidebar"')
+})
+
 it('includes the article link and summary in the first server response', () => {
   const html = renderPage('LayoutIndex', { posts: [post], postCount: 1 })
   expect(html).toContain('href="/article/public-post"')

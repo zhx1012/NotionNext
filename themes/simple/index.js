@@ -1,6 +1,7 @@
 import { AdSlot } from '@/components/GoogleAdsense'
 import replaceSearchResult from '@/components/Mark'
 import NotionPage from '@/components/NotionPage'
+import LazyImage from '@/components/LazyImage'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { isBrowser } from '@/lib/utils'
@@ -52,6 +53,7 @@ const LayoutBase = props => {
   const { onLoading, fullWidth } = useGlobal()
   const searchModal = useRef(null)
   const sidebarRef = useRef(null)
+  const isHome = props.from === 'index'
 
   useEffect(() => {
     const sidebar = sidebarRef.current
@@ -121,7 +123,7 @@ const LayoutBase = props => {
             <AdSlot type='native' />
           </div>
 
-          {fullWidth ? null : (
+          {fullWidth || isHome ? null : (
             <aside
               id='right-sidebar'
               ref={sidebarRef}
@@ -153,6 +155,35 @@ const LayoutBase = props => {
  * @returns
  */
 const LayoutIndex = props => {
+  const { fullWidth } = useGlobal()
+  const sidebarRef = useRef(null)
+
+  useEffect(() => {
+    const sidebar = sidebarRef.current
+    if (!sidebar) return
+
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const updateStickyState = () => {
+      const fitsViewport = sidebar.scrollHeight + 56 <= window.innerHeight
+      sidebar.classList.toggle('is-sticky', desktop.matches && fitsViewport)
+    }
+
+    updateStickyState()
+    const resizeObserver =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(updateStickyState)
+    resizeObserver?.observe(sidebar)
+    window.addEventListener('resize', updateStickyState)
+    desktop.addEventListener?.('change', updateStickyState)
+
+    return () => {
+      resizeObserver?.disconnect()
+      window.removeEventListener('resize', updateStickyState)
+      desktop.removeEventListener?.('change', updateStickyState)
+    }
+  }, [fullWidth])
+
   return (
     <>
       <section className='simple-home-hero'>
@@ -203,24 +234,35 @@ const LayoutIndex = props => {
           ))}
         </nav>
       )}
-      <section className='simple-home-feed' id='simple-home-feed'>
-        <div className='simple-section-heading'>
-          <h2>最新文章</h2>
-          {typeof props.postCount === 'number' && (
-            <span>共 {props.postCount} 篇</span>
+      <section className='simple-home-content'>
+        <section className='simple-home-feed' id='simple-home-feed'>
+          <div className='simple-section-heading'>
+            <h2>最新文章</h2>
+            {typeof props.postCount === 'number' && (
+              <span>共 {props.postCount} 篇</span>
+            )}
+          </div>
+          {props.posts?.length > 0 ? (
+            <LayoutPostList
+              {...props}
+              hideListHeading
+              featuredFirst
+              itemHeadingLevel='h3'
+            />
+          ) : (
+            <EmptyState title='文章还在整理中'>
+              先从首页分类入口继续浏览已发布的内容。
+            </EmptyState>
           )}
-        </div>
-        {props.posts?.length > 0 ? (
-          <LayoutPostList
-            {...props}
-            hideListHeading
-            featuredFirst
-            itemHeadingLevel='h3'
-          />
-        ) : (
-          <EmptyState title='文章还在整理中'>
-            先从首页分类入口继续浏览已发布的内容。
-          </EmptyState>
+        </section>
+        {!fullWidth && (
+          <aside
+            ref={sidebarRef}
+            className='simple-home-sidebar'
+            aria-label='内容导航'
+          >
+            <SideBar {...props} />
+          </aside>
         )}
       </section>
     </>
@@ -346,6 +388,16 @@ const LayoutSlug = props => {
         <div className={`simple-article ${fullWidth ? 'is-wide' : ''}`}>
           {/* 文章信息 */}
           <ArticleInfo post={post} />
+          {siteConfig('SIMPLE_POST_COVER_ENABLE', false, CONFIG) &&
+            post.pageCoverThumbnail && (
+              <div className='simple-article-cover'>
+                <LazyImage
+                  src={post.pageCoverThumbnail}
+                  alt=''
+                  className='w-full h-full object-cover'
+                />
+              </div>
+            )}
           {post.toc?.length > 0 && (
             <details className='simple-mobile-toc'>
               <summary>本文目录</summary>
