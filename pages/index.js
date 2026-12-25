@@ -132,6 +132,7 @@ export async function getStaticProps(req) {
   }
   props.latestPosts = cleanPostSummaries(props.latestPosts)
   delete props.allPages
+  props.from = from
 
   return {
     props,
