@@ -71,6 +71,25 @@ it('places the home sidebar beside the article feed', () => {
   expect(html).not.toContain('id="right-sidebar"')
 })
 
+it('renders a local illustration for selected coverless articles', () => {
+  const featuredPost = {
+    ...post,
+    slug: 'article/mi8-internal-service-node'
+  }
+  const homeHtml = renderPage('LayoutIndex', {
+    from: 'index',
+    posts: [featuredPost],
+    postCount: 1
+  })
+  const articleHtml = renderPage('LayoutSlug', {
+    post: featuredPost,
+    lock: false
+  })
+
+  expect(homeHtml).toContain('/images/article-covers/mobile-app_aftb.svg')
+  expect(articleHtml).toContain('/images/article-covers/mobile-app_aftb.svg')
+})
+
 it('includes the article link and summary in the first server response', () => {
   const html = renderPage('LayoutIndex', { posts: [post], postCount: 1 })
   expect(html).toContain('href="/article/public-post"')

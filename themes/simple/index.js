@@ -21,6 +21,7 @@ import Catalog from './components/Catalog'
 import ReadingNext from './components/ReadingNext'
 import EmptyState from './components/EmptyState'
 import CONFIG from './config'
+import { getArticleCoverPath } from './articleCover'
 import { Style } from './style'
 
 const AlgoliaSearchModal = dynamic(
@@ -379,6 +380,10 @@ const LayoutSlug = props => {
   const { post, lock, validPassword, prev, next, recommendPosts } = props
   const { fullWidth } = useGlobal()
   const shareEnabled = siteConfig('POST_SHARE_BAR_ENABLE')
+  const cover =
+    (siteConfig('SIMPLE_POST_COVER_ENABLE', false, CONFIG) &&
+      post?.pageCoverThumbnail) ||
+    getArticleCoverPath(post)
 
   return (
     <>
@@ -388,16 +393,15 @@ const LayoutSlug = props => {
         <div className={`simple-article ${fullWidth ? 'is-wide' : ''}`}>
           {/* 文章信息 */}
           <ArticleInfo post={post} />
-          {siteConfig('SIMPLE_POST_COVER_ENABLE', false, CONFIG) &&
-            post.pageCoverThumbnail && (
-              <div className='simple-article-cover'>
-                <LazyImage
-                  src={post.pageCoverThumbnail}
-                  alt=''
-                  className='w-full h-full object-cover'
-                />
-              </div>
-            )}
+          {cover && (
+            <div className='simple-article-cover'>
+              <LazyImage
+                src={cover}
+                alt=''
+                className='w-full h-full object-cover'
+              />
+            </div>
+          )}
           {post.toc?.length > 0 && (
             <details className='simple-mobile-toc'>
               <summary>本文目录</summary>
