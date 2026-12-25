@@ -31,7 +31,6 @@ const Style = () => (
         rgba(255, 246, 223, 0.16)
       );
       --simple-featured-background: linear-gradient(140deg, #27559d, #376a9d);
-      --simple-featured-disc: #fff1bd;
       --simple-featured-halo: rgba(246, 196, 83, 0.28);
       --simple-featured-stripe: rgba(255, 255, 255, 0.1);
       font-family:
@@ -67,7 +66,6 @@ const Style = () => (
         rgba(246, 196, 83, 0.025)
       );
       --simple-featured-background: linear-gradient(140deg, #20394f, #294d66);
-      --simple-featured-disc: #dfbc70;
       --simple-featured-halo: rgba(246, 196, 83, 0.12);
       --simple-featured-stripe: rgba(157, 190, 255, 0.055);
     }
