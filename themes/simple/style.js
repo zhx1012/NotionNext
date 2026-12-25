@@ -414,7 +414,7 @@ const Style = () => (
       border: 1px solid var(--simple-line-warm);
       border-radius: 22px;
       background: var(--simple-blue-soft);
-      color: #4b6474;
+      color: var(--simple-muted);
     }
     #theme-simple .simple-home-art::before,
     #theme-simple .simple-home-art::after {
