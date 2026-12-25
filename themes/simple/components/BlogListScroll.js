@@ -10,7 +10,7 @@ import { BlogItem } from './BlogItem'
  * @returns
  */
 export default function BlogListScroll(props) {
-  const { posts } = props
+  const { posts, featuredFirst = false, itemHeadingLevel = 'h2' } = props
   const { locale, NOTION_CONFIG } = useGlobal()
   const [page, updatePage] = useState(1)
   const POSTS_PER_PAGE = siteConfig('POSTS_PER_PAGE', null, NOTION_CONFIG)
@@ -55,8 +55,13 @@ export default function BlogListScroll(props) {
 
   return (
     <div id='posts-wrapper' className='w-full mb-12' ref={targetRef}>
-      {postsToShow.map(p => (
-        <BlogItem key={p.id} post={p} />
+      {postsToShow.map((p, index) => (
+        <BlogItem
+          key={p.id}
+          post={p}
+          featured={featuredFirst && index === 0}
+          headingLevel={itemHeadingLevel}
+        />
       ))}
 
       {hasMore ? (

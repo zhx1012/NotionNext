@@ -8,7 +8,7 @@ import { useGlobal } from '@/lib/global'
 import { formatDateFmt } from '@/lib/utils/formatDate'
 import CONFIG from '../config'
 
-export const BlogItem = ({ post }) => {
+export const BlogItem = ({ post, featured = false, headingLevel = 'h2' }) => {
   const { NOTION_CONFIG } = useGlobal()
   const showCover =
     siteConfig('SIMPLE_POST_COVER_ENABLE', false, CONFIG) &&
@@ -16,8 +16,12 @@ export const BlogItem = ({ post }) => {
   const showPreview =
     siteConfig('POST_LIST_PREVIEW', false, NOTION_CONFIG) && post.blockMap
   const date = post.date?.start_date || post.publishDay || post.createdTime
+  const Title = headingLevel === 'h3' ? 'h3' : 'h2'
   return (
-    <article className='simple-post'>
+    <article
+      className={featured ? 'simple-post simple-post-featured' : 'simple-post'}
+      data-has-cover={featured && showCover ? 'true' : undefined}
+    >
       <div className='simple-post-meta'>
         {post.category && (
           <SmartLink
@@ -36,7 +40,7 @@ export const BlogItem = ({ post }) => {
         )}
         <TwikooCommentCount post={post} />
       </div>
-      <h2>
+      <Title className='simple-post-title'>
         <SmartLink href={post.href} className='blog-item-title'>
           {siteConfig('SIMPLE_POST_TITLE_ICON', false, CONFIG) &&
             siteConfig('POST_TITLE_ICON') && (
@@ -46,7 +50,7 @@ export const BlogItem = ({ post }) => {
             )}
           {post.title}
         </SmartLink>
-      </h2>
+      </Title>
       {showCover && (
         <SmartLink href={post.href} className='simple-post-cover'>
           <LazyImage
