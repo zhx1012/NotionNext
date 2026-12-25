@@ -1451,6 +1451,10 @@ const Style = () => (
       #theme-simple .simple-topic-nav {
         gap: 4px 16px;
       }
+      #theme-simple .simple-home-feed::before {
+        right: 0;
+        left: 0;
+      }
       #theme-simple .simple-taxonomy-link {
         padding: 16px;
       }
