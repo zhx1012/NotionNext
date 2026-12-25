@@ -12,7 +12,13 @@ import { BlogItem } from './BlogItem'
  * @returns
  */
 export default function BlogListPage(props) {
-  const { page = 1, posts, postCount } = props
+  const {
+    page = 1,
+    posts,
+    postCount,
+    featuredFirst = false,
+    itemHeadingLevel = 'h2'
+  } = props
   const router = useRouter()
   const { NOTION_CONFIG } = useGlobal()
   const POSTS_PER_PAGE = siteConfig('POSTS_PER_PAGE', null, NOTION_CONFIG)
@@ -43,7 +49,11 @@ export default function BlogListPage(props) {
               <AdSlot type='in-article' />
             )}
             {SIMPLE_POST_AD_ENABLE && index + 1 === 4 && <AdSlot type='flow' />}
-            <BlogItem post={p} />
+            <BlogItem
+              post={p}
+              featured={featuredFirst && currentPage === 1 && index === 0}
+              headingLevel={itemHeadingLevel}
+            />
           </div>
         ))}
       </div>

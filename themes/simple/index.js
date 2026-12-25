@@ -51,6 +51,38 @@ const LayoutBase = props => {
   const { children, slotTop } = props
   const { onLoading, fullWidth } = useGlobal()
   const searchModal = useRef(null)
+  const sidebarRef = useRef(null)
+
+  useEffect(() => {
+    const sidebar = sidebarRef.current
+    if (!sidebar) return
+
+    const desktop =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(min-width: 1024px)')
+        : null
+    const updateStickyState = () => {
+      const fitsViewport = sidebar.scrollHeight + 56 <= window.innerHeight
+      const wideLayout = desktop ? desktop.matches : window.innerWidth >= 1024
+      sidebar.classList.toggle('is-sticky', wideLayout && fitsViewport)
+    }
+
+    updateStickyState()
+
+    const resizeObserver =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(updateStickyState)
+    resizeObserver?.observe(sidebar)
+    window.addEventListener('resize', updateStickyState)
+    desktop?.addEventListener?.('change', updateStickyState)
+
+    return () => {
+      resizeObserver?.disconnect()
+      window.removeEventListener('resize', updateStickyState)
+      desktop?.removeEventListener?.('change', updateStickyState)
+    }
+  }, [fullWidth])
 
   return (
     <ThemeGlobalSimple.Provider value={{ searchModal }}>
@@ -92,6 +124,7 @@ const LayoutBase = props => {
           {fullWidth ? null : (
             <aside
               id='right-sidebar'
+              ref={sidebarRef}
               aria-label='内容导航'
               className='simple-sidebar'
             >
@@ -122,17 +155,41 @@ const LayoutBase = props => {
 const LayoutIndex = props => {
   return (
     <>
-      <section className='simple-intro'>
-        <p className='simple-intro-byline'>{siteConfig('AUTHOR')} · 个人博客</p>
-        <h1>{siteConfig('SIMPLE_HOME_TITLE', null, CONFIG)}</h1>
+      <section className='simple-home-hero'>
+        <div className='simple-intro'>
+          <p className='simple-intro-byline'>
+            {siteConfig('AUTHOR')} · 个人博客
+          </p>
+          <h1>{siteConfig('SIMPLE_HOME_TITLE', null, CONFIG)}</h1>
+          <div
+            dangerouslySetInnerHTML={{
+              __html: siteConfig('SIMPLE_LOGO_DESCRIPTION', null, CONFIG)
+            }}
+          />
+          <div className='simple-home-actions'>
+            <a className='simple-home-primary-link' href='#simple-home-feed'>
+              浏览最新文章
+            </a>
+            <a className='simple-home-secondary-link' href='#simple-topic-nav'>
+              按主题浏览
+            </a>
+          </div>
+        </div>
         <div
-          dangerouslySetInnerHTML={{
-            __html: siteConfig('SIMPLE_LOGO_DESCRIPTION', null, CONFIG)
-          }}
-        />
+          className='simple-home-art'
+          role='img'
+          aria-label='手绘太阳风格的主视觉，保持好奇，慢慢记录'
+        >
+          <span className='simple-home-sun' aria-hidden='true' />
+          <span className='simple-home-art-caption'>保持好奇，慢慢记录</span>
+        </div>
       </section>
       {props.categoryOptions?.length > 0 && (
-        <nav className='simple-topic-nav' aria-label='按主题浏览'>
+        <nav
+          className='simple-topic-nav'
+          id='simple-topic-nav'
+          aria-label='按主题浏览'
+        >
           <a href='#posts-wrapper' aria-current='page'>
             全部文章 {props.postCount}
           </a>
@@ -146,10 +203,26 @@ const LayoutIndex = props => {
           ))}
         </nav>
       )}
-      <LayoutPostList
-        {...props}
-        hideListHeading={props.categoryOptions?.length > 0}
-      />
+      <section className='simple-home-feed' id='simple-home-feed'>
+        <div className='simple-section-heading'>
+          <h2>最新文章</h2>
+          {typeof props.postCount === 'number' && (
+            <span>共 {props.postCount} 篇</span>
+          )}
+        </div>
+        {props.posts?.length > 0 ? (
+          <LayoutPostList
+            {...props}
+            hideListHeading
+            featuredFirst
+            itemHeadingLevel='h3'
+          />
+        ) : (
+          <EmptyState title='文章还在整理中'>
+            先从首页分类入口继续浏览已发布的内容。
+          </EmptyState>
+        )}
+      </section>
     </>
   )
 }
