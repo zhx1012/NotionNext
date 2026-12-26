@@ -19,6 +19,21 @@ const Style = () => (
       --simple-orange: #e8923a;
       --simple-text-warm: #a95212;
       --simple-blue-soft: #dceef4;
+      --simple-home-art-background:
+        radial-gradient(
+          circle at 78% 24%,
+          rgba(246, 196, 83, 0.6) 0 6%,
+          transparent 6.5%
+        ),
+        linear-gradient(145deg, #fff8df, #dceef4);
+      --simple-home-art-shadow: 0 16px 36px rgba(52, 67, 77, 0.08);
+      --simple-art-cover-background:
+        radial-gradient(
+          circle at 80% 25%,
+          rgba(246, 196, 83, 0.42),
+          transparent 19%
+        ),
+        linear-gradient(120deg, #dceef4, #fff8df 68%, #f7e6bd);
       --simple-home-wash: linear-gradient(
         120deg,
         rgba(255, 246, 223, 0.72),
@@ -54,6 +69,21 @@ const Style = () => (
       --simple-orange: #e8923a;
       --simple-text-warm: #f6c453;
       --simple-blue-soft: #243b48;
+      --simple-home-art-background:
+        radial-gradient(
+          circle at 78% 24%,
+          rgba(246, 196, 83, 0.42) 0 6%,
+          transparent 6.5%
+        ),
+        linear-gradient(145deg, #3c3a2f, #1f3946);
+      --simple-home-art-shadow: 0 18px 42px rgba(0, 0, 0, 0.2);
+      --simple-art-cover-background:
+        radial-gradient(
+          circle at 80% 25%,
+          rgba(246, 196, 83, 0.34),
+          transparent 19%
+        ),
+        linear-gradient(120deg, #243b48, #3d3321 68%, #6a4f2a);
       --simple-home-wash: linear-gradient(
         120deg,
         rgba(36, 59, 72, 0.72),
@@ -406,12 +436,12 @@ const Style = () => (
       position: relative;
       display: grid;
       place-items: center;
-      min-height: 300px;
-      aspect-ratio: 6 / 5;
+      height: 300px;
       overflow: hidden;
       border: 1px solid var(--simple-line-warm);
-      border-radius: 22px;
-      background: var(--simple-blue-soft);
+      border-radius: 28px;
+      background: var(--simple-home-art-background);
+      box-shadow: var(--simple-home-art-shadow);
       color: var(--simple-muted);
     }
     #theme-simple .simple-home-art::before,
@@ -424,9 +454,9 @@ const Style = () => (
       pointer-events: none;
     }
     #theme-simple .simple-home-art::before {
-      top: 10%;
+      top: 12%;
       left: 12%;
-      width: 72%;
+      width: 74%;
       aspect-ratio: 1;
     }
     #theme-simple .simple-home-art::after {
@@ -438,9 +468,9 @@ const Style = () => (
     }
     #theme-simple .simple-home-sun {
       position: absolute;
-      top: 25%;
+      top: 26%;
       left: 50%;
-      width: clamp(96px, 9vw, 118px);
+      width: clamp(106px, 8.2vw, 118px);
       aspect-ratio: 1;
       transform: translateX(-50%);
       border-radius: 50%;
@@ -496,7 +526,6 @@ const Style = () => (
       #theme-simple .simple-home-art {
         width: 100%;
         height: 280px;
-        min-height: 0;
         aspect-ratio: auto;
       }
     }
@@ -537,17 +566,16 @@ const Style = () => (
       font-size: 0.875rem;
     }
     #theme-simple .simple-topic-nav a[aria-current='page'] {
-      border-color: var(--simple-line-warm);
-      background: var(--simple-surface-warm);
-      color: var(--simple-text);
+      border-color: var(--simple-accent);
+      background: var(--simple-accent);
+      color: var(--simple-bg);
       font-weight: 600;
-      text-decoration: underline;
-      text-decoration-color: var(--simple-accent);
-      text-underline-offset: 12px;
-      text-decoration-thickness: 2px;
     }
     #theme-simple .simple-topic-nav a:hover {
       color: var(--simple-accent);
+    }
+    #theme-simple .simple-topic-nav a[aria-current='page']:hover {
+      color: var(--simple-bg);
     }
     #theme-simple .simple-topic-nav span {
       color: var(--simple-text-warm);
@@ -575,9 +603,11 @@ const Style = () => (
       top: 32px;
     }
     #theme-simple .simple-home-sidebar .simple-discover {
+      padding: 22px;
       border-radius: 18px;
     }
     #theme-simple .simple-home-sidebar .simple-sidebar-topics {
+      padding: 22px;
       border-radius: 18px;
     }
     #theme-simple .simple-home-sidebar .simple-discover h2::before {
@@ -703,6 +733,18 @@ const Style = () => (
       display: none;
     }
     #theme-simple
+      .simple-post-featured[data-art-cover='true']
+      .simple-post-cover {
+      background: var(--simple-art-cover-background);
+    }
+    #theme-simple
+      .simple-post-featured[data-art-cover='true']
+      .simple-post-cover
+      img {
+      object-fit: contain;
+      padding: 6px;
+    }
+    #theme-simple
       .simple-post-featured[data-has-cover='true']
       .simple-post-cover {
       grid-column: 1;
@@ -730,9 +772,52 @@ const Style = () => (
     }
     #theme-simple .simple-home-feed .simple-post-featured h3 {
       margin-bottom: 10px;
-      font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+      font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
       line-height: 1.45;
       letter-spacing: -0.02em;
+    }
+    #theme-simple .simple-home-feed .simple-post-featured .simple-post-summary {
+      font-size: 0.875rem;
+      line-height: 1.78;
+    }
+    #theme-simple .simple-post-home-row {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      column-gap: 24px;
+      row-gap: 0;
+      min-width: 0;
+      padding-block: 20px;
+    }
+    #theme-simple .simple-post-home-row .simple-post-meta {
+      grid-column: 1;
+      grid-row: 1 / span 4;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 0;
+      margin: 0;
+    }
+    #theme-simple .simple-post-home-row .simple-post-title,
+    #theme-simple .simple-post-home-row .simple-post-summary,
+    #theme-simple .simple-post-home-row .simple-post-preview,
+    #theme-simple .simple-post-home-row .simple-post-bottom {
+      grid-column: 2;
+      min-width: 0;
+    }
+    #theme-simple .simple-home-feed .simple-post-home-row h3 {
+      margin: 0 0 5px;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      letter-spacing: -0.015em;
+    }
+    #theme-simple .simple-post-home-row .simple-post-summary {
+      margin-bottom: 4px;
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+    #theme-simple .simple-post-home-row .simple-post-bottom {
+      margin-top: 6px;
     }
     #theme-simple .blog-item-title {
       color: var(--simple-text);
@@ -926,6 +1011,7 @@ const Style = () => (
     }
     #theme-simple .simple-article-cover {
       width: 100%;
+      height: 190px;
       max-height: 190px;
       aspect-ratio: 16 / 5;
       margin: -2px 0 30px;
@@ -939,6 +1025,17 @@ const Style = () => (
       width: 100%;
       height: 100%;
       object-fit: cover;
+    }
+    #theme-simple .simple-article-cover[data-art-cover='true'] {
+      display: grid;
+      place-items: center;
+      background: var(--simple-art-cover-background);
+    }
+    #theme-simple .simple-article-cover[data-art-cover='true'] img {
+      width: auto;
+      height: 188px;
+      max-width: 100%;
+      object-fit: contain;
     }
     #theme-simple .simple-article-location {
       display: flex;
@@ -967,11 +1064,11 @@ const Style = () => (
       min-height: 44px;
     }
     #theme-simple .simple-article h1 {
-      font-size: clamp(1.875rem, 3vw, 2.75rem);
+      font-size: clamp(2.125rem, 4.2vw, 3.25rem);
       line-height: 1.3;
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       text-wrap: balance;
     }
     #theme-simple .simple-article-meta {
@@ -1442,6 +1539,24 @@ const Style = () => (
         grid-template-columns: 1fr;
         row-gap: 16px;
       }
+      #theme-simple .simple-post-home-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #theme-simple .simple-post-home-row .simple-post-meta {
+        grid-column: 1;
+        grid-row: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 16px;
+        margin-bottom: 4px;
+      }
+      #theme-simple .simple-post-home-row .simple-post-title,
+      #theme-simple .simple-post-home-row .simple-post-summary,
+      #theme-simple .simple-post-home-row .simple-post-preview,
+      #theme-simple .simple-post-home-row .simple-post-bottom {
+        grid-column: 1;
+      }
       #theme-simple .simple-post-featured::before {
         grid-column: 1;
         grid-row: 1;
@@ -1462,7 +1577,7 @@ const Style = () => (
         grid-column: 1;
       }
       #theme-simple .simple-home-feed .simple-post-featured h3 {
-        font-size: 1.375rem;
+        font-size: 1.1875rem;
         margin-bottom: 8px;
       }
       #theme-simple .simple-post-meta a,
@@ -1483,12 +1598,16 @@ const Style = () => (
         margin-bottom: 8px;
       }
       #theme-simple .simple-article h1 {
-        font-size: clamp(1.875rem, 7vw, 2.375rem);
+        font-size: clamp(1.9375rem, 8.8vw, 2.25rem);
       }
       #theme-simple .simple-article-cover {
         aspect-ratio: 16 / 7;
+        height: 138px;
         max-height: 170px;
         margin-bottom: 24px;
+      }
+      #theme-simple .simple-article-cover[data-art-cover='true'] img {
+        height: 136px;
       }
       #theme-simple .simple-article-meta {
         gap: 8px 16px;
@@ -1524,7 +1643,13 @@ const Style = () => (
         padding: 16px;
       }
       #theme-simple .simple-home-art {
-        height: 230px;
+        height: 205px;
+      }
+      #theme-simple .simple-home-art::before {
+        top: 20%;
+      }
+      #theme-simple .simple-home-sun {
+        top: 21%;
       }
     }
     #theme-simple .simple-empty-state {
@@ -1761,8 +1886,14 @@ const Style = () => (
         --simple-text-warm: #8c4710;
         --simple-home-wash: none;
         --simple-content-wash: none;
+        --simple-home-art-background: var(--simple-surface);
+        --simple-home-art-shadow: none;
+        --simple-art-cover-background: var(--simple-surface);
         --simple-featured-stripe: transparent;
         --simple-featured-halo: transparent;
+      }
+      #theme-simple .simple-home-sun {
+        box-shadow: 0 0 0 2px var(--simple-text);
       }
       .dark #theme-simple {
         --simple-muted: #e1e4ea;
@@ -1771,8 +1902,14 @@ const Style = () => (
         --simple-text-warm: #ffd37a;
         --simple-home-wash: none;
         --simple-content-wash: none;
+        --simple-home-art-background: var(--simple-surface);
+        --simple-home-art-shadow: none;
+        --simple-art-cover-background: var(--simple-surface);
         --simple-featured-stripe: transparent;
         --simple-featured-halo: transparent;
+      }
+      .dark #theme-simple .simple-home-sun {
+        box-shadow: 0 0 0 2px var(--simple-text);
       }
     }
     ${themeConsoleStyle('simple', CONFIG)}

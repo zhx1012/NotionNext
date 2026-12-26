@@ -11,10 +11,18 @@ jest.mock('@/lib/config', () => ({
 }))
 jest.mock('@/components/GoogleAdsense', () => ({ AdSlot: () => null }))
 jest.mock('@/themes/simple/components/BlogItem', () => ({
-  BlogItem: ({ post, featured = false, headingLevel = 'h2' }) => {
+  BlogItem: ({
+    post,
+    featured = false,
+    homeRow = false,
+    headingLevel = 'h2'
+  }) => {
     const Title = headingLevel === 'h3' ? 'h3' : 'h2'
     return (
-      <article data-featured={featured ? 'true' : 'false'}>
+      <article
+        data-featured={featured ? 'true' : 'false'}
+        data-home-row={homeRow ? 'true' : 'false'}
+      >
         <Title>{post.title}</Title>
       </article>
     )
@@ -78,6 +86,7 @@ it('marks the first home item as featured without changing the post count', () =
       posts={posts}
       postCount={3}
       featuredFirst
+      homeFeed
       itemHeadingLevel='h3'
     />
   )
@@ -86,6 +95,8 @@ it('marks the first home item as featured without changing the post count', () =
   expect(articles).toHaveLength(2)
   expect(articles[0]).toHaveAttribute('data-featured', 'true')
   expect(articles[1]).toHaveAttribute('data-featured', 'false')
+  expect(articles[0]).toHaveAttribute('data-home-row', 'false')
+  expect(articles[1]).toHaveAttribute('data-home-row', 'true')
   expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(2)
   expect(screen.getByRole('link', { name: /下一页/ })).toBeInTheDocument()
 })
@@ -97,11 +108,13 @@ it('does not repeat the featured item on later pages', () => {
       posts={[{ id: 'third', title: 'Third post' }]}
       postCount={3}
       featuredFirst
+      homeFeed
       itemHeadingLevel='h3'
     />
   )
 
   expect(screen.getByRole('article')).toHaveAttribute('data-featured', 'false')
+  expect(screen.getByRole('article')).toHaveAttribute('data-home-row', 'true')
   expect(
     screen.getByRole('heading', { level: 3, name: 'Third post' })
   ).toBeInTheDocument()

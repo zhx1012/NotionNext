@@ -248,6 +248,7 @@ const LayoutIndex = props => {
               {...props}
               hideListHeading
               featuredFirst
+              homeFeed
               itemHeadingLevel='h3'
             />
           ) : (
@@ -380,10 +381,12 @@ const LayoutSlug = props => {
   const { post, lock, validPassword, prev, next, recommendPosts } = props
   const { fullWidth } = useGlobal()
   const shareEnabled = siteConfig('POST_SHARE_BAR_ENABLE')
-  const cover =
-    (siteConfig('SIMPLE_POST_COVER_ENABLE', false, CONFIG) &&
-      post?.pageCoverThumbnail) ||
-    getArticleCoverPath(post)
+  const notionCover =
+    siteConfig('SIMPLE_POST_COVER_ENABLE', false, CONFIG) &&
+    post?.pageCoverThumbnail
+  const localCover = getArticleCoverPath(post)
+  const cover = notionCover || localCover
+  const isThemeArtwork = Boolean(localCover && !notionCover)
 
   return (
     <>
@@ -394,7 +397,10 @@ const LayoutSlug = props => {
           {/* 文章信息 */}
           <ArticleInfo post={post} />
           {cover && (
-            <div className='simple-article-cover'>
+            <div
+              className='simple-article-cover'
+              data-art-cover={isThemeArtwork ? 'true' : undefined}
+            >
               <LazyImage
                 src={cover}
                 alt=''

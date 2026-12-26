@@ -88,6 +88,8 @@ it('renders a local illustration for selected coverless articles', () => {
 
   expect(homeHtml).toContain('/images/article-covers/mobile-app_aftb.svg')
   expect(articleHtml).toContain('/images/article-covers/mobile-app_aftb.svg')
+  expect(homeHtml).toContain('data-art-cover="true"')
+  expect(articleHtml).toContain('data-art-cover="true"')
 })
 
 it('includes the article link and summary in the first server response', () => {

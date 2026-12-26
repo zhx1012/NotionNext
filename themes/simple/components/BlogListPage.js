@@ -17,6 +17,7 @@ export default function BlogListPage(props) {
     posts,
     postCount,
     featuredFirst = false,
+    homeFeed = false,
     itemHeadingLevel = 'h2'
   } = props
   const router = useRouter()
@@ -52,6 +53,9 @@ export default function BlogListPage(props) {
             <BlogItem
               post={p}
               featured={featuredFirst && currentPage === 1 && index === 0}
+              homeRow={
+                homeFeed && !(featuredFirst && currentPage === 1 && index === 0)
+              }
               headingLevel={itemHeadingLevel}
             />
           </div>

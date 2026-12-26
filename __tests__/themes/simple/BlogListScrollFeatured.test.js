@@ -12,10 +12,18 @@ jest.mock('@/lib/global', () => ({
   })
 }))
 jest.mock('@/themes/simple/components/BlogItem', () => ({
-  BlogItem: ({ post, featured = false, headingLevel = 'h2' }) => {
+  BlogItem: ({
+    post,
+    featured = false,
+    homeRow = false,
+    headingLevel = 'h2'
+  }) => {
     const Title = headingLevel === 'h3' ? 'h3' : 'h2'
     return (
-      <article data-featured={featured ? 'true' : 'false'}>
+      <article
+        data-featured={featured ? 'true' : 'false'}
+        data-home-row={homeRow ? 'true' : 'false'}
+      >
         <Title>{post.title}</Title>
       </article>
     )
@@ -29,11 +37,26 @@ it('keeps the featured item once while showing more scroll-list posts', () => {
     { id: 'third', title: 'Third post' }
   ]
 
-  render(<BlogListScroll posts={posts} featuredFirst itemHeadingLevel='h3' />)
+  render(
+    <BlogListScroll
+      posts={posts}
+      featuredFirst
+      homeFeed
+      itemHeadingLevel='h3'
+    />
+  )
 
   expect(screen.getAllByRole('article')).toHaveLength(2)
   expect(screen.getAllByRole('article')[0]).toHaveAttribute(
     'data-featured',
+    'true'
+  )
+  expect(screen.getAllByRole('article')[0]).toHaveAttribute(
+    'data-home-row',
+    'false'
+  )
+  expect(screen.getAllByRole('article')[1]).toHaveAttribute(
+    'data-home-row',
     'true'
   )
 
@@ -42,6 +65,10 @@ it('keeps the featured item once while showing more scroll-list posts', () => {
   expect(screen.getAllByRole('article')).toHaveLength(3)
   expect(screen.getAllByRole('article')[0]).toHaveAttribute(
     'data-featured',
+    'true'
+  )
+  expect(screen.getAllByRole('article')[2]).toHaveAttribute(
+    'data-home-row',
     'true'
   )
   expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(3)
