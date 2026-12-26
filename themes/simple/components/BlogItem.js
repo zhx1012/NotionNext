@@ -9,23 +9,37 @@ import { formatDateFmt } from '@/lib/utils/formatDate'
 import CONFIG from '../config'
 import { getArticleCoverPath } from '../articleCover'
 
-export const BlogItem = ({ post, featured = false, headingLevel = 'h2' }) => {
+export const BlogItem = ({
+  post,
+  featured = false,
+  homeRow = false,
+  headingLevel = 'h2'
+}) => {
   const { NOTION_CONFIG } = useGlobal()
   const showCover =
     siteConfig('SIMPLE_POST_COVER_ENABLE', false, CONFIG) &&
     post.pageCoverThumbnail
-  const cover = showCover || (featured && getArticleCoverPath(post))
+  const localCover = featured && getArticleCoverPath(post)
+  const cover = showCover || localCover
+  const isThemeArtwork = Boolean(localCover && !showCover)
   const showPreview =
     siteConfig('POST_LIST_PREVIEW', false, NOTION_CONFIG) && post.blockMap
   const date = post.date?.start_date || post.publishDay || post.createdTime
   const Title = headingLevel === 'h3' ? 'h3' : 'h2'
   return (
     <article
-      className={featured ? 'simple-post simple-post-featured' : 'simple-post'}
+      className={[
+        'simple-post',
+        featured && 'simple-post-featured',
+        homeRow && 'simple-post-home-row'
+      ]
+        .filter(Boolean)
+        .join(' ')}
       data-has-cover={featured && cover ? 'true' : undefined}
+      data-art-cover={isThemeArtwork ? 'true' : undefined}
     >
       <div className='simple-post-meta'>
-        {post.category && (
+        {post.category && !homeRow && (
           <SmartLink
             className='simple-post-category'
             href={`/category/${encodeURIComponent(post.category)}`}
@@ -42,6 +56,14 @@ export const BlogItem = ({ post, featured = false, headingLevel = 'h2' }) => {
         )}
         <TwikooCommentCount post={post} />
       </div>
+      {post.category && homeRow && (
+        <SmartLink
+          className='simple-post-category simple-post-home-row-category'
+          href={`/category/${encodeURIComponent(post.category)}`}
+        >
+          {post.category}
+        </SmartLink>
+      )}
       <Title className='simple-post-title'>
         <SmartLink href={post.href} className='blog-item-title'>
           {siteConfig('SIMPLE_POST_TITLE_ICON', false, CONFIG) &&
@@ -75,13 +97,15 @@ export const BlogItem = ({ post, featured = false, headingLevel = 'h2' }) => {
         </div>
       )}
       <div className='simple-post-bottom'>
-        <SmartLink
-          href={post.href}
-          className='simple-read-link'
-          aria-label={`阅读全文：${post.title}`}
-        >
-          阅读全文 <span aria-hidden='true'>→</span>
-        </SmartLink>
+        {!featured && !homeRow && (
+          <SmartLink
+            href={post.href}
+            className='simple-read-link'
+            aria-label={`阅读全文：${post.title}`}
+          >
+            阅读全文 <span aria-hidden='true'>→</span>
+          </SmartLink>
+        )}
         <div className='simple-post-tags'>
           {post.tags?.map(tag => (
             <SmartLink key={tag} href={`/tag/${encodeURIComponent(tag)}`}>

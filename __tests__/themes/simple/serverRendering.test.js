@@ -3,6 +3,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import Loadable from 'next/dist/shared/lib/loadable.shared-runtime'
 import { DynamicLayout, getBaseLayoutByTheme } from '@/themes/theme'
+import { BlogItem } from '@/themes/simple/components/BlogItem'
 
 jest.unmock('next/dynamic')
 jest.mock('notion-utils', () => ({ uuidToId: id => id.replaceAll('-', '') }))
@@ -68,6 +69,7 @@ it('places the home sidebar beside the article feed', () => {
 
   expect(html).toContain('class="simple-home-content"')
   expect(html).toContain('class="simple-home-sidebar"')
+  expect(html).toContain('simple-layout-home')
   expect(html).not.toContain('id="right-sidebar"')
 })
 
@@ -88,6 +90,8 @@ it('renders a local illustration for selected coverless articles', () => {
 
   expect(homeHtml).toContain('/images/article-covers/mobile-app_aftb.svg')
   expect(articleHtml).toContain('/images/article-covers/mobile-app_aftb.svg')
+  expect(homeHtml).toContain('data-art-cover="true"')
+  expect(articleHtml).toContain('data-art-cover="true"')
 })
 
 it('includes the article link and summary in the first server response', () => {
@@ -96,6 +100,30 @@ it('includes the article link and summary in the first server response', () => {
   expect(html).toContain('Public article title')
   expect(html).toContain('Public article summary')
   expect(html).not.toContain('opacity-0 translate-y-16')
+})
+
+it.each([
+  { featured: false, homeRow: false },
+  { featured: true, homeRow: false },
+  { featured: false, homeRow: true }
+])('keeps article and tag links in each list presentation %o', presentation => {
+  const html = renderToStaticMarkup(
+    <BlogItem
+      post={{ ...post, category: '技术分享', tags: ['Termux'] }}
+      {...presentation}
+    />
+  )
+
+  expect(html).toContain('href="/article/public-post"')
+  expect(html).toContain('href="/tag/Termux"')
+  expect(html).toContain('dateTime="2026-12-05"')
+  expect(html.includes('simple-post-category')).toBe(true)
+  expect(html.includes('simple-post-home-row-category')).toBe(
+    presentation.homeRow
+  )
+  expect(html.includes('class="simple-read-link"')).toBe(
+    !presentation.featured && !presentation.homeRow
+  )
 })
 
 it('includes a public article title and body before browser scripts run', () => {

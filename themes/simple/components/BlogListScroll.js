@@ -10,7 +10,12 @@ import { BlogItem } from './BlogItem'
  * @returns
  */
 export default function BlogListScroll(props) {
-  const { posts, featuredFirst = false, itemHeadingLevel = 'h2' } = props
+  const {
+    posts,
+    featuredFirst = false,
+    homeFeed = false,
+    itemHeadingLevel = 'h2'
+  } = props
   const { locale, NOTION_CONFIG } = useGlobal()
   const [page, updatePage] = useState(1)
   const POSTS_PER_PAGE = siteConfig('POSTS_PER_PAGE', null, NOTION_CONFIG)
@@ -60,6 +65,7 @@ export default function BlogListScroll(props) {
           key={p.id}
           post={p}
           featured={featuredFirst && index === 0}
+          homeRow={homeFeed && !(featuredFirst && index === 0)}
           headingLevel={itemHeadingLevel}
         />
       ))}
