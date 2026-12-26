@@ -344,6 +344,9 @@ const Style = () => (
       gap: 48px;
       padding-block: 48px 72px;
     }
+    #theme-simple .simple-layout.simple-layout-home {
+      padding-top: 0;
+    }
     #theme-simple #container-inner {
       min-width: 0;
       outline: none;
@@ -593,7 +596,7 @@ const Style = () => (
     }
     #theme-simple .simple-home-sidebar {
       min-width: 0;
-      padding-top: 8px;
+      padding-top: 48px;
       color: var(--simple-muted);
       font-size: 0.9375rem;
     }

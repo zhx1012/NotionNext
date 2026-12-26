@@ -106,7 +106,9 @@ const LayoutBase = props => {
           className={
             (JSON.parse(siteConfig('LAYOUT_SIDEBAR_REVERSE'))
               ? 'flex-row-reverse'
-              : '') + ' simple-shell simple-layout'
+              : '') +
+            ' simple-shell simple-layout' +
+            (isHome ? ' simple-layout-home' : '')
           }
         >
           <div

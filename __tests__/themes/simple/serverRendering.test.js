@@ -69,6 +69,7 @@ it('places the home sidebar beside the article feed', () => {
 
   expect(html).toContain('class="simple-home-content"')
   expect(html).toContain('class="simple-home-sidebar"')
+  expect(html).toContain('simple-layout-home')
   expect(html).not.toContain('id="right-sidebar"')
 })
 
