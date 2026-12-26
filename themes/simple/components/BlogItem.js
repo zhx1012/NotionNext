@@ -39,7 +39,7 @@ export const BlogItem = ({
       data-art-cover={isThemeArtwork ? 'true' : undefined}
     >
       <div className='simple-post-meta'>
-        {post.category && (
+        {post.category && !homeRow && (
           <SmartLink
             className='simple-post-category'
             href={`/category/${encodeURIComponent(post.category)}`}
@@ -56,6 +56,14 @@ export const BlogItem = ({
         )}
         <TwikooCommentCount post={post} />
       </div>
+      {post.category && homeRow && (
+        <SmartLink
+          className='simple-post-category simple-post-home-row-category'
+          href={`/category/${encodeURIComponent(post.category)}`}
+        >
+          {post.category}
+        </SmartLink>
+      )}
       <Title className='simple-post-title'>
         <SmartLink href={post.href} className='blog-item-title'>
           {siteConfig('SIMPLE_POST_TITLE_ICON', false, CONFIG) &&
@@ -89,13 +97,15 @@ export const BlogItem = ({
         </div>
       )}
       <div className='simple-post-bottom'>
-        <SmartLink
-          href={post.href}
-          className='simple-read-link'
-          aria-label={`阅读全文：${post.title}`}
-        >
-          阅读全文 <span aria-hidden='true'>→</span>
-        </SmartLink>
+        {!featured && !homeRow && (
+          <SmartLink
+            href={post.href}
+            className='simple-read-link'
+            aria-label={`阅读全文：${post.title}`}
+          >
+            阅读全文 <span aria-hidden='true'>→</span>
+          </SmartLink>
+        )}
         <div className='simple-post-tags'>
           {post.tags?.map(tag => (
             <SmartLink key={tag} href={`/tag/${encodeURIComponent(tag)}`}>
