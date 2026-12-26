@@ -1,0 +1,97 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="480"
+  viewBox="0 0 640 480"
+  fill="none"
+>
+  <title>站点地图层级与代码生成插画</title>
+  <rect
+    x="26"
+    y="26"
+    width="588"
+    height="428"
+    rx="34"
+    fill="#fffdf8"
+    stroke="#e6dfd2"
+    stroke-width="2"
+  />
+  <path
+    d="M284 152v51H166v46m118-46h166v46M166 249v45m118-45v45m48-91v91"
+    stroke="#8aa0ad"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+  <rect
+    x="235"
+    y="94"
+    width="98"
+    height="62"
+    rx="16"
+    fill="#245dc1"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <rect
+    x="116"
+    y="238"
+    width="99"
+    height="61"
+    rx="16"
+    fill="#dceef4"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <rect
+    x="236"
+    y="238"
+    width="99"
+    height="61"
+    rx="16"
+    fill="#f6c453"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <rect
+    x="353"
+    y="238"
+    width="99"
+    height="61"
+    rx="16"
+    fill="#dceef4"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M456 170a16 16 0 0 1 16-16h58l31 31v159a16 16 0 0 1-16 16h-73a16 16 0 0 1-16-16Z"
+    fill="#fff7e4"
+    stroke="#30323f"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M530 154v30a1 1 0 0 0 1 1h30"
+    fill="#f6c453"
+    stroke="#30323f"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <rect x="478" y="211" width="55" height="6" rx="3" fill="#bdc8ca" />
+  <path
+    d="m490 249-13 14 13 14m32-28 13 14-13 14m-7-43-14 58"
+    stroke="#245dc1"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect x="478" y="298" width="43" height="7" rx="3.5" fill="#e8923a" />
+  <rect x="478" y="315" width="66" height="7" rx="3.5" fill="#bdc8ca" />
+  <circle cx="519" cy="343" r="8" fill="#55a58a" />
+  <circle cx="284" cy="188" r="5" fill="#e8923a" />
+  <circle cx="166" cy="223" r="5" fill="#e8923a" />
+  <circle cx="450" cy="223" r="5" fill="#e8923a" />
+  <rect x="91" y="346" width="316" height="29" rx="14.5" fill="#edf2f2" />
+  <rect x="114" y="356" width="86" height="9" rx="4.5" fill="#245dc1" />
+  <rect x="215" y="356" width="54" height="9" rx="4.5" fill="#90a4ad" />
+  <rect x="283" y="356" width="105" height="9" rx="4.5" fill="#90a4ad" />
+</svg>

@@ -1,0 +1,94 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="480"
+  viewBox="0 0 640 480"
+  fill="none"
+>
+  <title>数学分析曲线、切线与面积插画</title>
+  <rect
+    x="26"
+    y="26"
+    width="588"
+    height="428"
+    rx="34"
+    fill="#fffdf8"
+    stroke="#e6dfd2"
+    stroke-width="2"
+  />
+  <rect
+    x="76"
+    y="84"
+    width="488"
+    height="311"
+    rx="22"
+    fill="#f8f8f3"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M114 343V139m0 204h386"
+    stroke="#30323f"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M151 305c50-145 104-152 158-100 50 48 84 62 161-85"
+    stroke="#245dc1"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+  <path
+    d="M254 306 397 176"
+    stroke="#e8923a"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-dasharray="12 13"
+  />
+  <path
+    d="M246 310c14-39 27-65 42-81 18-18 37-17 55-2 13 10 23 24 39 35v40H246Z"
+    fill="#f6c453"
+    fill-opacity=".62"
+  />
+  <circle
+    cx="309"
+    cy="205"
+    r="11"
+    fill="#e8923a"
+    stroke="#fffdf8"
+    stroke-width="5"
+  />
+  <circle
+    cx="469"
+    cy="127"
+    r="13"
+    fill="#5da88f"
+    stroke="#fffdf8"
+    stroke-width="5"
+  />
+  <path
+    d="m154 134-14 16 14 16"
+    stroke="#30323f"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="m494 333 18 11-18 11"
+    stroke="#30323f"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect x="121" y="361" width="107" height="13" rx="6.5" fill="#dceef4" />
+  <rect x="242" y="361" width="68" height="13" rx="6.5" fill="#f6c453" />
+  <rect x="324" y="361" width="121" height="13" rx="6.5" fill="#e4e7e4" />
+  <circle cx="517" cy="111" r="26" fill="#fff2d0" />
+  <path
+    d="m506 111 8 8 16-18"
+    stroke="#55a58a"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

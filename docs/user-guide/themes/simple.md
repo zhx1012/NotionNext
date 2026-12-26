@@ -1,9 +1,9 @@
 # Simple主题
+
 > 迁移自：[Simple主题](https://docs.tangly1024.com/article/notionnext-simple)
 > 发布日期：2024-3-19
-> 最后编辑：2026-8-27
+> 最后编辑：2026-12-26
 > 原栏目：⭐ 主题参数
-
 
 ## 本站阅读布局（2026-12-05）
 
@@ -27,12 +27,19 @@
 
 正文内容、旧文章 URL、RSS、Notion 字段与密码验证流程保持原有来源。装饰性位移已移除，支持减少动态效果、增强对比度和文字放大。文章内 Simple 表格的字号使用相对单位，根字号放大时文字与单元格留白会一同放大；放大阅读时应检查具体表格在目标屏幕上的换行和横向空间。此页下方历史预览图对应上游旧版外观。
 
+## 设置文章封面
+
+在 Notion 文章页面设置封面后，Simple 会显示它。默认项 `SIMPLE_POST_COVER_ENABLE` 为开启，封面会显示在支持图片的文章列表和文章详情页。首页普通文章行仍保持文本列表样式，最新文章精选位会显示封面。
+
+`SIMPLE_POST_COVER_ENABLE` 可通过 Notion Config 配置。有效的 Notion Config 同名项优先于主题默认值和环境变量；环境变量名为 `NEXT_PUBLIC_SIMPLE_POST_COVER_ENABLE`，设为 `false` 可关闭 Notion 封面显示。
+
+本站登记了专属本地插画的文章会优先使用对应插画。新增文章只需在 Notion 页面设置封面，无需逐篇修改源码。
+
 ## 上游历史主题预览
 
 ![Simple 主题预览](/images/themes-preview/simple.webp)
 
 NotionNext 4.0 系列，用户首次安装的默认主题是Simple。这也是目前我主要在用的简洁主题。
-
 
 ## Simple 主题相关配置
 
@@ -87,7 +94,7 @@ const CONFIG = {
   SIMPLE_LIVE2D_ENABLE: false,
   SIMPLE_POST_TITLE_ICON: false,
 
-  SIMPLE_POST_COVER_ENABLE: process.env.NEXT_PUBLIC_SIMPLE_POST_COVER_ENABLE || false, // 是否展示博客封面
+  SIMPLE_POST_COVER_ENABLE: process.env.NEXT_PUBLIC_SIMPLE_POST_COVER_ENABLE ?? true, // 是否展示博客封面
 
   SIMPLE_ARTICLE_RECOMMEND_POSTS: process.env.NEXT_PUBLIC_SIMPLE_ARTICLE_RECOMMEND_POSTS || true, // 文章详情底部显示推荐
 
@@ -99,7 +106,6 @@ const CONFIG = {
 }
 export default CONFIG
 ```
-
 
 ### 不蒜子访问统计
 
@@ -114,20 +120,17 @@ Simple 主题支持复用全局 `ANALYTICS_BUSUANZI_ENABLE` 配置展示不蒜�
 
 更多统计配置见 [站点统计相关](../analytics/overview.md)。
 
-
 ## FAQ
 
 ![Untitled](/legacy/b34bfc45d1b69f05.png)
-
 
 #### 求助：
 
 我想把主页上默认显示的自我介绍删了,找不到呀求教. 想删掉这个: 编程爱好者/互联网从业者/知识分享博主
 
-
 #### 回答：
 
-可以修改  themes/simple/config.js 的 SIMPLE_LOGO_DESCRIPTION 参数：
+可以修改 themes/simple/config.js 的 SIMPLE_LOGO_DESCRIPTION 参数：
 
 ```JavaScript
 SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '记录代码、工具与学习中的发现。',

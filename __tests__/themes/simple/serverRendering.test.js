@@ -8,12 +8,16 @@ jest.mock('notion-utils', () => ({ uuidToId: id => id.replaceAll('-', '') }))
 jest.mock('next/config', () => () => ({
   publicRuntimeConfig: { THEMES: ['simple', 'example'] }
 }))
-jest.mock('@/components/NotionPage', () => ({ post }) => (
-  <div>{post?.testBody}</div>
-))
+jest.mock('@/components/NotionPage', () => {
+  const MockNotionPage = ({ post }) => <div>{post?.testBody}</div>
+  MockNotionPage.displayName = 'MockNotionPage'
+  return MockNotionPage
+})
 jest.mock('@/components/GoogleAdsense', () => ({ AdSlot: () => null }))
 jest.mock('@/lib/global', () => ({
-  getGlobalSnapshot: () => ({ NOTION_CONFIG: { AUTHOR: 'Max' } }),
+  getGlobalSnapshot: () => ({
+    NOTION_CONFIG: { AUTHOR: 'Max', SIMPLE_POST_COVER_ENABLE: true }
+  }),
   useGlobal: () => ({
     onLoading: false,
     fullWidth: false,
@@ -68,7 +72,8 @@ it('places the home sidebar beside the article feed', () => {
 it('renders a local illustration for selected coverless articles', () => {
   const featuredPost = {
     ...post,
-    slug: 'article/mi8-internal-service-node'
+    slug: 'article/mi8-internal-service-node',
+    pageCoverThumbnail: 'https://images.example.com/default-cover.jpg'
   }
   const homeHtml = renderPage('LayoutIndex', {
     from: 'index',
@@ -84,6 +89,62 @@ it('renders a local illustration for selected coverless articles', () => {
   expect(articleHtml).toContain('/images/article-covers/mobile-app_aftb.svg')
   expect(homeHtml).toContain('data-art-cover="true"')
   expect(articleHtml).toContain('data-art-cover="true"')
+  expect(homeHtml).not.toContain('default-cover.jpg')
+  expect(articleHtml).not.toContain('default-cover.jpg')
+})
+
+it('renders the newest article illustration on the homepage and article page', () => {
+  const featuredPost = {
+    ...post,
+    slug: 'article/excel-message-ai-organizer',
+    pageCoverThumbnail: 'https://images.example.com/default-cover.jpg'
+  }
+  const homeHtml = renderPage('LayoutIndex', {
+    from: 'index',
+    posts: [featuredPost],
+    postCount: 1
+  })
+  const articleHtml = renderPage('LayoutSlug', {
+    post: featuredPost,
+    lock: false
+  })
+
+  expect(homeHtml).toContain(
+    '/images/article-covers/excel-message-ai-organizer.svg'
+  )
+  expect(articleHtml).toContain(
+    '/images/article-covers/excel-message-ai-organizer.svg'
+  )
+  expect(homeHtml).toContain('data-art-cover="true"')
+  expect(articleHtml).toContain('data-art-cover="true"')
+  expect(homeHtml).not.toContain('default-cover.jpg')
+  expect(articleHtml).not.toContain('default-cover.jpg')
+})
+
+it('uses a Notion page cover for a future post without a local mapping', () => {
+  const futurePost = {
+    ...post,
+    slug: 'article/future-notion-cover',
+    pageCoverThumbnail: 'https://images.example.com/future-cover.png'
+  }
+  const homeHtml = renderPage('LayoutIndex', {
+    from: 'index',
+    posts: [futurePost],
+    postCount: 1
+  })
+  const articleHtml = renderPage('LayoutSlug', {
+    post: futurePost,
+    lock: false
+  })
+  const homeRowHtml = renderToStaticMarkup(
+    <BlogItem post={futurePost} homeRow />
+  )
+
+  expect(homeHtml).toContain('https://images.example.com/future-cover.png')
+  expect(articleHtml).toContain('https://images.example.com/future-cover.png')
+  expect(homeRowHtml).not.toContain(
+    'https://images.example.com/future-cover.png'
+  )
 })
 
 it('includes the article link and summary in the first server response', () => {

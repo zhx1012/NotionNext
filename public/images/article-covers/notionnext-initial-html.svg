@@ -1,0 +1,84 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="480"
+  viewBox="0 0 640 480"
+  fill="none"
+>
+  <title>首屏网页内容与 HTML 文档插画</title>
+  <rect
+    x="26"
+    y="26"
+    width="588"
+    height="428"
+    rx="34"
+    fill="#fffdf8"
+    stroke="#e6dfd2"
+    stroke-width="2"
+  />
+  <rect
+    x="76"
+    y="88"
+    width="411"
+    height="300"
+    rx="21"
+    fill="#edf4f7"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M97 88h369a21 21 0 0 1 21 21v35H76v-35a21 21 0 0 1 21-21Z"
+    fill="#245dc1"
+  />
+  <circle cx="107" cy="116" r="6" fill="#fff8df" />
+  <circle cx="132" cy="116" r="6" fill="#f6c453" />
+  <circle cx="157" cy="116" r="6" fill="#fffdf8" />
+  <rect x="104" y="168" width="139" height="10" rx="5" fill="#245dc1" />
+  <rect x="104" y="192" width="255" height="8" rx="4" fill="#a8b9c1" />
+  <rect x="104" y="209" width="231" height="8" rx="4" fill="#c1ccd0" />
+  <rect x="104" y="248" width="155" height="96" rx="12" fill="#f6c453" />
+  <path
+    d="m104 314 48-38 31 24 34-38 42 82H116a12 12 0 0 1-12-12Z"
+    fill="#55a58a"
+  />
+  <circle cx="220" cy="270" r="10" fill="#fff8df" />
+  <rect x="278" y="253" width="174" height="9" rx="4.5" fill="#7d93a1" />
+  <rect x="278" y="276" width="151" height="8" rx="4" fill="#bac6ca" />
+  <rect x="278" y="295" width="162" height="8" rx="4" fill="#bac6ca" />
+  <rect x="278" y="319" width="116" height="25" rx="12.5" fill="#245dc1" />
+  <path
+    d="m510 204 37 33-37 33"
+    stroke="#e8923a"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M549 237H454"
+    stroke="#e8923a"
+    stroke-width="9"
+    stroke-linecap="round"
+  />
+  <path
+    d="m126 374 22-15 22 15-22 16-22-16Zm22-15v-26"
+    stroke="#30323f"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle
+    cx="520"
+    cy="335"
+    r="34"
+    fill="#fff2d0"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="m505 335 11 12 21-24"
+    stroke="#55a58a"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

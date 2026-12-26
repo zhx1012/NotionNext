@@ -1,0 +1,84 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="480"
+  viewBox="0 0 640 480"
+  fill="none"
+>
+  <title>表格留言筛选与人工复核插画</title>
+  <rect
+    x="26"
+    y="26"
+    width="588"
+    height="428"
+    rx="34"
+    fill="#fffdf8"
+    stroke="#e6dfd2"
+    stroke-width="2"
+  />
+  <path
+    d="M94 92h346v282H94z"
+    fill="#f7f7f3"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M94 113c0-11.6 9.4-21 21-21h304c11.6 0 21 9.4 21 21v34H94z"
+    fill="#245dc1"
+  />
+  <circle cx="122" cy="119" r="6" fill="#fff8df" />
+  <circle cx="146" cy="119" r="6" fill="#f6c453" />
+  <circle cx="170" cy="119" r="6" fill="#fffdf8" />
+  <rect x="117" y="169" width="292" height="37" rx="9" fill="#dceef4" />
+  <rect x="124" y="181" width="50" height="8" rx="4" fill="#245dc1" />
+  <rect x="189" y="181" width="77" height="8" rx="4" fill="#a8bbc5" />
+  <rect x="281" y="181" width="48" height="8" rx="4" fill="#a8bbc5" />
+  <rect x="344" y="181" width="49" height="8" rx="4" fill="#e8923a" />
+  <rect x="119" y="222" width="286" height="2" fill="#e3e5e3" />
+  <rect x="119" y="264" width="286" height="2" fill="#e3e5e3" />
+  <rect x="119" y="306" width="286" height="2" fill="#e3e5e3" />
+  <rect x="181" y="214" width="2" height="140" fill="#e3e5e3" />
+  <rect x="277" y="214" width="2" height="140" fill="#e3e5e3" />
+  <rect x="340" y="214" width="2" height="140" fill="#e3e5e3" />
+  <g fill="#adb9bf">
+    <rect x="127" y="235" width="39" height="7" rx="3.5" />
+    <rect x="194" y="235" width="62" height="7" rx="3.5" />
+    <rect x="290" y="235" width="33" height="7" rx="3.5" />
+    <rect x="127" y="277" width="43" height="7" rx="3.5" />
+    <rect x="194" y="277" width="49" height="7" rx="3.5" />
+    <rect x="127" y="319" width="36" height="7" rx="3.5" />
+    <rect x="194" y="319" width="56" height="7" rx="3.5" />
+  </g>
+  <path
+    d="m364 163 45 2-16 18 8 25-35-35z"
+    fill="#f6c453"
+    stroke="#30323f"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <circle
+    cx="495"
+    cy="206"
+    r="57"
+    fill="#fff2d0"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="m466 199 18 18 41-44"
+    stroke="#55a58a"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="m450 293 28-29h87a15 15 0 0 1 15 15v8a15 15 0 0 1-15 15h-43l-22 24v-24h-35a15 15 0 0 1-15-9Z"
+    fill="#dceef4"
+    stroke="#30323f"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <circle cx="479" cy="284" r="4" fill="#245dc1" />
+  <circle cx="496" cy="284" r="4" fill="#245dc1" />
+  <circle cx="513" cy="284" r="4" fill="#245dc1" />
+</svg>
