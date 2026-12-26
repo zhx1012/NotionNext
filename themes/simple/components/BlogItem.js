@@ -16,12 +16,13 @@ export const BlogItem = ({
   headingLevel = 'h2'
 }) => {
   const { NOTION_CONFIG } = useGlobal()
-  const showCover =
-    siteConfig('SIMPLE_POST_COVER_ENABLE', false, CONFIG) &&
+  const notionCover =
+    !homeRow &&
+    siteConfig('SIMPLE_POST_COVER_ENABLE', true, CONFIG) &&
     post.pageCoverThumbnail
   const localCover = featured && getArticleCoverPath(post)
-  const cover = showCover || localCover
-  const isThemeArtwork = Boolean(localCover && !showCover)
+  const cover = localCover || notionCover
+  const isThemeArtwork = Boolean(localCover)
   const showPreview =
     siteConfig('POST_LIST_PREVIEW', false, NOTION_CONFIG) && post.blockMap
   const date = post.date?.start_date || post.publishDay || post.createdTime
@@ -81,11 +82,7 @@ export const BlogItem = ({
           className='simple-post-cover'
           aria-label={`文章封面：${post.title}`}
         >
-          <LazyImage
-            src={showCover ? post.pageCoverThumbnail : cover}
-            alt=''
-            className='w-full object-cover'
-          />
+          <LazyImage src={cover} alt='' className='w-full object-cover' />
         </SmartLink>
       )}
       {!showPreview && post.summary && (

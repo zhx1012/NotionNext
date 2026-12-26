@@ -1,0 +1,116 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="480"
+  viewBox="0 0 640 480"
+  fill="none"
+>
+  <title>滑块验证码与自动化测试插画</title>
+  <rect
+    x="26"
+    y="26"
+    width="588"
+    height="428"
+    rx="34"
+    fill="#fffdf8"
+    stroke="#e6dfd2"
+    stroke-width="2"
+  />
+  <rect
+    x="84"
+    y="86"
+    width="361"
+    height="299"
+    rx="23"
+    fill="#f4f7f6"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M107 86h315a23 23 0 0 1 23 23v36H84v-36a23 23 0 0 1 23-23Z"
+    fill="#245dc1"
+  />
+  <circle cx="111" cy="114" r="6" fill="#f6c453" />
+  <circle cx="136" cy="114" r="6" fill="#fffdf8" />
+  <circle cx="161" cy="114" r="6" fill="#fffdf8" />
+  <rect x="119" y="164" width="292" height="137" rx="15" fill="#dceef4" />
+  <path
+    d="m119 269 67-48 34 26 56-54 61 61 42-32 32 33v31H135a16 16 0 0 1-16-17Z"
+    fill="#85b8a7"
+  />
+  <path
+    d="M177 237h20a12 12 0 1 1 24 0h20v20h-13a12 12 0 1 0 0 24h13v20h-24v-13a12 12 0 1 0-24 0v13h-16v-64Z"
+    fill="#f6c453"
+    stroke="#30323f"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <rect x="133" y="326" width="262" height="27" rx="13.5" fill="#d9dedc" />
+  <rect
+    x="133"
+    y="326"
+    width="208"
+    height="27"
+    rx="13.5"
+    fill="#fff8df"
+    stroke="#30323f"
+    stroke-width="4"
+  />
+  <circle
+    cx="333"
+    cy="339.5"
+    r="21"
+    fill="#f6c453"
+    stroke="#30323f"
+    stroke-width="4"
+  />
+  <path
+    d="M375 339h36"
+    stroke="#55a58a"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+  <path
+    d="m397 325 15 14-15 14"
+    stroke="#55a58a"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle
+    cx="507"
+    cy="226"
+    r="66"
+    fill="#fff2d0"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M509 177v29m0 40v29"
+    stroke="#245dc1"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+  <path
+    d="M460 226h29m40 0h29"
+    stroke="#245dc1"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+  <circle
+    cx="507"
+    cy="226"
+    r="14"
+    fill="#e8923a"
+    stroke="#30323f"
+    stroke-width="4"
+  />
+  <path
+    d="M474 338c11 17 28 27 50 27s39-10 50-27"
+    stroke="#8fa3ab"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <circle cx="473" cy="341" r="7" fill="#55a58a" />
+  <circle cx="575" cy="341" r="7" fill="#55a58a" />
+</svg>

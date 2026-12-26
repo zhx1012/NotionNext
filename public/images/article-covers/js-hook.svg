@@ -1,0 +1,104 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="480"
+  viewBox="0 0 640 480"
+  fill="none"
+>
+  <title>JavaScript Hook 注入与调用跟踪插画</title>
+  <rect
+    x="26"
+    y="26"
+    width="588"
+    height="428"
+    rx="34"
+    fill="#fffdf8"
+    stroke="#e6dfd2"
+    stroke-width="2"
+  />
+  <rect
+    x="78"
+    y="94"
+    width="313"
+    height="278"
+    rx="20"
+    fill="#f7f7f2"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M98 94h273a20 20 0 0 1 20 20v32H78v-32a20 20 0 0 1 20-20Z"
+    fill="#30323f"
+  />
+  <circle cx="107" cy="117" r="6" fill="#e8923a" />
+  <circle cx="132" cy="117" r="6" fill="#f6c453" />
+  <circle cx="157" cy="117" r="6" fill="#5da88f" />
+  <path
+    d="m112 192 18-18 18 18m-18-18v46"
+    stroke="#245dc1"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M180 182h147m-147 38h105m-105 38h125m-125 38h89"
+    stroke="#8fa3ab"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+  <path
+    d="M128 292h46l21-28 24 55 22-27h73"
+    stroke="#e8923a"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle
+    cx="326"
+    cy="292"
+    r="10"
+    fill="#55a58a"
+    stroke="#fffdf8"
+    stroke-width="4"
+  />
+  <path
+    d="M389 224h47m0 0-21-21m21 21-21 21"
+    stroke="#e8923a"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle
+    cx="503"
+    cy="236"
+    r="69"
+    fill="#dceef4"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="m489 222-15 14 15 14m29-28 15 14-15 14m-16-39-13 78"
+    stroke="#245dc1"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M548 285 580 318"
+    stroke="#30323f"
+    stroke-width="14"
+    stroke-linecap="round"
+  />
+  <circle cx="461" cy="144" r="16" fill="#f6c453" />
+  <circle cx="538" cy="130" r="9" fill="#e8923a" />
+  <circle cx="568" cy="190" r="7" fill="#55a58a" />
+  <path
+    d="M454 346h103"
+    stroke="#aebcc0"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+  <circle cx="457" cy="346" r="9" fill="#245dc1" />
+  <circle cx="507" cy="346" r="9" fill="#e8923a" />
+  <circle cx="557" cy="346" r="9" fill="#55a58a" />
+</svg>

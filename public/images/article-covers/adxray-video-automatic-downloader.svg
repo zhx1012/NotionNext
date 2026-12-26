@@ -1,0 +1,83 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="480"
+  viewBox="0 0 640 480"
+  fill="none"
+>
+  <title>浏览器视频与自动下载插画</title>
+  <rect
+    x="26"
+    y="26"
+    width="588"
+    height="428"
+    rx="34"
+    fill="#fffdf8"
+    stroke="#e6dfd2"
+    stroke-width="2"
+  />
+  <rect
+    x="75"
+    y="83"
+    width="346"
+    height="267"
+    rx="22"
+    fill="#f3f5f2"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M97 83h302a22 22 0 0 1 22 22v34H75v-34a22 22 0 0 1 22-22Z"
+    fill="#245dc1"
+  />
+  <circle cx="106" cy="111" r="6" fill="#fff8df" />
+  <circle cx="130" cy="111" r="6" fill="#f6c453" />
+  <circle cx="154" cy="111" r="6" fill="#fffdf8" />
+  <rect x="105" y="158" width="286" height="161" rx="14" fill="#c5e1e8" />
+  <path
+    d="m105 278 73-54 45 33 58-70 110 132H120a15 15 0 0 1-15-15Z"
+    fill="#5da88f"
+  />
+  <circle cx="337" cy="187" r="17" fill="#f6c453" />
+  <circle cx="248" cy="238" r="33" fill="#fffdf8" fill-opacity=".9" />
+  <path d="m240 219 27 19-27 19Z" fill="#245dc1" />
+  <path
+    d="M450 170h89a18 18 0 0 1 18 18v55a18 18 0 0 1-18 18h-89a18 18 0 0 1-18-18v-55a18 18 0 0 1 18-18Z"
+    fill="#dceef4"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M477 199v44m-17-17 17 17 17-17"
+    stroke="#245dc1"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M461 226h33"
+    stroke="#245dc1"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+  <rect x="445" y="279" width="95" height="24" rx="12" fill="#f6c453" />
+  <circle cx="458" cy="291" r="5" fill="#30323f" />
+  <rect x="470" y="287" width="54" height="8" rx="4" fill="#30323f" />
+  <path
+    d="M429 281c-21-13-27-34-19-54"
+    stroke="#e8923a"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-dasharray="9 13"
+  />
+  <rect x="143" y="370" width="256" height="17" rx="8.5" fill="#e6e8e6" />
+  <rect x="143" y="370" width="167" height="17" rx="8.5" fill="#245dc1" />
+  <circle
+    cx="310"
+    cy="378"
+    r="12"
+    fill="#f6c453"
+    stroke="#30323f"
+    stroke-width="4"
+  />
+</svg>

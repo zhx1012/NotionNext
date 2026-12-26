@@ -36,7 +36,7 @@ const CONFIG = {
   SIMPLE_POST_TITLE_ICON: false, // 列表隐藏文章图标，文章详情仍使用全局配置
 
   SIMPLE_POST_COVER_ENABLE:
-    process.env.NEXT_PUBLIC_SIMPLE_POST_COVER_ENABLE || false, // 是否展示博客封面
+    process.env.NEXT_PUBLIC_SIMPLE_POST_COVER_ENABLE ?? true, // 是否展示博客封面
 
   SIMPLE_ARTICLE_RECOMMEND_POSTS:
     process.env.NEXT_PUBLIC_SIMPLE_ARTICLE_RECOMMEND_POSTS || true, // 文章详情底部显示推荐

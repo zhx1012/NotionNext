@@ -1,0 +1,103 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="480"
+  viewBox="0 0 640 480"
+  fill="none"
+>
+  <title>自动化批量视频剪辑插画</title>
+  <rect
+    x="26"
+    y="26"
+    width="588"
+    height="428"
+    rx="34"
+    fill="#fffdf8"
+    stroke="#e6dfd2"
+    stroke-width="2"
+  />
+  <rect
+    x="88"
+    y="89"
+    width="463"
+    height="302"
+    rx="24"
+    fill="#f8f7f1"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M112 89h415a24 24 0 0 1 24 24v36H88v-36a24 24 0 0 1 24-24Z"
+    fill="#245dc1"
+  />
+  <circle cx="118" cy="119" r="6" fill="#f6c453" />
+  <circle cx="143" cy="119" r="6" fill="#fffdf8" />
+  <circle cx="168" cy="119" r="6" fill="#fffdf8" />
+  <rect x="116" y="172" width="190" height="92" rx="12" fill="#dceef4" />
+  <path
+    d="M130 237 169 198l27 25 34-37 62 66H140a10 10 0 0 1-10-10Z"
+    fill="#5da88f"
+  />
+  <circle cx="267" cy="194" r="9" fill="#f6c453" />
+  <rect x="324" y="182" width="197" height="13" rx="6.5" fill="#d9dedc" />
+  <rect x="324" y="210" width="142" height="13" rx="6.5" fill="#d9dedc" />
+  <rect x="324" y="239" width="168" height="13" rx="6.5" fill="#d9dedc" />
+  <rect x="118" y="282" width="403" height="35" rx="10" fill="#dceef4" />
+  <rect x="127" y="290" width="110" height="19" rx="5" fill="#245dc1" />
+  <rect x="244" y="290" width="113" height="19" rx="5" fill="#e8923a" />
+  <rect x="364" y="290" width="76" height="19" rx="5" fill="#5da88f" />
+  <rect x="447" y="290" width="65" height="19" rx="5" fill="#f6c453" />
+  <rect x="118" y="329" width="403" height="22" rx="8" fill="#e7e8e5" />
+  <path
+    d="m129 341 42-8 48 10 47-8 53 7 58-9 45 8 42-6 45 9"
+    stroke="#8f9eaa"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle
+    cx="491"
+    cy="358"
+    r="44"
+    fill="#fff2d0"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="m479 345 25 26m-25 0 25-26"
+    stroke="#e8923a"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+  <circle
+    cx="480"
+    cy="348"
+    r="9"
+    fill="#f6c453"
+    stroke="#30323f"
+    stroke-width="4"
+  />
+  <circle
+    cx="480"
+    cy="368"
+    r="9"
+    fill="#f6c453"
+    stroke="#30323f"
+    stroke-width="4"
+  />
+  <path
+    d="m489 344 29-13 8 7-30 16m-7 6 29 14 8-7-31-16"
+    stroke="#30323f"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle
+    cx="499"
+    cy="357"
+    r="5"
+    fill="#e8923a"
+    stroke="#30323f"
+    stroke-width="3"
+  />
+</svg>

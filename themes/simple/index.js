@@ -384,11 +384,11 @@ const LayoutSlug = props => {
   const { fullWidth } = useGlobal()
   const shareEnabled = siteConfig('POST_SHARE_BAR_ENABLE')
   const notionCover =
-    siteConfig('SIMPLE_POST_COVER_ENABLE', false, CONFIG) &&
+    siteConfig('SIMPLE_POST_COVER_ENABLE', true, CONFIG) &&
     post?.pageCoverThumbnail
   const localCover = getArticleCoverPath(post)
-  const cover = notionCover || localCover
-  const isThemeArtwork = Boolean(localCover && !notionCover)
+  const cover = localCover || notionCover
+  const isThemeArtwork = Boolean(localCover)
 
   return (
     <>
