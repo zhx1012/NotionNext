@@ -1769,6 +1769,10 @@ const Style = () => (
         --simple-line: #9da5b2;
         --simple-line-warm: #b59861;
         --simple-text-warm: #ffd37a;
+        --simple-home-wash: none;
+        --simple-content-wash: none;
+        --simple-featured-stripe: transparent;
+        --simple-featured-halo: transparent;
       }
     }
     ${themeConsoleStyle('simple', CONFIG)}
