@@ -6,6 +6,7 @@ import {
   fetchGlobalAllData,
   getPostBlocks
 } from '@/lib/db/SiteDataApi'
+import { prunePagePropsForRoute } from '@/lib/db/pagePropsPruner'
 import { formatNotionBlock } from '@/lib/db/notion/getPostBlocks'
 import { generateRobotsTxt } from '@/lib/utils/robots.txt'
 import { generateRss, shouldGenerateRssForLocale } from '@/lib/utils/rss'
@@ -16,12 +17,23 @@ import { checkDataFromAlgolia } from '@/lib/plugins/algolia'
 import pLimit from 'p-limit'
 import { adapterNotionBlockMap } from '@/lib/utils/notion.util'
 
+import dynamic from 'next/dynamic'
+const SeoGeoLabHome = dynamic(() => import('@/components/SeoGeoLab/SeoGeoLabHome'), { ssr: true })
+const LaunchpadHome = dynamic(() => import('@/components/Launchpad/LaunchpadHome'), { ssr: true })
+
 /**
  * 首页布局
  * @param {*} props
  * @returns
  */
 const Index = props => {
+  const siteMode = String(process.env.NEXT_PUBLIC_SITE_MODE || '').toLowerCase()
+  if (siteMode === 'seo') {
+    return <SeoGeoLabHome {...props} />
+  }
+  if (siteMode === 'starter') {
+    return <LaunchpadHome {...props} />
+  }
   const theme = siteConfig('THEME', BLOG.THEME, props.NOTION_CONFIG)
   return <DynamicLayout theme={theme} layoutName='LayoutIndex' {...props} />
 }
@@ -89,22 +101,14 @@ export async function getStaticProps(req) {
     const previewLimit = pLimit(
       siteConfig('POST_PREVIEW_CONCURRENCY', 5, props?.NOTION_CONFIG)
     )
-    const previewTargets = props.posts
-      .filter(post => !post.password || post.password === '')
-      .slice(0, POST_PREVIEW_MAX_COUNT)
+    const previewTargets = props.posts.filter(
+      post => !post.password || post.password === ''
+    ).slice(0, POST_PREVIEW_MAX_COUNT)
     await Promise.all(
       previewTargets.map(post =>
         previewLimit(async () => {
-          const rawBlockMap = await getPostBlocks(
-            post.id,
-            'slug',
-            POST_PREVIEW_LINES
-          )
-          post.blockMap = getPublicPostBlockMap(
-            post,
-            adapterNotionBlockMap(rawBlockMap),
-            props.allPages
-          )
+          const rawBlockMap = await getPostBlocks(post.id, 'slug', POST_PREVIEW_LINES)
+          post.blockMap = getPublicPostBlockMap(post, adapterNotionBlockMap(rawBlockMap), props.allPages)
           if (post.blockMap?.block) {
             post.blockMap.block = formatNotionBlock(post.blockMap.block)
           }
@@ -122,9 +126,8 @@ export async function getStaticProps(req) {
     if (shouldGenerateRssForLocale({ locale })) {
       await generateRss(props)
     }
-    // Live deployments use the dynamic route so content changes reach the sitemap.
-    // A public/sitemap.xml file would shadow that route.
-    if (process.env.EXPORT === 'true') generateSitemapXml(props)
+    // 生成
+    generateSitemapXml(props)
     // 检查数据是否需要从algolia删除
     await checkDataFromAlgolia(props)
     if (siteConfig('UUID_REDIRECT', false, props?.NOTION_CONFIG)) {
@@ -140,6 +143,7 @@ export async function getStaticProps(req) {
   }
   props.latestPosts = cleanPostSummaries(props.latestPosts)
   delete props.allPages
+  prunePagePropsForRoute(props, { route: 'index' })
   props.from = from
 
   return {

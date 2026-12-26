@@ -2,7 +2,12 @@
 import BLOG from '@/blog.config'
 import { siteConfig } from '@/lib/config'
 import { fetchGlobalAllData } from '@/lib/db/SiteDataApi'
-import { generateLocalesSitemap } from '@/lib/utils/sitemapFields'
+import {
+  buildSitemapLoc,
+  normalizeSitemapBaseUrl,
+  normalizeSitemapLocale,
+  toSitemapDateString
+} from '@/lib/sitemap-utils'
 import { extractLangId, extractLangPrefix } from '@/lib/utils/pageId'
 import { getServerSideSitemap } from 'next-sitemap'
 
@@ -36,6 +41,98 @@ export const getServerSideProps = async ctx => {
     'public, max-age=3600, stale-while-revalidate=59'
   )
   return getServerSideSitemap(ctx, fields)
+}
+
+function generateLocalesSitemap(link, allPages, locale) {
+  const normalizedLink = normalizeSitemapBaseUrl(link)
+  const normalizedLocale = normalizeSitemapLocale(locale)
+  const dateNow = toSitemapDateString(new Date())
+
+  const defaultFields = [
+    {
+      loc: buildSitemapLoc({ baseUrl: normalizedLink, locale: normalizedLocale }),
+      lastmod: dateNow,
+      changefreq: 'daily',
+      priority: '0.7'
+    },
+    {
+      loc: buildSitemapLoc({
+        baseUrl: normalizedLink,
+        locale: normalizedLocale,
+        slug: 'archive'
+      }),
+      lastmod: dateNow,
+      changefreq: 'daily',
+      priority: '0.7'
+    },
+    {
+      loc: buildSitemapLoc({
+        baseUrl: normalizedLink,
+        locale: normalizedLocale,
+        slug: 'category'
+      }),
+      lastmod: dateNow,
+      changefreq: 'daily',
+      priority: '0.7'
+    },
+    {
+      loc: buildSitemapLoc({
+        baseUrl: normalizedLink,
+        locale: normalizedLocale,
+        slug: 'rss/feed.xml'
+      }),
+      lastmod: dateNow,
+      changefreq: 'daily',
+      priority: '0.7'
+    },
+    {
+      loc: buildSitemapLoc({
+        baseUrl: normalizedLink,
+        locale: normalizedLocale,
+        slug: 'search'
+      }),
+      lastmod: dateNow,
+      changefreq: 'daily',
+      priority: '0.7'
+    },
+    {
+      loc: buildSitemapLoc({
+        baseUrl: normalizedLink,
+        locale: normalizedLocale,
+        slug: 'tag'
+      }),
+      lastmod: dateNow,
+      changefreq: 'daily',
+      priority: '0.7'
+    }
+  ].filter(field => Boolean(field?.loc))
+
+  const postFields =
+    allPages
+      ?.filter(p => p.status === BLOG.NOTION_PROPERTY_NAME.status_publish)
+      // 过滤掉外部链接(http开头)和锚点链接(#开头或/#开头)
+      ?.filter(p => {
+        const slug = String(p.slug || '').trim()
+        return slug && !slug.startsWith('http') && !slug.replace(/^\/+/, '').startsWith('#')
+      })
+      ?.map(post => {
+        const loc = buildSitemapLoc({
+          baseUrl: normalizedLink,
+          locale: normalizedLocale,
+          slug: post?.slug
+        })
+        if (!loc) return null
+
+        return {
+          loc,
+          lastmod: toSitemapDateString(post?.publishDay, dateNow),
+          changefreq: 'daily',
+          priority: '0.7'
+        }
+      })
+      ?.filter(Boolean) ?? []
+
+  return defaultFields.concat(postFields)
 }
 
 function getUniqueFields(fields) {

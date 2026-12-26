@@ -4,7 +4,11 @@ import MyApp from '@/pages/_app'
 jest.mock('@/hooks/useAdjustStyle', () => () => {})
 jest.mock('@/components/ExternalPlugins', () => () => null)
 jest.mock('@/components/PWAInstaller', () => () => null)
-jest.mock('@/themes/theme', () => ({ getBaseLayoutByTheme: () => () => null }))
+jest.mock('@/themes/theme', () => ({
+  getBaseLayoutByTheme: () => () => null,
+  isThemeQueryAllowed: () => false,
+  resolveActiveTheme: ({ fallbackTheme }) => fallbackTheme
+}))
 jest.mock('@/lib/global', () => ({
   GlobalContextProvider: ({ children }) => <>{children}</>
 }))

@@ -1,11 +1,9 @@
 /** @jest-environment node */
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import Loadable from 'next/dist/shared/lib/loadable.shared-runtime'
-import { DynamicLayout, getBaseLayoutByTheme } from '@/themes/theme'
+import { LayoutBase, LayoutIndex, LayoutSlug } from '@/themes/simple'
 import { BlogItem } from '@/themes/simple/components/BlogItem'
 
-jest.unmock('next/dynamic')
 jest.mock('notion-utils', () => ({ uuidToId: id => id.replaceAll('-', '') }))
 jest.mock('next/config', () => () => ({
   publicRuntimeConfig: { THEMES: ['simple', 'example'] }
@@ -49,18 +47,12 @@ const post = {
   lastEditedDay: '2026-12-05'
 }
 
-beforeAll(async () => {
-  // Match Next's server preload before the first page render. Calling preload
-  // after rendering would hide a layout created too late inside a component.
-  await Loadable.preloadAll()
-})
-
 function renderPage(layoutName, props) {
-  const Base = getBaseLayoutByTheme('simple')
+  const Layout = layoutName === 'LayoutIndex' ? LayoutIndex : LayoutSlug
   return renderToStaticMarkup(
-    <Base {...props}>
-      <DynamicLayout theme='simple' layoutName={layoutName} {...props} />
-    </Base>
+    <LayoutBase {...props}>
+      <Layout {...props} />
+    </LayoutBase>
   )
 }
 
