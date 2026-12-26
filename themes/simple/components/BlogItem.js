@@ -7,12 +7,14 @@ import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { formatDateFmt } from '@/lib/utils/formatDate'
 import CONFIG from '../config'
+import { getArticleCoverPath } from '../articleCover'
 
 export const BlogItem = ({ post, featured = false, headingLevel = 'h2' }) => {
   const { NOTION_CONFIG } = useGlobal()
   const showCover =
     siteConfig('SIMPLE_POST_COVER_ENABLE', false, CONFIG) &&
     post.pageCoverThumbnail
+  const cover = showCover || (featured && getArticleCoverPath(post))
   const showPreview =
     siteConfig('POST_LIST_PREVIEW', false, NOTION_CONFIG) && post.blockMap
   const date = post.date?.start_date || post.publishDay || post.createdTime
@@ -20,7 +22,7 @@ export const BlogItem = ({ post, featured = false, headingLevel = 'h2' }) => {
   return (
     <article
       className={featured ? 'simple-post simple-post-featured' : 'simple-post'}
-      data-has-cover={featured && showCover ? 'true' : undefined}
+      data-has-cover={featured && cover ? 'true' : undefined}
     >
       <div className='simple-post-meta'>
         {post.category && (
@@ -51,10 +53,14 @@ export const BlogItem = ({ post, featured = false, headingLevel = 'h2' }) => {
           {post.title}
         </SmartLink>
       </Title>
-      {showCover && (
-        <SmartLink href={post.href} className='simple-post-cover'>
+      {cover && (
+        <SmartLink
+          href={post.href}
+          className='simple-post-cover'
+          aria-label={`文章封面：${post.title}`}
+        >
           <LazyImage
-            src={post.pageCoverThumbnail}
+            src={showCover ? post.pageCoverThumbnail : cover}
             alt=''
             className='w-full object-cover'
           />
