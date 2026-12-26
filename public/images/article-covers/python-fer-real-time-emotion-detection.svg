@@ -1,0 +1,91 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="480"
+  viewBox="0 0 640 480"
+  fill="none"
+>
+  <title>实时面部特征识别与情绪检测插画</title>
+  <rect
+    x="26"
+    y="26"
+    width="588"
+    height="428"
+    rx="34"
+    fill="#fffdf8"
+    stroke="#e6dfd2"
+    stroke-width="2"
+  />
+  <rect
+    x="90"
+    y="80"
+    width="358"
+    height="308"
+    rx="24"
+    fill="#dceef4"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M90 104a24 24 0 0 1 24-24h310a24 24 0 0 1 24 24v25H90Z"
+    fill="#245dc1"
+  />
+  <circle cx="117" cy="103" r="6" fill="#f6c453" />
+  <circle cx="142" cy="103" r="6" fill="#fffdf8" />
+  <circle cx="167" cy="103" r="6" fill="#fffdf8" />
+  <path
+    d="M174 333c8-65 34-95 95-95s87 30 95 95"
+    fill="#5da88f"
+    stroke="#30323f"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M222 197c0-52 21-87 56-87s56 35 56 87v24c0 51-28 82-56 82s-56-31-56-82Z"
+    fill="#f2c6a6"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="M220 185c4-62 35-91 69-80 31 9 50 33 47 73-17-16-33-26-54-28-17 19-35 29-62 35Z"
+    fill="#30323f"
+  />
+  <path
+    d="M250 206h13m40 0h13m-42 17 4 10m-22 24c15 13 33 13 48 0"
+    stroke="#30323f"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <g fill="#e8923a">
+    <circle cx="230" cy="204" r="5" />
+    <circle cx="253" cy="204" r="5" />
+    <circle cx="307" cy="204" r="5" />
+    <circle cx="330" cy="204" r="5" />
+    <circle cx="280" cy="228" r="5" />
+    <circle cx="257" cy="257" r="5" />
+    <circle cx="303" cy="257" r="5" />
+  </g>
+  <circle
+    cx="495"
+    cy="144"
+    r="46"
+    fill="#fff2d0"
+    stroke="#30323f"
+    stroke-width="5"
+  />
+  <path
+    d="m476 145 14 15 28-32"
+    stroke="#55a58a"
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect x="477" y="227" width="74" height="14" rx="7" fill="#e6e8e6" />
+  <rect x="477" y="227" width="47" height="14" rx="7" fill="#55a58a" />
+  <rect x="477" y="258" width="74" height="14" rx="7" fill="#e6e8e6" />
+  <rect x="477" y="258" width="59" height="14" rx="7" fill="#e8923a" />
+  <rect x="477" y="289" width="74" height="14" rx="7" fill="#e6e8e6" />
+  <rect x="477" y="289" width="35" height="14" rx="7" fill="#8da3cf" />
+  <circle cx="514" cy="359" r="27" fill="#245dc1" />
+  <circle cx="514" cy="359" r="10" fill="#fff8df" />
+</svg>
