@@ -1,7 +1,12 @@
 /** @jest-environment node */
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { LayoutBase, LayoutIndex, LayoutSlug } from '@/themes/simple'
+import {
+  LayoutArchive,
+  LayoutBase,
+  LayoutIndex,
+  LayoutSlug
+} from '@/themes/simple'
 import { BlogItem } from '@/themes/simple/components/BlogItem'
 
 jest.mock('notion-utils', () => ({ uuidToId: id => id.replaceAll('-', '') }))
@@ -48,7 +53,12 @@ const post = {
 }
 
 function renderPage(layoutName, props) {
-  const Layout = layoutName === 'LayoutIndex' ? LayoutIndex : LayoutSlug
+  const Layout =
+    layoutName === 'LayoutIndex'
+      ? LayoutIndex
+      : layoutName === 'LayoutArchive'
+        ? LayoutArchive
+        : LayoutSlug
   return renderToStaticMarkup(
     <LayoutBase {...props}>
       <Layout {...props} />
@@ -254,6 +264,77 @@ it('renders the approved homepage copy without hero buttons or a duplicate bylin
   )
   expect(html).not.toContain('simple-intro-byline')
   expect(html).not.toContain('simple-home-actions')
+})
+
+it('renders four recent homepage records in publish-date order', () => {
+  const posts = [
+    { ...post, id: 'old', publishDate: '2026-12-07', title: 'Old record' },
+    { ...post, id: 'new', publishDate: '2026-12-26', title: 'New record' },
+    {
+      ...post,
+      id: 'middle',
+      publishDate: '2026-12-12',
+      title: 'Middle record'
+    },
+    {
+      ...post,
+      id: 'second',
+      publishDate: '2026-12-20',
+      title: 'Second record'
+    },
+    { ...post, id: 'extra', publishDate: '2026-12-01', title: 'Extra record' }
+  ]
+  const html = renderPage('LayoutIndex', { posts, postCount: posts.length })
+
+  expect(html).toContain('近期记录')
+  expect(html).not.toContain('最新文章')
+  expect((html.match(/class="simple-post(?: |")/g) || []).length).toBe(4)
+  expect(html.indexOf('New record')).toBeLessThan(html.indexOf('Second record'))
+  expect(html.indexOf('Second record')).toBeLessThan(
+    html.indexOf('Middle record')
+  )
+  expect(html.indexOf('Middle record')).toBeLessThan(html.indexOf('Old record'))
+  expect(html).not.toContain('Extra record')
+})
+
+it('renders the archive search and complete published record list', () => {
+  const posts = [
+    {
+      ...post,
+      id: 'archive-one',
+      publishDate: '2026-12-26',
+      publishDay: '2026-12-26',
+      title: 'Archive one',
+      summary: 'Archive summary one',
+      category: '技术分享',
+      tags: ['工具']
+    },
+    {
+      ...post,
+      id: 'archive-two',
+      publishDate: '2026-12-12',
+      publishDay: '2026-12-12',
+      title: 'Archive two',
+      summary: 'Archive summary two',
+      category: '学习笔记',
+      tags: ['数学']
+    }
+  ]
+  const html = renderPage('LayoutArchive', {
+    posts,
+    categoryOptions: [{ name: '技术分享' }, { name: '学习笔记' }],
+    tagOptions: [{ name: '工具' }, { name: '数学' }]
+  })
+
+  expect(html).toContain('>文章</h1>')
+  expect(html).toContain('按时间浏览，也可以搜索或按主题查找。')
+  expect(html).toContain('搜索标题、摘要、分类或标签')
+  expect(html).toContain('Archive one')
+  expect(html).toContain('Archive summary one')
+  expect(html).toContain('Archive two')
+  expect(html).toContain('Archive summary two')
+  expect(html).toContain('2026 年 12 月')
+  expect(html).toContain('按标签浏览')
 })
 
 it('renders the lock without revealing protected content', () => {
