@@ -48,6 +48,7 @@ export default function ArchiveBrowser({
 }) {
   const router = useRouter()
   const [topicsOpen, setTopicsOpen] = useState(false)
+  const [searchDraft, setSearchDraft] = useState('')
   const query = readQueryValue(router.query.q)
   const category = readQueryValue(router.query.category)
   const tag = readQueryValue(router.query.tag)
@@ -56,34 +57,48 @@ export default function ArchiveBrowser({
     if (tag) setTopicsOpen(true)
   }, [tag])
 
+  useEffect(() => {
+    setSearchDraft(query)
+  }, [query])
+
+  const orderedPosts = useMemo(
+    () => [...posts].sort((a, b) => postDate(b).localeCompare(postDate(a))),
+    [posts]
+  )
+
   const categories = useMemo(() => {
     const configured = categoryOptions.map(item => item?.name).filter(Boolean)
     if (configured.length > 0) return configured
-    return [...new Set(posts.map(post => post?.category).filter(Boolean))]
-  }, [categoryOptions, posts])
+    return [
+      ...new Set(orderedPosts.map(post => post?.category).filter(Boolean))
+    ]
+  }, [categoryOptions, orderedPosts])
 
   const tags = useMemo(() => {
     const configured = tagOptions.map(item => item?.name).filter(Boolean)
     if (configured.length > 0) return configured
-    return [...new Set(posts.flatMap(postTags))]
-  }, [posts, tagOptions])
+    return [...new Set(orderedPosts.flatMap(postTags))]
+  }, [orderedPosts, tagOptions])
 
-  const filters = { query, category, tag }
   const results = useMemo(
-    () => posts.filter(post => postMatches(post, { query, category, tag })),
-    [posts, query, category, tag]
+    () =>
+      orderedPosts.filter(post => postMatches(post, { query, category, tag })),
+    [orderedPosts, query, category, tag]
   )
   const categoryCounts = useMemo(() => {
     const baseFilters = { query, category: '', tag }
     return new Map(
       categories.map(name => [
         name,
-        posts.filter(post =>
+        orderedPosts.filter(post =>
           postMatches(post, { ...baseFilters, category: name })
         ).length
       ])
     )
-  }, [categories, posts, query, tag])
+  }, [categories, orderedPosts, query, tag])
+  const allCategoryCount = orderedPosts.filter(post =>
+    postMatches(post, { query, category: '', tag })
+  ).length
   const groupedResults = useMemo(() => {
     const groups = new Map()
     for (const post of results) {
@@ -95,9 +110,11 @@ export default function ArchiveBrowser({
   }, [results])
 
   const updateFilters = next => {
-    const nextQuery = Object.fromEntries(
-      Object.entries(next).filter(([, value]) => value)
-    )
+    const nextQuery = {
+      q: next.query || undefined,
+      category: next.category || undefined,
+      tag: next.tag || undefined
+    }
     router.replace({ pathname: '/archive', query: nextQuery }, undefined, {
       shallow: true,
       scroll: false
@@ -132,7 +149,8 @@ export default function ArchiveBrowser({
             id='simple-archive-search'
             name='q'
             type='search'
-            defaultValue={query}
+            value={searchDraft}
+            onChange={event => setSearchDraft(event.currentTarget.value)}
             placeholder='搜索标题、摘要、分类或标签'
             autoComplete='off'
           />
@@ -148,7 +166,7 @@ export default function ArchiveBrowser({
             onClick={() => updateFilters({ query, category: '', tag })}
           >
             <span>全部</span>
-            <span>{posts.length}</span>
+            <span>{allCategoryCount}</span>
           </button>
           {categories.map(name => (
             <button
