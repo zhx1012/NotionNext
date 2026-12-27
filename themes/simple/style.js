@@ -347,6 +347,14 @@ const Style = () => (
     #theme-simple .simple-layout.simple-layout-home {
       padding-top: 0;
     }
+    #theme-simple .simple-layout.simple-layout-about {
+      display: block;
+      max-width: 824px;
+    }
+    #theme-simple .simple-layout-about #container-inner {
+      max-width: 744px;
+      margin-inline: auto;
+    }
     #theme-simple #container-inner {
       min-width: 0;
       outline: none;
@@ -1031,6 +1039,9 @@ const Style = () => (
       max-width: 760px;
       margin-inline: auto;
     }
+    #theme-simple .simple-article.simple-about-page {
+      max-width: 744px;
+    }
     #theme-simple .simple-article.is-wide {
       max-width: none;
     }
@@ -1038,6 +1049,68 @@ const Style = () => (
       border-bottom: 1px solid var(--simple-line);
       padding-bottom: 24px;
       margin-bottom: 28px;
+    }
+    #theme-simple .simple-about-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--simple-line);
+    }
+    #theme-simple .simple-about-header h1 {
+      margin-bottom: 12px;
+      font-size: clamp(2.25rem, 4.5vw, 3.375rem);
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    #theme-simple .simple-about-lead {
+      margin: 0;
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: var(--simple-text);
+    }
+    #theme-simple .simple-about-sun {
+      position: relative;
+      display: block;
+      flex: 0 0 88px;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--simple-orange);
+      box-shadow: 0 0 0 10px rgba(246, 196, 83, 0.88);
+    }
+    #theme-simple .simple-about-sun::before,
+    #theme-simple .simple-about-sun::after {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      color: var(--simple-bg);
+      text-align: center;
+    }
+    #theme-simple .simple-about-sun::before {
+      top: 27px;
+      content: '··';
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    #theme-simple .simple-about-sun::after {
+      top: 48px;
+      content: '⌣';
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    #theme-simple .simple-about-content .notion {
+      font-size: 1.0625rem;
+      line-height: 1.9;
+    }
+    #theme-simple .simple-about-content .notion-text {
+      padding-block: 8px;
     }
     #theme-simple .simple-article-cover {
       width: 100%;
@@ -1643,6 +1716,21 @@ const Style = () => (
       }
       #theme-simple .simple-article h1 {
         font-size: clamp(1.9375rem, 8.8vw, 2.25rem);
+      }
+      #theme-simple .simple-about-header {
+        gap: 16px;
+        margin-bottom: 18px;
+        padding-bottom: 20px;
+      }
+      #theme-simple .simple-about-header h1 {
+        font-size: clamp(2rem, 8vw, 2.875rem);
+      }
+      #theme-simple .simple-about-lead,
+      #theme-simple .simple-about-content .notion {
+        font-size: 1rem;
+      }
+      #theme-simple .simple-about-sun {
+        display: none;
       }
       #theme-simple .simple-article-cover {
         aspect-ratio: 16 / 7;

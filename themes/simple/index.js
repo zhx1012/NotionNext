@@ -43,6 +43,8 @@ const WWAds = dynamic(() => import('@/components/WWAds'), { ssr: false })
 const ThemeGlobalSimple = createContext()
 export const useSimpleGlobal = () => useContext(ThemeGlobalSimple)
 
+const isAboutPage = post => post?.type === 'Page' && post?.slug === 'about'
+
 /**
  * 基础布局
  *
@@ -55,6 +57,7 @@ const LayoutBase = props => {
   const searchModal = useRef(null)
   const sidebarRef = useRef(null)
   const isHome = props.from === 'index'
+  const hasAboutLayout = isAboutPage(props.post)
 
   useEffect(() => {
     const sidebar = sidebarRef.current
@@ -108,7 +111,8 @@ const LayoutBase = props => {
               ? 'flex-row-reverse'
               : '') +
             ' simple-shell simple-layout' +
-            (isHome ? ' simple-layout-home' : '')
+            (isHome ? ' simple-layout-home' : '') +
+            (hasAboutLayout ? ' simple-layout-about' : '')
           }
         >
           <div
@@ -123,10 +127,10 @@ const LayoutBase = props => {
 
               {children}
             </div>
-            <AdSlot type='native' />
+            {!hasAboutLayout && <AdSlot type='native' />}
           </div>
 
-          {fullWidth || isHome ? null : (
+          {fullWidth || isHome || hasAboutLayout ? null : (
             <aside
               id='right-sidebar'
               ref={sidebarRef}
@@ -191,23 +195,12 @@ const LayoutIndex = props => {
     <>
       <section className='simple-home-hero'>
         <div className='simple-intro'>
-          <p className='simple-intro-byline'>
-            {siteConfig('AUTHOR')} · 个人博客
-          </p>
           <h1>{siteConfig('SIMPLE_HOME_TITLE', null, CONFIG)}</h1>
           <div
             dangerouslySetInnerHTML={{
               __html: siteConfig('SIMPLE_LOGO_DESCRIPTION', null, CONFIG)
             }}
           />
-          <div className='simple-home-actions'>
-            <a className='simple-home-primary-link' href='#simple-home-feed'>
-              浏览最新文章
-            </a>
-            <a className='simple-home-secondary-link' href='#simple-topic-nav'>
-              按主题浏览
-            </a>
-          </div>
         </div>
         <div
           className='simple-home-art'
@@ -383,6 +376,9 @@ const LayoutSlug = props => {
   const { post, lock, validPassword, prev, next, recommendPosts } = props
   const { fullWidth } = useGlobal()
   const shareEnabled = siteConfig('POST_SHARE_BAR_ENABLE')
+  const hasAboutLayout = isAboutPage(post)
+  const aboutSummary =
+    typeof post?.summary === 'string' ? post.summary.trim() : ''
   const notionCover =
     siteConfig('SIMPLE_POST_COVER_ENABLE', true, CONFIG) &&
     post?.pageCoverThumbnail
@@ -395,10 +391,28 @@ const LayoutSlug = props => {
       {lock && <ArticleLock validPassword={validPassword} />}
 
       {!lock && post && (
-        <div className={`simple-article ${fullWidth ? 'is-wide' : ''}`}>
+        <div
+          className={
+            'simple-article' +
+            (fullWidth ? ' is-wide' : '') +
+            (hasAboutLayout ? ' simple-about-page' : '')
+          }
+        >
           {/* 文章信息 */}
-          <ArticleInfo post={post} />
-          {cover && (
+          {hasAboutLayout ? (
+            <header className='simple-about-header'>
+              <div>
+                <h1>{post.title}</h1>
+                {aboutSummary && (
+                  <p className='simple-about-lead'>{aboutSummary}</p>
+                )}
+              </div>
+              <span className='simple-about-sun' aria-hidden='true' />
+            </header>
+          ) : (
+            <ArticleInfo post={post} />
+          )}
+          {!hasAboutLayout && cover && (
             <div
               className='simple-article-cover'
               data-art-cover={isThemeArtwork ? 'true' : undefined}
@@ -410,7 +424,7 @@ const LayoutSlug = props => {
               />
             </div>
           )}
-          {post.toc?.length > 0 && (
+          {!hasAboutLayout && post.toc?.length > 0 && (
             <details className='simple-mobile-toc'>
               <summary>本文目录</summary>
               <Catalog post={post} />
@@ -419,9 +433,14 @@ const LayoutSlug = props => {
 
           {/* 广告嵌入 */}
           {/* <AdSlot type={'in-article'} /> */}
-          <WWAds orientation='horizontal' className='w-full' />
+          {!hasAboutLayout && (
+            <WWAds orientation='horizontal' className='w-full' />
+          )}
 
-          <div id='article-wrapper'>
+          <div
+            id='article-wrapper'
+            className={hasAboutLayout ? 'simple-about-content' : undefined}
+          >
             {/* Notion文章主体 */}
             {!lock && <NotionPage post={post} />}
           </div>
@@ -439,7 +458,7 @@ const LayoutSlug = props => {
             )}
 
           {/* 广告嵌入 */}
-          <AdSlot type={'in-article'} />
+          {!hasAboutLayout && <AdSlot type={'in-article'} />}
 
           {post?.type === 'Post' && (
             <>
@@ -453,7 +472,7 @@ const LayoutSlug = props => {
           )}
 
           {/* 评论区 */}
-          <Comment frontMatter={post} />
+          {!hasAboutLayout && <Comment frontMatter={post} />}
         </div>
       )}
     </>

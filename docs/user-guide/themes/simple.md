@@ -13,7 +13,9 @@
 
 `SIMPLE_POST_TITLE_ICON` 默认 `false`，仅控制列表的文章图标。设为 `true` 且全局 `POST_TITLE_ICON` 启用时恢复列表图标；文章详情仍遵循全局图标配置，不修改 Notion 内容。
 
-首页标题使用 `SIMPLE_HOME_TITLE`，介绍仍使用 `SIMPLE_LOGO_DESCRIPTION`。默认文案为「技术实践与学习笔记」和「记录代码、工具与学习中的发现。」；Notion Config 的同名启用项优先于本地值。作者姓名仍来自 `AUTHOR`。未设置有效 `SIMPLE_AUTHOR_LINK` 时显示姓名文本，避免跳到无意义的 `#`。
+首页标题使用 `SIMPLE_HOME_TITLE`，介绍仍使用 `SIMPLE_LOGO_DESCRIPTION`。默认文案为「你好，我是 Max。」和「记录工作与学习中的观察、思考和收获，也分享 AI、工具与开源项目实践。」；Notion Config 的同名启用项优先于本地值。作者姓名仍来自 `AUTHOR`。未设置有效 `SIMPLE_AUTHOR_LINK` 时显示姓名文本，避免跳到无意义的 `#`。
+
+`/about` 复用现有的 `Page / about` Notion 页面和正文渲染路径。Simple 为该页面使用居中单栏布局，并隐藏文章封面、目录、分享和评论等文章专属内容。页面标题和简介读取该 Notion 页面已有的标题与摘要，正文仍由 Notion 维护。
 
 首页文章列表前展示已有分类及篇数，侧栏「关于这里」使用 `SIMPLE_ABOUT_DESCRIPTION`，只说明本站内容。`SIMPLE_CATEGORY_DESCRIPTIONS` 在主题配置中以分类名称为键、说明为值，供分类页展示；没有说明的分类仍可正常浏览。修改文案前先检查启用的 Notion 同名配置是否覆盖本地默认值。
 
@@ -74,14 +76,14 @@ const CONFIG = {
   SIMPLE_LOGO_IMG: '/Logo.webp',
   SIMPLE_TOP_BAR: true, // 显示顶栏
   SIMPLE_TOP_BAR_CONTENT: process.env.NEXT_PUBLIC_THEME_SIMPLE_TOP_TIPS || '',
-  SIMPLE_HOME_TITLE: '技术实践与学习笔记',
+  SIMPLE_HOME_TITLE: '你好，我是 Max。',
   SIMPLE_ABOUT_DESCRIPTION: '这里整理代码实践、工具使用与学习笔记，让解决过的问题成为可以回看的记录。',
   SIMPLE_CATEGORY_DESCRIPTIONS: {
     技术分享: '代码、工具与解决问题的过程。',
     学习笔记: '把学习中的理解与尝试整理成文。'
   },
   SIMPLE_ANNOUNCEMENT_ENABLE: false,
-  SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '记录代码、工具与学习中的发现。',
+  SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '记录工作与学习中的观察、思考和收获，也分享 AI、工具与开源项目实践。',
 
   SIMPLE_AUTHOR_LINK: process.env.NEXT_PUBLIC_AUTHOR_LINK || '#',
 
@@ -133,10 +135,10 @@ Simple 主题支持复用全局 `ANALYTICS_BUSUANZI_ENABLE` 配置展示不蒜�
 可以修改 themes/simple/config.js 的 SIMPLE_LOGO_DESCRIPTION 参数：
 
 ```JavaScript
-SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '记录代码、工具与学习中的发现。',
+SIMPLE_LOGO_DESCRIPTION: process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION || '记录工作与学习中的观察、思考和收获，也分享 AI、工具与开源项目实践。',
 ```
 
-本站默认是「记录代码、工具与学习中的发现。」；下例为旧版 HTML 多行介绍的可选写法。
+本站默认是「记录工作与学习中的观察、思考和收获，也分享 AI、工具与开源项目实践。」；下例为旧版 HTML 多行介绍的可选写法。
 
 其中 `&lt;br/&gt;` 是html标记语言，表示换行，例如我可以修改成
 

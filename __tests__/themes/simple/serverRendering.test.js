@@ -56,6 +56,16 @@ function renderPage(layoutName, props) {
   )
 }
 
+function collectElements(node) {
+  return React.Children.toArray(node).flatMap(child => {
+    if (!React.isValidElement(child)) {
+      return []
+    }
+
+    return [child, ...collectElements(child.props.children)]
+  })
+}
+
 it('places the home sidebar beside the article feed', () => {
   const html = renderPage('LayoutIndex', {
     from: 'index',
@@ -184,6 +194,66 @@ it('includes a public article title and body before browser scripts run', () => 
   expect(html).toContain('Public article title')
   expect(html).toContain('Public article body')
   expect(html).toMatch(/<h1>.*Public article title.*<\/h1>/)
+})
+
+it('renders the About page as a single-column page without post navigation or extras', () => {
+  const aboutPost = {
+    ...post,
+    id: 'about',
+    slug: 'about',
+    title: '关于我',
+    summary: '我是 Max，目前从事数字营销与官网运营。',
+    type: 'Page',
+    toc: [],
+    testBody:
+      '这里记录工作与学习中的观察，也有对 AI、工具、代码和数学的探索。它们看起来各有方向，深入之后却总会遇到相近的问题。一个结论凭什么成立？我又如何知道自己真正理解了它？\n\n我愿意把这些追问留下来。实践会带来答案，也会暴露新的问题。隔一段时间再读，能看见一个判断从何而来，又如何被后来的经验改变。'
+  }
+  const html = renderPage('LayoutSlug', {
+    post: aboutPost,
+    lock: false,
+    customMenu: [{ name: '关于我', href: '/about', show: true }]
+  })
+
+  expect(html).toContain('simple-layout-about')
+  expect(html).toContain('simple-article simple-about-page')
+  expect(html).toContain('class="simple-about-header"')
+  expect(html).toContain('class="simple-about-lead"')
+  expect(html).toContain('关于我')
+  expect(html).toContain('我是 Max，目前从事数字营销与官网运营。')
+  expect(html).toContain('一个结论凭什么成立？我又如何知道自己真正理解了它？')
+  expect(html).toContain(
+    '我愿意把这些追问留下来。实践会带来答案，也会暴露新的问题。'
+  )
+  expect(html).toContain(
+    '隔一段时间再读，能看见一个判断从何而来，又如何被后来的经验改变。'
+  )
+  expect(html).toContain('href="/about"')
+  expect(html).not.toContain('id="right-sidebar"')
+  expect(html).not.toContain('simple-article-location')
+  expect(html).not.toContain('simple-article-cover')
+  expect(html).not.toContain('simple-mobile-toc')
+  expect(html).not.toContain('simple-share-options')
+  expect(html).not.toContain('id="comment"')
+})
+
+it('keeps the comment component available for other Notion pages', () => {
+  const page = { ...post, id: 'notes', slug: 'notes', type: 'Page' }
+  const elements = collectElements(LayoutSlug({ post: page, lock: false }))
+
+  expect(elements.some(element => element.props.frontMatter === page)).toBe(
+    true
+  )
+})
+
+it('renders the approved homepage copy without hero buttons or a duplicate byline', () => {
+  const html = renderPage('LayoutIndex', { posts: [post], postCount: 1 })
+
+  expect(html).toContain('你好，我是 Max。')
+  expect(html).toContain(
+    '记录工作与学习中的观察、思考和收获，也分享 AI、工具与开源项目实践。'
+  )
+  expect(html).not.toContain('simple-intro-byline')
+  expect(html).not.toContain('simple-home-actions')
 })
 
 it('renders the lock without revealing protected content', () => {
