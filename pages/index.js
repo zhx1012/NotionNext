@@ -80,6 +80,18 @@ export async function getStaticProps(req) {
   props.posts = props.allPages?.filter(
     page => page.type === 'Post' && page.status === 'Published'
   )
+  const activeTheme = String(
+    siteConfig('THEME', BLOG.THEME, props.NOTION_CONFIG) || ''
+  )
+    .split(',')[0]
+    .trim()
+    .toLowerCase()
+  if (!process.env.NEXT_PUBLIC_SITE_MODE && activeTheme === 'simple') {
+    // 首页的近期记录先在完整列表中排序，避免新文章被分页提前截去。
+    props.posts?.sort(
+      (a, b) => new Date(b.publishDate) - new Date(a.publishDate)
+    )
+  }
 
   // 处理分页
   const POST_LIST_STYLE = siteConfig(
