@@ -10,7 +10,7 @@ export default function ArticleInfo({ post }) {
   return (
     <header className='simple-article-header'>
       <nav className='simple-article-location' aria-label='文章位置'>
-        <SmartLink href='/' className='simple-back-link'>
+        <SmartLink href='/archive' className='simple-back-link'>
           <span aria-hidden='true'>←</span> 返回文章列表
         </SmartLink>
         {post.category && (

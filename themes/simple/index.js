@@ -10,13 +10,13 @@ import SmartLink from '@/components/SmartLink'
 import { createContext, useContext, useEffect, useRef } from 'react'
 import BlogPostBar from './components/BlogPostBar'
 import BlogListScroll from './components/BlogListScroll'
-import BlogArchiveItem from './components/BlogArchiveItem'
 import ArticleLock from './components/ArticleLock'
 import ArticleInfo from './components/ArticleInfo'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import SearchInput from './components/SearchInput'
 import BlogListPage from './components/BlogListPage'
+import ArchiveBrowser from './components/ArchiveBrowser'
 import Catalog from './components/Catalog'
 import ReadingNext from './components/ReadingNext'
 import EmptyState from './components/EmptyState'
@@ -43,6 +43,8 @@ const WWAds = dynamic(() => import('@/components/WWAds'), { ssr: false })
 const ThemeGlobalSimple = createContext()
 export const useSimpleGlobal = () => useContext(ThemeGlobalSimple)
 
+const isAboutPage = post => post?.type === 'Page' && post?.slug === 'about'
+
 /**
  * 基础布局
  *
@@ -55,6 +57,7 @@ const LayoutBase = props => {
   const searchModal = useRef(null)
   const sidebarRef = useRef(null)
   const isHome = props.from === 'index'
+  const hasAboutLayout = isAboutPage(props.post)
 
   useEffect(() => {
     const sidebar = sidebarRef.current
@@ -108,7 +111,8 @@ const LayoutBase = props => {
               ? 'flex-row-reverse'
               : '') +
             ' simple-shell simple-layout' +
-            (isHome ? ' simple-layout-home' : '')
+            (isHome ? ' simple-layout-home' : '') +
+            (hasAboutLayout ? ' simple-layout-about' : '')
           }
         >
           <div
@@ -123,10 +127,10 @@ const LayoutBase = props => {
 
               {children}
             </div>
-            <AdSlot type='native' />
+            {!hasAboutLayout && <AdSlot type='native' />}
           </div>
 
-          {fullWidth || isHome ? null : (
+          {fullWidth || isHome || hasAboutLayout ? null : (
             <aside
               id='right-sidebar'
               ref={sidebarRef}
@@ -160,6 +164,12 @@ const LayoutBase = props => {
 const LayoutIndex = props => {
   const { fullWidth } = useGlobal()
   const sidebarRef = useRef(null)
+  const homePosts = [...(props.posts || [])]
+    .sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate))
+    .slice(0, 4)
+  const homeTags = ['建站', '工具', 'Python', '数学'].filter(tag =>
+    props.tagOptions?.some(item => item.name === tag)
+  )
 
   useEffect(() => {
     const sidebar = sidebarRef.current
@@ -191,23 +201,12 @@ const LayoutIndex = props => {
     <>
       <section className='simple-home-hero'>
         <div className='simple-intro'>
-          <p className='simple-intro-byline'>
-            {siteConfig('AUTHOR')} · 个人博客
-          </p>
           <h1>{siteConfig('SIMPLE_HOME_TITLE', null, CONFIG)}</h1>
           <div
             dangerouslySetInnerHTML={{
               __html: siteConfig('SIMPLE_LOGO_DESCRIPTION', null, CONFIG)
             }}
           />
-          <div className='simple-home-actions'>
-            <a className='simple-home-primary-link' href='#simple-home-feed'>
-              浏览最新文章
-            </a>
-            <a className='simple-home-secondary-link' href='#simple-topic-nav'>
-              按主题浏览
-            </a>
-          </div>
         </div>
         <div
           className='simple-home-art'
@@ -218,36 +217,19 @@ const LayoutIndex = props => {
           <span className='simple-home-art-caption'>保持好奇，慢慢记录</span>
         </div>
       </section>
-      {props.categoryOptions?.length > 0 && (
-        <nav
-          className='simple-topic-nav'
-          id='simple-topic-nav'
-          aria-label='按主题浏览'
-        >
-          <a href='#posts-wrapper' aria-current='page'>
-            全部文章 {props.postCount}
-          </a>
-          {props.categoryOptions.map(category => (
-            <SmartLink
-              key={category.name}
-              href={`/category/${encodeURIComponent(category.name)}`}
-            >
-              {category.name} <span>{category.count}</span>
-            </SmartLink>
-          ))}
-        </nav>
-      )}
       <section className='simple-home-content'>
         <section className='simple-home-feed' id='simple-home-feed'>
           <div className='simple-section-heading'>
-            <h2>最新文章</h2>
-            {typeof props.postCount === 'number' && (
-              <span>共 {props.postCount} 篇</span>
-            )}
+            <h2>近期记录</h2>
+            <SmartLink href='/archive' className='simple-read-link'>
+              全部文章 <span aria-hidden='true'>→</span>
+            </SmartLink>
           </div>
-          {props.posts?.length > 0 ? (
+          {homePosts.length > 0 ? (
             <LayoutPostList
               {...props}
+              posts={homePosts}
+              postCount={homePosts.length}
               hideListHeading
               featuredFirst
               homeFeed
@@ -263,9 +245,25 @@ const LayoutIndex = props => {
           <aside
             ref={sidebarRef}
             className='simple-home-sidebar'
-            aria-label='内容导航'
+            aria-label='发现更多记录'
           >
-            <SideBar {...props} />
+            <section className='simple-sidebar-topics'>
+              <h3>从关键词开始</h3>
+              <div className='simple-sidebar-tags'>
+                {homeTags.map(tag => (
+                  <SmartLink key={tag} href={`/tag/${encodeURIComponent(tag)}`}>
+                    {tag}
+                  </SmartLink>
+                ))}
+              </div>
+            </section>
+            <section className='simple-home-subscribe'>
+              <h3>在阅读器里继续</h3>
+              <p>通过 RSS 获取新文章。</p>
+              <SmartLink href='/rss/feed.xml' className='simple-read-link'>
+                订阅 RSS <span aria-hidden='true'>↗</span>
+              </SmartLink>
+            </section>
           </aside>
         )}
       </section>
@@ -354,22 +352,13 @@ const LayoutSearch = props => {
  * @returns
  */
 const LayoutArchive = props => {
-  const { archivePosts } = props
   return (
     <>
-      <div className='simple-archive'>
-        <div className='simple-page-heading'>
-          <h1>历史归档</h1>
-          <p>沿着时间，回看记录过的实践与思考。</p>
-        </div>
-        {Object.keys(archivePosts).map(archiveTitle => (
-          <BlogArchiveItem
-            key={archiveTitle}
-            archiveTitle={archiveTitle}
-            archivePosts={archivePosts}
-          />
-        ))}
-      </div>
+      <ArchiveBrowser
+        posts={props.posts || []}
+        categoryOptions={props.categoryOptions}
+        tagOptions={props.tagOptions}
+      />
     </>
   )
 }
@@ -383,6 +372,9 @@ const LayoutSlug = props => {
   const { post, lock, validPassword, prev, next, recommendPosts } = props
   const { fullWidth } = useGlobal()
   const shareEnabled = siteConfig('POST_SHARE_BAR_ENABLE')
+  const hasAboutLayout = isAboutPage(post)
+  const aboutSummary =
+    typeof post?.summary === 'string' ? post.summary.trim() : ''
   const notionCover =
     siteConfig('SIMPLE_POST_COVER_ENABLE', true, CONFIG) &&
     post?.pageCoverThumbnail
@@ -395,10 +387,28 @@ const LayoutSlug = props => {
       {lock && <ArticleLock validPassword={validPassword} />}
 
       {!lock && post && (
-        <div className={`simple-article ${fullWidth ? 'is-wide' : ''}`}>
+        <div
+          className={
+            'simple-article' +
+            (fullWidth ? ' is-wide' : '') +
+            (hasAboutLayout ? ' simple-about-page' : '')
+          }
+        >
           {/* 文章信息 */}
-          <ArticleInfo post={post} />
-          {cover && (
+          {hasAboutLayout ? (
+            <header className='simple-about-header'>
+              <div>
+                <h1>{post.title}</h1>
+                {aboutSummary && (
+                  <p className='simple-about-lead'>{aboutSummary}</p>
+                )}
+              </div>
+              <span className='simple-about-sun' aria-hidden='true' />
+            </header>
+          ) : (
+            <ArticleInfo post={post} />
+          )}
+          {!hasAboutLayout && cover && (
             <div
               className='simple-article-cover'
               data-art-cover={isThemeArtwork ? 'true' : undefined}
@@ -410,7 +420,7 @@ const LayoutSlug = props => {
               />
             </div>
           )}
-          {post.toc?.length > 0 && (
+          {!hasAboutLayout && post.toc?.length > 0 && (
             <details className='simple-mobile-toc'>
               <summary>本文目录</summary>
               <Catalog post={post} />
@@ -419,9 +429,14 @@ const LayoutSlug = props => {
 
           {/* 广告嵌入 */}
           {/* <AdSlot type={'in-article'} /> */}
-          <WWAds orientation='horizontal' className='w-full' />
+          {!hasAboutLayout && (
+            <WWAds orientation='horizontal' className='w-full' />
+          )}
 
-          <div id='article-wrapper'>
+          <div
+            id='article-wrapper'
+            className={hasAboutLayout ? 'simple-about-content' : undefined}
+          >
             {/* Notion文章主体 */}
             {!lock && <NotionPage post={post} />}
           </div>
@@ -439,7 +454,7 @@ const LayoutSlug = props => {
             )}
 
           {/* 广告嵌入 */}
-          <AdSlot type={'in-article'} />
+          {!hasAboutLayout && <AdSlot type={'in-article'} />}
 
           {post?.type === 'Post' && (
             <>
@@ -453,7 +468,7 @@ const LayoutSlug = props => {
           )}
 
           {/* 评论区 */}
-          <Comment frontMatter={post} />
+          {!hasAboutLayout && <Comment frontMatter={post} />}
         </div>
       )}
     </>

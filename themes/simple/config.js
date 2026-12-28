@@ -2,7 +2,7 @@ const CONFIG = {
   SIMPLE_LOGO_IMG: '/Logo.webp',
   SIMPLE_TOP_BAR: true, // 显示顶栏
   SIMPLE_TOP_BAR_CONTENT: process.env.NEXT_PUBLIC_THEME_SIMPLE_TOP_TIPS || '',
-  SIMPLE_HOME_TITLE: '技术实践与学习笔记',
+  SIMPLE_HOME_TITLE: '你好，我是 Max。',
   SIMPLE_ABOUT_DESCRIPTION:
     '这里整理代码实践、工具使用与学习笔记，让解决过的问题成为可以回看的记录。',
   SIMPLE_CATEGORY_DESCRIPTIONS: {
@@ -12,7 +12,7 @@ const CONFIG = {
   SIMPLE_ANNOUNCEMENT_ENABLE: false, // 需要展示 Notion 公告时开启
   SIMPLE_LOGO_DESCRIPTION:
     process.env.NEXT_PUBLIC_THEME_SIMPLE_LOGO_DESCRIPTION ||
-    '记录代码、工具与学习中的发现。',
+    '记录工作与学习中的观察、思考和收获，也分享 AI、工具与开源项目实践。',
 
   SIMPLE_AUTHOR_LINK: process.env.NEXT_PUBLIC_AUTHOR_LINK || '#',
 

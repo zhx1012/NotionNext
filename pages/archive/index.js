@@ -41,7 +41,9 @@ export async function getStaticProps({ locale }) {
     .toLowerCase()
   const envThemeSwitch = process.env.NEXT_PUBLIC_THEME_SWITCH
   const themeSwitchVal =
-    envThemeSwitch !== undefined && envThemeSwitch !== null && envThemeSwitch !== ''
+    envThemeSwitch !== undefined &&
+    envThemeSwitch !== null &&
+    envThemeSwitch !== ''
       ? envThemeSwitch
       : (props?.NOTION_CONFIG?.THEME_SWITCH ?? BLOG.THEME_SWITCH ?? false)
   const themeSwitchEnabled =
@@ -74,10 +76,13 @@ export async function getStaticProps({ locale }) {
   })
 
   props.archivePosts = archivePosts
-  // claude / typography / starter / proxio 的 LayoutArchive 读取 props.posts；其余主题只消费 archivePosts
+  // Simple 的文章索引需要完整摘要、分类和标签来执行交集筛选。
+  // 其他主题继续复用原有 archivePosts 分组数据。
   if (
     themeSwitchEnabled ||
-    ['claude', 'typography', 'starter', 'proxio'].includes(activeTheme)
+    ['claude', 'typography', 'starter', 'proxio', 'simple'].includes(
+      activeTheme
+    )
   ) {
     props.posts = cleanPostSummaries(allPublishedPosts)
   } else {

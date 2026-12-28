@@ -1,7 +1,12 @@
 /** @jest-environment node */
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { LayoutBase, LayoutIndex, LayoutSlug } from '@/themes/simple'
+import {
+  LayoutArchive,
+  LayoutBase,
+  LayoutIndex,
+  LayoutSlug
+} from '@/themes/simple'
 import { BlogItem } from '@/themes/simple/components/BlogItem'
 
 jest.mock('notion-utils', () => ({ uuidToId: id => id.replaceAll('-', '') }))
@@ -48,12 +53,27 @@ const post = {
 }
 
 function renderPage(layoutName, props) {
-  const Layout = layoutName === 'LayoutIndex' ? LayoutIndex : LayoutSlug
+  const Layout =
+    layoutName === 'LayoutIndex'
+      ? LayoutIndex
+      : layoutName === 'LayoutArchive'
+        ? LayoutArchive
+        : LayoutSlug
   return renderToStaticMarkup(
     <LayoutBase {...props}>
       <Layout {...props} />
     </LayoutBase>
   )
+}
+
+function collectElements(node) {
+  return React.Children.toArray(node).flatMap(child => {
+    if (!React.isValidElement(child)) {
+      return []
+    }
+
+    return [child, ...collectElements(child.props.children)]
+  })
 }
 
 it('places the home sidebar beside the article feed', () => {
@@ -184,6 +204,137 @@ it('includes a public article title and body before browser scripts run', () => 
   expect(html).toContain('Public article title')
   expect(html).toContain('Public article body')
   expect(html).toMatch(/<h1>.*Public article title.*<\/h1>/)
+})
+
+it('renders the About page as a single-column page without post navigation or extras', () => {
+  const aboutPost = {
+    ...post,
+    id: 'about',
+    slug: 'about',
+    title: '关于我',
+    summary: '我是 Max，目前从事数字营销与官网运营。',
+    type: 'Page',
+    toc: [],
+    testBody:
+      '这里记录工作与学习中的观察，也有对 AI、工具、代码和数学的探索。它们看起来各有方向，深入之后却总会遇到相近的问题。一个结论凭什么成立？我又如何知道自己真正理解了它？\n\n我愿意把这些追问留下来。实践会带来答案，也会暴露新的问题。隔一段时间再读，能看见一个判断从何而来，又如何被后来的经验改变。'
+  }
+  const html = renderPage('LayoutSlug', {
+    post: aboutPost,
+    lock: false,
+    customMenu: [{ name: '关于我', href: '/about', show: true }]
+  })
+
+  expect(html).toContain('simple-layout-about')
+  expect(html).toContain('simple-article simple-about-page')
+  expect(html).toContain('class="simple-about-header"')
+  expect(html).toContain('class="simple-about-lead"')
+  expect(html).toContain('关于我')
+  expect(html).toContain('我是 Max，目前从事数字营销与官网运营。')
+  expect(html).toContain('一个结论凭什么成立？我又如何知道自己真正理解了它？')
+  expect(html).toContain(
+    '我愿意把这些追问留下来。实践会带来答案，也会暴露新的问题。'
+  )
+  expect(html).toContain(
+    '隔一段时间再读，能看见一个判断从何而来，又如何被后来的经验改变。'
+  )
+  expect(html).toContain('href="/about"')
+  expect(html).not.toContain('id="right-sidebar"')
+  expect(html).not.toContain('simple-article-location')
+  expect(html).not.toContain('simple-article-cover')
+  expect(html).not.toContain('simple-mobile-toc')
+  expect(html).not.toContain('simple-share-options')
+  expect(html).not.toContain('id="comment"')
+})
+
+it('keeps the comment component available for other Notion pages', () => {
+  const page = { ...post, id: 'notes', slug: 'notes', type: 'Page' }
+  const elements = collectElements(LayoutSlug({ post: page, lock: false }))
+
+  expect(elements.some(element => element.props.frontMatter === page)).toBe(
+    true
+  )
+})
+
+it('renders the approved homepage copy without hero buttons or a duplicate byline', () => {
+  const html = renderPage('LayoutIndex', { posts: [post], postCount: 1 })
+
+  expect(html).toContain('你好，我是 Max。')
+  expect(html).toContain(
+    '记录工作与学习中的观察、思考和收获，也分享 AI、工具与开源项目实践。'
+  )
+  expect(html).not.toContain('simple-intro-byline')
+  expect(html).not.toContain('simple-home-actions')
+})
+
+it('renders four recent homepage records in publish-date order', () => {
+  const posts = [
+    { ...post, id: 'old', publishDate: '2026-12-07', title: 'Old record' },
+    { ...post, id: 'new', publishDate: '2026-12-26', title: 'New record' },
+    {
+      ...post,
+      id: 'middle',
+      publishDate: '2026-12-12',
+      title: 'Middle record'
+    },
+    {
+      ...post,
+      id: 'second',
+      publishDate: '2026-12-20',
+      title: 'Second record'
+    },
+    { ...post, id: 'extra', publishDate: '2026-12-01', title: 'Extra record' }
+  ]
+  const html = renderPage('LayoutIndex', { posts, postCount: posts.length })
+
+  expect(html).toContain('近期记录')
+  expect(html).not.toContain('最新文章')
+  expect((html.match(/class="simple-post(?: |")/g) || []).length).toBe(4)
+  expect(html.indexOf('New record')).toBeLessThan(html.indexOf('Second record'))
+  expect(html.indexOf('Second record')).toBeLessThan(
+    html.indexOf('Middle record')
+  )
+  expect(html.indexOf('Middle record')).toBeLessThan(html.indexOf('Old record'))
+  expect(html).not.toContain('Extra record')
+})
+
+it('renders the archive search and complete published record list', () => {
+  const posts = [
+    {
+      ...post,
+      id: 'archive-one',
+      publishDate: '2026-12-26',
+      publishDay: '2026-12-26',
+      title: 'Archive one',
+      summary: 'Archive summary one',
+      category: '技术分享',
+      tags: ['工具']
+    },
+    {
+      ...post,
+      id: 'archive-two',
+      publishDate: '2026-12-12',
+      publishDay: '2026-12-12',
+      title: 'Archive two',
+      summary: 'Archive summary two',
+      category: '学习笔记',
+      tags: ['数学']
+    }
+  ]
+  const html = renderPage('LayoutArchive', {
+    posts,
+    categoryOptions: [{ name: '技术分享' }, { name: '学习笔记' }],
+    tagOptions: [{ name: '工具' }, { name: '数学' }]
+  })
+
+  expect(html).toContain('>文章</h1>')
+  expect(html).toContain('按时间浏览，也可以搜索或按主题查找。')
+  expect(html).toContain('搜索标题、摘要、分类或标签')
+  expect(html).toContain('Archive one')
+  expect(html).toContain('Archive summary one')
+  expect(html).toContain('Archive two')
+  expect(html).toContain('Archive summary two')
+  expect(html).toContain('2026 年 12 月')
+  expect(html).toContain('按标签浏览')
 })
 
 it('renders the lock without revealing protected content', () => {
