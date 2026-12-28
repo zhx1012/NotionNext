@@ -620,24 +620,6 @@ const Style = () => (
       padding: 22px;
       border-radius: 18px;
     }
-    #theme-simple .simple-home-subscribe {
-      margin-top: 18px;
-      padding: 22px;
-      border: 1px solid var(--simple-line-warm);
-      border-radius: 18px;
-      background: var(--simple-surface-warm);
-    }
-    #theme-simple .simple-home-subscribe h3 {
-      margin-bottom: 8px;
-      color: var(--simple-text);
-      font-size: 1rem;
-      font-weight: 650;
-    }
-    #theme-simple .simple-home-subscribe p {
-      margin-bottom: 12px;
-      font-size: 0.875rem;
-      line-height: 1.7;
-    }
     #theme-simple .simple-home-sidebar .simple-discover p {
       font-size: 0.875rem;
     }
@@ -1285,6 +1267,20 @@ const Style = () => (
     #theme-simple .simple-catalog nav {
       max-height: min(60vh, 580px);
       overflow-y: auto;
+    }
+    @media (min-width: 1024px) {
+      #theme-simple .simple-sidebar-article {
+        position: sticky;
+        top: 32px;
+        max-height: calc(100vh - 64px);
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+      }
+      #theme-simple .simple-sidebar-article .simple-catalog nav {
+        max-height: none;
+        overflow: visible;
+      }
     }
     #theme-simple .catalog-item {
       display: block;

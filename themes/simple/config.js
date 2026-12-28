@@ -3,8 +3,9 @@ const CONFIG = {
   SIMPLE_TOP_BAR: true, // 显示顶栏
   SIMPLE_TOP_BAR_CONTENT: process.env.NEXT_PUBLIC_THEME_SIMPLE_TOP_TIPS || '',
   SIMPLE_HOME_TITLE: '你好，我是 Max。',
+  SIMPLE_HOME_SEO_TAGLINE: '工作与学习记录',
   SIMPLE_ABOUT_DESCRIPTION:
-    '这里整理代码实践、工具使用与学习笔记，让解决过的问题成为可以回看的记录。',
+    '我在这里记录工作和学习中的思考，也分享自己用过的工具和做过的项目。',
   SIMPLE_CATEGORY_DESCRIPTIONS: {
     技术分享: '代码、工具与解决问题的过程。',
     学习笔记: '把学习中的理解与尝试整理成文。'

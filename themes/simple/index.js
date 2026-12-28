@@ -17,7 +17,7 @@ import Footer from './components/Footer'
 import SearchInput from './components/SearchInput'
 import BlogListPage from './components/BlogListPage'
 import ArchiveBrowser from './components/ArchiveBrowser'
-import Catalog from './components/Catalog'
+import Catalog, { getCatalogItems } from './components/Catalog'
 import ReadingNext from './components/ReadingNext'
 import EmptyState from './components/EmptyState'
 import CONFIG from './config'
@@ -58,6 +58,8 @@ const LayoutBase = props => {
   const sidebarRef = useRef(null)
   const isHome = props.from === 'index'
   const hasAboutLayout = isAboutPage(props.post)
+  const hasArticleToc =
+    !hasAboutLayout && !props.lock && getCatalogItems(props.post).length > 0
 
   useEffect(() => {
     const sidebar = sidebarRef.current
@@ -68,7 +70,8 @@ const LayoutBase = props => {
         ? window.matchMedia('(min-width: 1024px)')
         : null
     const updateStickyState = () => {
-      const fitsViewport = sidebar.scrollHeight + 56 <= window.innerHeight
+      const fitsViewport =
+        hasArticleToc || sidebar.scrollHeight + 56 <= window.innerHeight
       const wideLayout = desktop ? desktop.matches : window.innerWidth >= 1024
       sidebar.classList.toggle('is-sticky', wideLayout && fitsViewport)
     }
@@ -88,7 +91,7 @@ const LayoutBase = props => {
       window.removeEventListener('resize', updateStickyState)
       desktop?.removeEventListener?.('change', updateStickyState)
     }
-  }, [fullWidth])
+  }, [fullWidth, hasArticleToc])
 
   return (
     <ThemeGlobalSimple.Provider value={{ searchModal }}>
@@ -135,7 +138,10 @@ const LayoutBase = props => {
               id='right-sidebar'
               ref={sidebarRef}
               aria-label='内容导航'
-              className='simple-sidebar'
+              className={
+                'simple-sidebar' +
+                (hasArticleToc ? ' simple-sidebar-article' : '')
+              }
             >
               <SideBar {...props} />
             </aside>
@@ -257,13 +263,6 @@ const LayoutIndex = props => {
                 ))}
               </div>
             </section>
-            <section className='simple-home-subscribe'>
-              <h3>在阅读器里继续</h3>
-              <p>通过 RSS 获取新文章。</p>
-              <SmartLink href='/rss/feed.xml' className='simple-read-link'>
-                订阅 RSS <span aria-hidden='true'>↗</span>
-              </SmartLink>
-            </section>
           </aside>
         )}
       </section>
@@ -296,19 +295,25 @@ const LayoutPostList = props => {
  */
 const LayoutSearch = props => {
   const { keyword, posts, tagOptions } = props
+  const searchKeyword = String(keyword || '').trim()
 
   useEffect(() => {
+    let cancelled = false
     if (isBrowser) {
       replaceSearchResult({
         doms: document.getElementById('posts-wrapper'),
-        search: keyword,
+        search: searchKeyword,
+        isCurrent: () => !cancelled,
         target: {
           element: 'span',
           className: 'simple-search-match'
         }
       })
     }
-  }, [])
+    return () => {
+      cancelled = true
+    }
+  }, [searchKeyword])
 
   return (
     <>
@@ -319,7 +324,7 @@ const LayoutSearch = props => {
       {!siteConfig('ALGOLIA_APP_ID') && (
         <SearchInput {...props} className='mb-6' />
       )}
-      {!keyword && tagOptions?.length > 0 && (
+      {!searchKeyword && tagOptions?.length > 0 && (
         <nav className='simple-search-suggestions' aria-label='搜索关键词'>
           <span>可以从这些关键词开始</span>
           {tagOptions.map(tag => (
@@ -332,12 +337,13 @@ const LayoutSearch = props => {
           ))}
         </nav>
       )}
-      {keyword && posts?.length === 0 ? (
-        <BlogPostBar {...props} />
-      ) : (
-        <LayoutPostList {...props} />
-      )}
-      {keyword && posts?.length === 0 && (
+      {searchKeyword &&
+        (posts?.length === 0 ? (
+          <BlogPostBar {...props} keyword={searchKeyword} />
+        ) : (
+          <LayoutPostList {...props} keyword={searchKeyword} />
+        ))}
+      {searchKeyword && posts?.length === 0 && (
         <EmptyState title='没有找到相关文章'>
           试试更短的关键词，或从文章分类继续浏览。
         </EmptyState>
@@ -420,7 +426,7 @@ const LayoutSlug = props => {
               />
             </div>
           )}
-          {!hasAboutLayout && post.toc?.length > 0 && (
+          {!hasAboutLayout && getCatalogItems(post).length > 0 && (
             <details className='simple-mobile-toc'>
               <summary>本文目录</summary>
               <Catalog post={post} />

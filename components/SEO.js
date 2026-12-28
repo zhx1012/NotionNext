@@ -3,6 +3,7 @@ import { useGlobal } from '@/lib/global'
 import { getPwaConfig, resolvePwaThemeColors } from '@/lib/pwa'
 import { createSiteUrl, normalizeSiteUrl } from '@/lib/sitemap-utils'
 import { isHttpLink, loadExternalResource } from '@/lib/utils'
+import { getSimpleSEOMeta } from '@/themes/simple/seo'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
@@ -45,9 +46,15 @@ const SEO = props => {
   const router = useRouter()
   const globalState = useGlobal() || {}
   const isDarkMode = Boolean(globalState.isDarkMode)
-  const activeTheme = globalState.theme
+  const activeTheme = props.activeTheme || globalState.theme
   const themeConfig = globalState.THEME_CONFIG
-  const meta = getSEOMeta(props, router, globalState.locale)
+  const siteMode = String(process.env.NEXT_PUBLIC_SITE_MODE || '').toLowerCase()
+  const isStandaloneCommercialMode = siteMode === 'seo' || siteMode === 'starter'
+  const baseMeta = getSEOMeta(props, router, globalState.locale)
+  const meta =
+    activeTheme === 'simple' && !isStandaloneCommercialMode
+      ? getSimpleSEOMeta(baseMeta, props, router)
+      : baseMeta
   const isErrorPage = ['/404', '/500', '/_error'].includes(router.route)
   const noIndex =
     isErrorPage ||
@@ -102,8 +109,6 @@ const SEO = props => {
       LINK
     )
   }
-  const siteMode = String(process.env.NEXT_PUBLIC_SITE_MODE || '').toLowerCase()
-  const isStandaloneCommercialMode = siteMode === 'seo' || siteMode === 'starter'
   const resolvedSiteInfo = resolveBrandSiteInfo(siteInfo, siteMode)
   const canonicalUrl = String(url || LINK).split('#')[0].split('?')[0].replace(/\/+$/, '') || LINK
   const hasThemeQueryParam =

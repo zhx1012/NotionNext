@@ -107,7 +107,7 @@ const MyApp = ({ Component, pageProps }) => {
         activeTheme={theme}
         enableSyncThemeConfig={!isCustomCommercialShell}
         clerkEnabled={shouldWrapClerk}>
-        <SEO {...pageProps} />
+        <SEO {...pageProps} activeTheme={theme} />
         {isCustomCommercialShell ? (
           <Component {...pageProps} />
         ) : (

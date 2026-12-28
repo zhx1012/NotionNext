@@ -87,6 +87,8 @@ it('places the home sidebar beside the article feed', () => {
   expect(html).toContain('class="simple-home-sidebar"')
   expect(html).toContain('simple-layout-home')
   expect(html).not.toContain('id="right-sidebar"')
+  expect(html).not.toContain('simple-home-subscribe')
+  expect(html).not.toContain('在阅读器里继续</h3>')
 })
 
 it('renders a local illustration for selected coverless articles', () => {
@@ -204,6 +206,29 @@ it('includes a public article title and body before browser scripts run', () => 
   expect(html).toContain('Public article title')
   expect(html).toContain('Public article body')
   expect(html).toMatch(/<h1>.*Public article title.*<\/h1>/)
+})
+
+it('uses visible headings to decide whether article navigation is rendered', () => {
+  const blankHeadingPost = {
+    ...post,
+    toc: [
+      { id: 'empty-heading', text: '', indentLevel: 0 },
+      { id: 'legacy-heading', text: '   ', indentLevel: 0 },
+      { id: 'missing-heading-text', indentLevel: 0 }
+    ]
+  }
+  const withoutVisibleHeadings = renderPage('LayoutSlug', {
+    post: blankHeadingPost,
+    lock: false
+  })
+  const withVisibleHeadings = renderPage('LayoutSlug', { post, lock: false })
+
+  expect(withoutVisibleHeadings).not.toContain('simple-mobile-toc')
+  expect(withoutVisibleHeadings).not.toContain('simple-sidebar-article')
+  expect(withVisibleHeadings).toContain('simple-mobile-toc')
+  expect(withVisibleHeadings).toContain(
+    'class="simple-sidebar simple-sidebar-article"'
+  )
 })
 
 it('renders the About page as a single-column page without post navigation or extras', () => {
