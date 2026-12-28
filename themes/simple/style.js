@@ -1276,6 +1276,7 @@ const Style = () => (
         max-height: calc(100dvh - 64px);
         overflow-y: auto;
         scrollbar-gutter: stable;
+        scroll-padding-block: 8px;
       }
       #theme-simple .simple-sidebar-article .simple-catalog nav {
         max-height: none;
