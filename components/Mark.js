@@ -10,7 +10,10 @@ function runOnIdle() {
   return new Promise(resolve => {
     const done = () => resolve()
 
-    if (typeof window === 'undefined' || typeof window.requestIdleCallback !== 'function') {
+    if (
+      typeof window === 'undefined' ||
+      typeof window.requestIdleCallback !== 'function'
+    ) {
       setTimeout(done, 0)
       return
     }
@@ -32,7 +35,12 @@ function ensureMarkScript() {
 /**
  * Highlights search keywords in DOM safely without blocking main-thread work.
  */
-export default async function replaceSearchResult({ doms, search, target }) {
+export default async function replaceSearchResult({
+  doms,
+  search,
+  target,
+  isCurrent = () => true
+}) {
   if (!doms || !search || !target || typeof window === 'undefined') {
     return
   }
@@ -44,7 +52,9 @@ export default async function replaceSearchResult({ doms, search, target }) {
 
   try {
     await ensureMarkScript()
+    if (!isCurrent()) return
     await runOnIdle()
+    if (!isCurrent()) return
 
     const Mark = window.Mark
     if (!Mark) return
@@ -53,7 +63,18 @@ export default async function replaceSearchResult({ doms, search, target }) {
 
     const markContainer = container => {
       const instance = new Mark(container)
-      instance.markRegExp(regex, target)
+      const markCurrentQuery = () => {
+        if (isCurrent()) instance.markRegExp(regex, target)
+      }
+      if (target.element && target.className) {
+        instance.unmark({
+          element: target.element,
+          className: target.className,
+          done: markCurrentQuery
+        })
+      } else {
+        markCurrentQuery()
+      }
     }
 
     if (doms instanceof HTMLCollection) {

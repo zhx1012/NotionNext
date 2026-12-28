@@ -290,7 +290,7 @@ export default function ArchiveBrowser({
             <h2>未找到匹配的文章</h2>
             <p>试试其他关键词，或调整分类和标签。</p>
             <button type='button' onClick={() => updateFilters({})}>
-              查看全部文章 <span aria-hidden='true'>→</span>
+              全部文章 <span aria-hidden='true'>→</span>
             </button>
           </div>
         )}

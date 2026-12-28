@@ -12,8 +12,8 @@ jest.mock('@/themes/theme', () => ({
 jest.mock('@/lib/global', () => ({
   GlobalContextProvider: ({ children }) => <>{children}</>
 }))
-jest.mock('@/components/SEO', () => function MockSEO({ siteInfo }) {
-  return <title>{siteInfo.title}</title>
+jest.mock('@/components/SEO', () => function MockSEO({ siteInfo, activeTheme }) {
+  return <title data-theme={activeTheme}>{siteInfo.title}</title>
 })
 
 it('renders metadata even while the theme layout has not loaded', () => {
@@ -26,5 +26,8 @@ it('renders metadata even while the theme layout has not loaded', () => {
   expect(
     screen.getByText('Blog metadata', { selector: 'title' })
   ).toBeInTheDocument()
+  expect(
+    screen.getByText('Blog metadata', { selector: 'title' })
+  ).toHaveAttribute('data-theme', 'test')
   expect(screen.queryByText('Article')).not.toBeInTheDocument()
 })

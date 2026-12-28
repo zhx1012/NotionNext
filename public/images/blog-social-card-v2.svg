@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fffdf8"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#ffffff" stroke="#e4e8eb"/>
+  <g transform="translate(128 136)" fill="none" stroke="#eba738" stroke-width="4" stroke-linecap="round">
+    <circle r="19" fill="#fff3d6"/>
+    <path d="M0-38v10M0 28v10M-38 0h10M28 0h10M-27-27l7 7M20 20l7 7M27-27l-7 7M-20 20l-7 7"/>
+  </g>
+  <text x="188" y="150" fill="#252b34" font-family="Segoe UI,Arial,sans-serif" font-size="42" font-weight="700">Max</text>
+  <text x="104" y="302" fill="#252b34" font-family="Microsoft YaHei,Arial,sans-serif" font-size="62" font-weight="700">工作与学习记录</text>
+  <text x="108" y="370" fill="#626d7a" font-family="Microsoft YaHei,Arial,sans-serif" font-size="29">记录观察、思考与实践。</text>
+  <path d="M108 437H1092" stroke="#e4e8eb" stroke-width="2"/>
+  <text x="108" y="504" fill="#245dc1" font-family="Segoe UI,Arial,sans-serif" font-size="27">maxzhang.de</text>
+</svg>

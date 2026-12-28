@@ -1,11 +1,31 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MenuList } from '@/themes/simple/components/MenuList'
 import ArticleAround from '@/themes/simple/components/ArticleAround'
+import Footer from '@/themes/simple/components/Footer'
+import SideBar from '@/themes/simple/components/SideBar'
 
 const events = { on: jest.fn(), off: jest.fn() }
 let asPath = '/category/notes'
+let mockRssEnabled = true
 jest.mock('next/router', () => ({ useRouter: () => ({ asPath, events }) }))
-jest.mock('@/lib/config', () => ({ siteConfig: key => key === 'CUSTOM_MENU' }))
+jest.mock('@/lib/config', () => ({
+  siteConfig: key =>
+    ({
+      CUSTOM_MENU: true,
+      ENABLE_RSS: mockRssEnabled,
+      TITLE: 'Max',
+      AUTHOR: 'Max',
+      DESCRIPTION: '记录工作与学习中的观察、思考和收获。',
+      SIMPLE_ABOUT_DESCRIPTION: '记录工作与学习中的思考。'
+    })[key]
+}))
+jest.mock('@/components/AnalyticsBusuanzi', () => () => null)
+jest.mock('@/components/BeiAnGongAn', () => ({ BeiAnGongAn: () => null }))
+jest.mock('@/components/GoogleAdsense', () => ({ AdSlot: () => null }))
+jest.mock('@/components/Live2D', () => () => null)
+jest.mock('@/components/WWAds', () => () => null)
+jest.mock('@/themes/simple/components/Announcement', () => () => null)
+jest.mock('@/themes/simple/components/Catalog', () => () => null)
 jest.mock('@/lib/global', () => ({
   useGlobal: () => ({ locale: { NAV: {}, COMMON: {} } })
 }))
@@ -24,6 +44,40 @@ const menu = [
     ]
   }
 ]
+
+beforeEach(() => {
+  mockRssEnabled = true
+})
+
+it('links the sidebar introduction to the About page', () => {
+  render(<SideBar />)
+
+  expect(screen.getByText('记录工作与学习中的思考。')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: '关于我' })).toHaveAttribute(
+    'href',
+    '/about'
+  )
+})
+
+it('labels the footer archive destination as articles', () => {
+  render(<Footer />)
+
+  expect(
+    screen.getByRole('link', { name: '文章', exact: true })
+  ).toHaveAttribute('href', '/archive')
+})
+
+it('uses the effective site description when RSS is disabled', () => {
+  mockRssEnabled = false
+  render(<Footer />)
+
+  expect(
+    screen.getByText('记录工作与学习中的观察、思考和收获。')
+  ).toBeInTheDocument()
+  expect(
+    screen.queryByRole('link', { name: /订阅 RSS/ })
+  ).not.toBeInTheDocument()
+})
 
 it('supports expanding and dismissing nested navigation and restores focus', () => {
   render(<MenuList customMenu={menu} />)

@@ -29,8 +29,8 @@ export default function SideBar(props) {
             <p className='simple-about-copy'>
               {siteConfig('SIMPLE_ABOUT_DESCRIPTION', null, CONFIG)}
             </p>
-            <SmartLink href='/archive' className='simple-read-link'>
-              查看全部归档 <span aria-hidden='true'>→</span>
+            <SmartLink href='/about' className='simple-read-link'>
+              关于我 <span aria-hidden='true'>→</span>
             </SmartLink>
           </section>
           {tagOptions?.length > 0 && (

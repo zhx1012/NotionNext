@@ -113,7 +113,7 @@ it('lets readers recover from an empty result set', () => {
   mockQuery = { q: 'no matching record' }
 
   render(<ArchiveBrowser posts={posts} {...options} />)
-  fireEvent.click(screen.getByRole('button', { name: /查看全部文章/ }))
+  fireEvent.click(screen.getByRole('button', { name: '全部文章' }))
 
   expect(
     screen.getByRole('heading', { name: '未找到匹配的文章' })

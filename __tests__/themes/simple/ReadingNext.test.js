@@ -77,6 +77,10 @@ it('keeps a single adjacent post once and encodes topic links', () => {
     />
   )
   expect(screen.getAllByText('上一篇记录')).toHaveLength(1)
+  expect(screen.getByRole('link', { name: '全部文章' })).toHaveAttribute(
+    'href',
+    '/archive'
+  )
   expect(screen.getByRole('link', { name: '#A/B' })).toHaveAttribute(
     'href',
     '/tag/A%2FB'

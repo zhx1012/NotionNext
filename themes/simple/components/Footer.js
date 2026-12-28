@@ -29,7 +29,7 @@ export default function Footer(props) {
             <p>
               {rssEnabled
                 ? '通过 RSS 获取新文章，在熟悉的阅读器里继续阅读。'
-                : '技术实践与学习记录，随时回来翻阅。'}
+                : siteConfig('DESCRIPTION')}
             </p>
             {rssEnabled && (
               <a href='/rss/feed.xml' className='simple-read-link'>
@@ -40,7 +40,7 @@ export default function Footer(props) {
           <nav className='simple-footer-nav' aria-label='页脚导航'>
             <SmartLink href='/category'>文章分类</SmartLink>
             <SmartLink href='/tag'>文章标签</SmartLink>
-            <SmartLink href='/archive'>历史归档</SmartLink>
+            <SmartLink href='/archive'>文章</SmartLink>
             <SmartLink href='/search'>搜索文章</SmartLink>
           </nav>
         </div>

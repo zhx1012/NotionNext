@@ -1,7 +1,7 @@
 {
-  "name": "NotionNext Blog",
-  "short_name": "NotionNext",
-  "description": "A blog powered by NotionNext",
+  "name": "Max",
+  "short_name": "Max",
+  "description": "记录工作与学习中的观察、思考和收获，也分享 AI、工具与开源项目实践。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

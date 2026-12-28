@@ -57,7 +57,7 @@ export default function ReadingNext(props) {
           <div className='simple-section-heading'>
             <h2 id='simple-reading-next-title'>接着读一篇</h2>
             <SmartLink href='/archive'>
-              全部归档 <span aria-hidden='true'>→</span>
+              全部文章 <span aria-hidden='true'>→</span>
             </SmartLink>
           </div>
           <ArticleAround prev={previous} next={following} />
